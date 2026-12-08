@@ -1,0 +1,7 @@
+[
+  {"id":"R001","nom":"Point relais exemple 1","type":"Boutique","quartier":"À compléter","horaires":"Lun-Sam · 8h-20h","lat":0.3925,"lng":9.4536,"exemple":true},
+  {"id":"R002","nom":"Point relais exemple 2","type":"Pharmacie","quartier":"À compléter","horaires":"Tous les jours · 8h-21h","lat":0.4100,"lng":9.4560,"exemple":true},
+  {"id":"R003","nom":"Point relais exemple 3","type":"Cybercafé","quartier":"À compléter","horaires":"Lun-Sam · 9h-19h","lat":0.4290,"lng":9.4710,"exemple":true},
+  {"id":"R004","nom":"Point relais exemple 4","type":"Salon de coiffure","quartier":"À compléter","horaires":"Mar-Dim · 9h-20h","lat":0.3850,"lng":9.4720,"exemple":true},
+  {"id":"R005","nom":"Point relais exemple 5","type":"Station-service","quartier":"À compléter","horaires":"Tous les jours · 6h-22h","lat":0.4480,"lng":9.4350,"exemple":true}
+]
