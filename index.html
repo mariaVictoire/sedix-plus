@@ -537,6 +537,43 @@ s.old{color:var(--muted);font-weight:500;font-size:.85em;white-space:nowrap}
 .pimg.tone-g,.thumb.tone-g{background:var(--g-soft);color:var(--g)}.pimg.tone-y,.thumb.tone-y{background:var(--y-soft);color:#946A00}.pimg.tone-b,.thumb.tone-b{background:var(--b-soft);color:var(--b)}
 .mono-l{background:var(--surface)!important;box-shadow:0 4px 12px rgba(23,34,28,.08)}
 .bq-empty{text-align:center;padding:28px 18px}
+/* Articles en grille d'images */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin-top:16px}
+.pg{min-width:0;scroll-margin:90px;text-decoration:none;color:inherit;display:block}
+.pg.hl .pg-img{box-shadow:0 0 0 3px var(--g)}
+.pg.off .pg-img > svg,.pg.off .pg-img > img{opacity:.4}
+.pg-img{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;display:grid;place-items:center}
+.pg-img > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pg-img > svg{opacity:.55}
+.pg-promo,.pg-out{position:absolute;top:8px;left:8px;font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:99px}
+.pg-promo{background:var(--y);color:#fff}
+.pg-out{background:rgba(23,34,28,.78);color:#fff;font-weight:600}
+.pg-add{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:var(--g);display:grid;place-items:center;box-shadow:0 4px 12px rgba(23,34,28,.18);cursor:pointer;font:inherit;font-weight:700}
+.pg-add:active{transform:scale(.92)}
+.pg-step{position:absolute;left:8px;right:8px;bottom:8px}
+.pg-step .step{border:0;box-shadow:0 4px 12px rgba(23,34,28,.18)}
+.pg-p{font-weight:700;margin-top:8px;font-size:.98rem}
+.pg-n{font-size:.9rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px}
+.pg-u{font-size:.78rem;color:var(--muted);margin-top:2px}
+.hrail .pg{flex:none;width:140px;scroll-snap-align:start}
+.opt-grid{display:flex;flex-wrap:wrap;gap:8px}
+.opt-b{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;min-width:72px}
+.opt-b.on{border-color:var(--g);background:var(--g-soft);color:var(--g)}
+/* Interrupteur (en stock / épuisé) */
+.tgl{position:relative;flex:none;width:46px;height:28px;cursor:pointer;display:block}
+.tgl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.tgl span{position:absolute;inset:0;border-radius:99px;background:#D9D6CC;transition:background .15s}
+.tgl span::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .15s}
+.tgl input:checked + span{background:var(--g)}
+.tgl input:checked + span::after{transform:translateX(18px)}
+.tgl input:focus-visible + span{outline:2px solid var(--g);outline-offset:2px}
+.row-tgl{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600}
+details.more{border-top:1px solid var(--line);padding-top:6px}
+details.more summary{cursor:pointer;font-weight:600;color:var(--g);list-style:none;padding:10px 0}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary{margin-bottom:8px}
+.draft{display:flex;gap:12px;align-items:flex-start;padding:12px}
+.draft img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none}
 .bq-empty .ico{width:64px;height:64px;border-radius:20px;margin:0 auto 12px}
 .demo-pill{display:inline-block;margin-left:8px;margin-right:auto;padding:3px 9px;border-radius:99px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(224,164,14,.2);color:#F2C14E;vertical-align:middle;align-self:center}
 /* Rangées de filtres qui défilent sur une seule ligne */
@@ -2048,31 +2085,24 @@ VIEWS["/boutiques"] = async () => {
   const promoN = bid => s.produits.filter(p => p.boutique === bid && enPromo(p) && dispo(p)).length;
   const tags = b => [b.reception?.domicile && "Livraison", b.reception?.retrait && "Retrait", b.reception?.relais && "Point relais", b.modes?.devis && "Devis"].filter(Boolean);
   show(`${topbar("Boutiques", null, `<a class="iconbtn" href="#/commandes" aria-label="Mes commandes" style="width:auto;padding:0 12px;gap:6px;display:flex;font-weight:600;font-size:.88rem">${svg("truck", 18)}${cours.length || ""}</a>`)}
-    <p class="bq-sub">Les magasins de Libreville, jusqu'à votre porte.</p>
     <label class="sr" for="pSearch">Chercher un produit</label>
-    <div class="search">${svg("search")}<input id="pSearch" type="search" placeholder="Ciment, frigo, riz… dans tous les magasins" autocomplete="off" value="${esc(query.q || "")}"></div>
+    <div class="search">${svg("search")}<input id="pSearch" type="search" placeholder="Chercher un produit" autocomplete="off" value="${esc(query.q || "")}"></div>
     <div id="pRes"></div>
     <div id="shopBlock">
       ${cours.length ? `<a class="cur" href="#/commande?id=${cours[0].id}"><span class="ico">${svg(cours[0].statut === "en_livraison" ? "bike" : "truck")}</span>
         <span class="tx"><strong>Commande ${cours[0].num} · ${ST[cours[0].statut].t}</strong><small>${esc(cours[0].boutiqueNom)}${cours.length > 1 ? ` · et ${cours.length - 1} autre${cours.length > 2 ? "s" : ""}` : ""}</small></span>${CHEV}</a>` : ""}
-      ${cats.length > 1 ? `<div class="cats" role="tablist" aria-label="Catégories">
-        <button class="cat${bCat ? "" : " on"}" data-cat="" type="button" role="tab" aria-selected="${!bCat}"><span class="c tone-n">${svg("grid", 24)}</span>Tout</button>
-        ${cats.map(c => `<button class="cat${bCat === c ? " on" : ""}" data-cat="${esc(c)}" type="button" role="tab" aria-selected="${bCat === c}"><span class="c tone-${CAT_TON[c] || "n"}">${svg(catIco(c), 24)}</span>${esc(CAT_COURT[c] || c)}</button>`).join("")}</div>` : ""}
-      ${promos.length ? `<div class="sec-h"><h3>Promotions</h3><span>${promos.length} offre${promos.length > 1 ? "s" : ""}</span></div>
-        <div class="hrail">${promos.map(p => { const b = actifs.get(p.boutique); return `<a class="pc" href="#/boutique?id=${b.id}&p=${p.id}">
-          <span class="pc-img tone-${CAT_TON[b.type] || "n"}">${p.photo ? `<img src="${p.photo}" alt="">` : svg(catIco(b.type), 40)}<span class="badge">-${remise(p)} %</span></span>
-          <span class="pc-b"><strong>${esc(p.nom)}</strong><span class="pp"><b>${fcfa(p.prix)}</b></span><s class="old">${fcfa(p.prixAvant)}</s><small>${esc(b.nom)}</small></span></a>`; }).join("")}</div>` : ""}
-      ${all.length ? `<div class="sec-h"><h3>${bCat ? esc(bCat) : "Magasins près de chez vous"}</h3><span>${shops.length} magasin${shops.length > 1 ? "s" : ""}</span></div>
+      ${cats.length > 1 ? `<div class="chips rail" style="margin-top:14px">
+        <button class="chip${bCat ? "" : " on"}" data-cat="" type="button">Tout</button>${cats.map(c => `<button class="chip${bCat === c ? " on" : ""}" data-cat="${esc(c)}" type="button">${esc(CAT_COURT[c] || c).replace(/\u00AD/g, "")}</button>`).join("")}</div>` : ""}
+      ${promos.length ? `<div class="sec-h"><h3>Promotions</h3></div>
+        <div class="hrail">${promos.map(p => pgCard(p, actifs.get(p.boutique), { lien: true })).join("")}</div>` : ""}
+      ${all.length ? `<div class="sec-h"><h3>${bCat ? esc(bCat) : "Magasins"}</h3></div>
         <div class="shops" id="shopList">${shops.map(b => { const av = avisDe(s, b.id), pn = promoN(b.id);
           return `<a class="shop-card" href="#/boutique?id=${b.id}" data-type="${esc(b.type)}">
             <div class="sc-cover tone-${CAT_TON[b.type] || "n"}">${coverHtml(b)}${b.top ? `<span class="sc-tag">Recommandé</span>` : pn ? `<span class="sc-tag">${pn} promo${pn > 1 ? "s" : ""}</span>` : ""}</div>
             <div class="sc-body">${shopMono(b, "mono-l")}
               <div class="sc-name"><strong>${esc(b.nom)}</strong><span class="km">${fmtKm(b.d)}</span></div>
-              <p class="sc-meta">${esc(b.type)}${b.quartier ? " · " + esc(b.quartier) : ""}${av.n ? " · " + noteHtml(av) : ""}</p>
-              ${b.ouv ? `<p class="small" style="margin-top:3px"><span class="${b.ouv.ouvert ? "ouv-on" : "ouv-off"}">${b.ouv.txt}</span></p>` : ""}
-              <div class="sc-tags">${tags(b).map(t => `<span>${t}</span>`).join("")}</div></div></a>`; }).join("")}</div>`
+              <p class="sc-meta">${[b.ouv && `<span class="${b.ouv.ouvert ? "ouv-on" : "ouv-off"}">${b.ouv.ouvert ? "Ouvert" : "Fermé"}</span>`, av.n && noteHtml(av)].filter(Boolean).join(" · ") || esc(b.type)}</p></div></a>`; }).join("")}</div>`
         : `<div class="card bq-empty"><span class="ico tone-y">${svg("bag", 30)}</span><h3>Bientôt des magasins ici</h3>
-            <p class="muted small" style="margin-top:6px">Les magasins de Libreville arrivent sur Sédix+. Vous pourrez commander et vous faire livrer à votre adresse exacte.</p>
             ${TEST() ? `<button class="btn btn-secondary" id="loadDemo" type="button" style="margin-top:16px">Charger des magasins d'exemple (mode test)</button>` : ""}</div>`}
     </div>`);
   $("pSearch").addEventListener("input", () => { clearTimeout(VIEWS.pT); VIEWS.pT = setTimeout(renderProductResults, 80); });
@@ -2103,46 +2133,60 @@ function bumpCart(bid, el){
   const p = db.all().produits.find(x => x.id === pid), cur = cartOf(bid).find(l => l.pid === pid && (l.opt || "") === opt)?.qte || 0;
   setQty(bid, pid, Math.max(0, Math.min(p ? qteMax(p) : 999, cur + +el.dataset.d)), opt);
 }
+// Carte d'un article (image, prix, nom), comme sur les sites de vente en ligne.
+function pgCard(p, b, o = {}){
+  const tone = CAT_TON[b.type] || "n", opts = optList(p), cart = o.lien ? [] : cartOf(b.id), can = !o.lien && b.modes?.panier !== false && dispo(p);
+  const q = opts.length ? cart.filter(l => l.pid === p.id).reduce((t, l) => t + l.qte, 0) : cart.find(l => l.pid === p.id && !l.opt)?.qte || 0;
+  const info = o.lien ? esc(b.nom) : [p.unite && p.unite !== "pièce" && `par ${esc(p.unite)}`, p.stock === "sur_commande" && "sur commande", aQte(p) && +p.qte > 0 && +p.qte <= 5 && `plus que ${p.qte}`].filter(Boolean).join(" · ");
+  const tag = o.lien ? "a" : "div", attrs = o.lien ? ` href="#/boutique?id=${b.id}&p=${p.id}"` : ` id="prod-${p.id}"`;
+  return `<${tag} class="pg${query.p === p.id && !o.lien ? " hl" : ""}${dispo(p) ? "" : " off"}"${attrs}>
+    <div class="pg-img tone-${tone}">${p.photo ? `<img src="${p.photo}" alt="" loading="lazy">` : svg(catIco(b.type), 36)}
+      ${!dispo(p) ? `<span class="pg-out">${p.stock === "indisponible" ? "Indisponible" : "Épuisé"}</span>` : enPromo(p) ? `<span class="pg-promo">-${remise(p)} %</span>` : ""}
+      ${can ? (opts.length ? `<button class="pg-add" type="button" data-pick="${p.id}" aria-label="Ajouter ${esc(p.nom)}">${q ? `<b>${q}</b>` : svg("plus", 20)}</button>`
+        : q ? `<div class="pg-step">${stepper(b.id, p.id, q, "", qteMax(p))}</div>`
+        : `<button class="pg-add" type="button" data-q="${p.id}" data-d="1" aria-label="Ajouter ${esc(p.nom)}">${svg("plus", 20)}</button>`) : ""}
+    </div>
+    <p class="pg-p">${fcfa(p.prix)}${enPromo(p) ? ` <s class="old">${fcfa(p.prixAvant)}</s>` : ""}</p>
+    <p class="pg-n">${esc(p.nom)}</p><p class="pg-u">${info}</p></${tag}>`;
+}
+let shopCat = "", shopVu = null;
 VIEWS["/boutique"] = () => {
   const s = db.all(), b = shopById(s, query.id);
   if (!b || (!b.actif && !roleIn(b))) return show(topbar("Magasin", "/boutiques") + empty("Ce magasin n'est pas disponible."));
-  const prods = s.produits.filter(p => p.boutique === b.id), cart = cartOf(b.id), d = km(origin(), [b.lat, b.lng]);
-  const panier = b.modes?.panier !== false, devis = !!b.modes?.devis;
-  const f = norm(shopFilter), vis = prods.filter(p => !f || norm(p.nom + " " + (p.cat || "")).includes(f));
-  const cats = [...new Set(vis.map(p => p.cat || "Autres articles"))];
-  const sum = cartSummary(s, b);
-  const catId = c => "cat-" + norm(c).replace(/\W+/g, "-"), av = avisDe(s, b.id);
+  if (shopVu !== b.id){ shopVu = b.id; shopCat = ""; shopFilter = ""; }
+  const prods = s.produits.filter(p => p.boutique === b.id), d = km(origin(), [b.lat, b.lng]);
+  const devis = !!b.modes?.devis, cats = [...new Set(prods.map(p => p.cat).filter(Boolean))];
+  if (shopCat && !cats.includes(shopCat)) shopCat = "";
+  const f = norm(shopFilter), vis = prods.filter(p => (!shopCat || p.cat === shopCat) && (!f || norm(p.nom + " " + (p.cat || "")).includes(f))).sort((x, y) => dispo(y) - dispo(x));
+  const sum = cartSummary(s, b), av = avisDe(s, b.id), ouv = ouverture(b);
   show(`${!b.actif ? `<p class="note" style="margin-bottom:12px">Aperçu : votre magasin n'est pas encore visible par les clients.</p>` : ""}
     <div class="shop-hero tone-${CAT_TON[b.type] || "n"}">${coverHtml(b, 96)}<div class="hero-back">${backBtn("/boutiques")}</div></div>
-    <div class="shop-head2">${shopMono(b, "mono-l")}
-      <div style="min-width:0"><h2 style="line-height:1.2">${esc(b.nom)}</h2>
-        <p class="muted small" style="margin-top:3px">${esc(b.type)} · ${fmtKm(d)}${av.n ? " · " + noteHtml(av) : ""}</p>
-        <p class="small" style="margin-top:2px">${ouvBadge(b) || esc(b.horaires || "")}${ouverture(b) && b.horaires ? ` <span class="muted">· ${esc(b.horaires)}</span>` : ""}</p></div>
-    </div>
-    <p class="small" style="margin:12px 2px 0;color:var(--ink-2)">${svg("pin", 15)} ${esc(addrLines({ code: b.code || plusCode(b.lat, b.lng), quartier: b.quartier }).full)}</p>
-    <div class="shop-modes">${Object.keys(MODES).filter(k => b.reception?.[k]).map(k => `<span class="badge st-n">${MODES[k]}</span>`).join("")}</div>
-    <div class="quick" style="justify-content:flex-start;gap:18px;margin:18px 0 6px">
+    <div class="shop-head2">${shopMono(b, "mono-l")}<h2 style="line-height:1.2">${esc(b.nom)}</h2>
+      <p class="sc-meta">${[fmtKm(d), ouv && `<span class="${ouv.ouvert ? "ouv-on" : "ouv-off"}">${ouv.txt}</span>`, av.n && noteHtml(av)].filter(Boolean).join(" · ")}</p></div>
+    <div class="quick" style="justify-content:flex-start;gap:18px;margin:16px 0 4px">
       <a class="qa" href="${mapsUrl(b.lat, b.lng)}" target="_blank" rel="noopener"><span class="c">${svg("nav", 21)}</span>Y aller</a>
       ${devis ? `<a class="qa" href="#/devis?b=${b.id}"><span class="c">${svg("list", 21)}</span>Devis</a>` : ""}
-      ${b.tel ? `<a class="qa" href="${waTo(b.tel, "Bonjour, je vous contacte depuis Sédix+.")}" target="_blank" rel="noopener"><span class="c">${svg("chat", 21)}</span>Écrire</a>` : ""}
+      ${b.tel ? `<a class="qa" href="${waTo(b.tel, "Bonjour, je vous contacte depuis Sédix+.")}" target="_blank" rel="noopener"><span class="c">${svg("chat", 21)}</span>WhatsApp</a>` : ""}
     </div>
-    ${prods.length > 6 ? `<div class="search" style="margin-top:16px">${svg("search")}<input id="shopSearch" type="search" placeholder="Chercher dans ce magasin" value="${esc(shopFilter)}" autocomplete="off"></div>` : ""}
-    ${cats.length > 1 ? `<div class="chips rail" style="margin-top:14px">${cats.map(c => `<button class="chip" type="button" data-jump="${catId(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
-    ${!prods.length ? `<div class="card" style="margin-top:16px"><p class="muted">${devis ? "Le catalogue n'est pas encore en ligne. Envoyez votre liste : le magasin vous répond avec un devis." : "Le catalogue n'est pas encore en ligne."}</p></div>` : ""}
-    ${cats.map(c => `<p class="section-label cat-sec" id="${catId(c)}">${esc(c)}</p><div class="plist">${vis.filter(p => (p.cat || "Autres articles") === c).map(p => {
-      const opts = optList(p), q = opts.length ? 0 : cart.find(l => l.pid === p.id && !l.opt)?.qte || 0, can = panier && dispo(p);
-      const choisis = opts.length ? cart.filter(l => l.pid === p.id && l.opt) : [];
-      return `<div class="prow${query.p === p.id ? " hl" : ""}${!dispo(p) ? " off" : ""}" id="prod-${p.id}">
-        ${p.photo ? `<img class="pimg" src="${p.photo}" alt="">` : `<span class="pimg tone-${CAT_TON[b.type] || "n"}">${svg(catIco(b.type), 22)}</span>`}
-        <span class="tx"><strong>${esc(p.nom)}</strong><span class="pp">${prixHtml(p)}</span>${stockInfo(p)}
-          ${can && opts.length ? `<select class="inline opt-sel" data-optsel="${p.id}" aria-label="Choix pour ${esc(p.nom)}">${opts.map(o => `<option>${esc(o)}</option>`).join("")}</select>` : ""}
-          ${choisis.length ? `<small class="muted">Dans le panier : ${choisis.map(l => `${esc(l.opt)} ×${l.qte}`).join(", ")}</small>` : ""}</span>
-        ${can ? (opts.length ? `<button class="add-r" type="button" data-q="${p.id}" data-d="1" data-from="1" aria-label="Ajouter ${esc(p.nom)}">${svg("plus", 20)}</button>`
-          : q ? stepper(b.id, p.id, q, "", qteMax(p)) : `<button class="add-r" type="button" data-q="${p.id}" data-d="1" aria-label="Ajouter ${esc(p.nom)}">${svg("plus", 20)}</button>`) : ""}
-      </div>`; }).join("")}</div>`).join("")}
-    ${sum.n ? `<div style="height:70px"></div><div class="cartbar"><a class="btn btn-primary" href="#/panier?b=${b.id}"><span>Voir le panier · ${sum.n} article${sum.n > 1 ? "s" : ""}</span><span>${fcfa(sum.total)}</span></a></div>` : ""}`);
+    ${prods.length > 8 ? `<div class="search" style="margin-top:14px">${svg("search")}<input id="shopSearch" type="search" placeholder="Chercher dans ce magasin" value="${esc(shopFilter)}" autocomplete="off"></div>` : ""}
+    ${cats.length > 1 ? `<div class="chips rail" style="margin-top:14px"><button class="chip${shopCat ? "" : " on"}" type="button" data-scat="">Tout</button>${cats.map(c => `<button class="chip${shopCat === c ? " on" : ""}" type="button" data-scat="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
+    ${!prods.length ? `<div class="card" style="margin-top:16px"><p class="muted">${devis ? "Pas encore d'articles en ligne. Demandez un devis." : "Pas encore d'articles en ligne."}</p></div>` : ""}
+    <div class="pgrid">${vis.map(p => pgCard(p, b)).join("")}</div>
+    ${prods.length && !vis.length ? empty("Aucun article.") : ""}
+    ${sum.n ? `<div style="height:70px"></div><div class="cartbar"><a class="btn btn-primary" href="#/panier?b=${b.id}"><span>Panier · ${sum.n} article${sum.n > 1 ? "s" : ""}</span><span>${fcfa(sum.total)}</span></a></div>` : ""}
+    <div class="about-sheet" id="optSheet" hidden role="dialog" aria-modal="true" aria-labelledby="optT"><div class="sheet stack" id="optBody"></div></div>`);
   on("[data-q]", el => { bumpCart(b.id, el); VIEWS["/boutique"](); });
-  on("[data-jump]", c => $(c.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  on("[data-scat]", c => { shopCat = c.dataset.scat; VIEWS["/boutique"](); });
+  on("[data-pick]", el => {
+    const p = db.all().produits.find(x => x.id === el.dataset.pick), n = o => cartOf(b.id).find(l => l.pid === p.id && l.opt === o)?.qte || 0;
+    $("optBody").innerHTML = `<div class="row" style="justify-content:space-between;gap:10px"><h2 id="optT">${esc(p.nom)}</h2><button class="iconbtn" id="optX" type="button" aria-label="Fermer">${svg("x", 18)}</button></div>
+      <div class="opt-grid">${optList(p).map(o => `<button class="opt-b${n(o) ? " on" : ""}" type="button" data-q="${p.id}" data-o="${esc(o)}" data-d="1">${esc(o)}${n(o) ? ` · ${n(o)}` : ""}</button>`).join("")}</div>
+      <button class="btn btn-primary" id="optOk" type="button">OK</button>`;
+    $("optSheet").hidden = false;
+    const close = () => { $("optSheet").hidden = true; VIEWS["/boutique"](); };
+    $("optX").onclick = $("optOk").onclick = close; $("optSheet").onclick = e => { if (e.target === $("optSheet")) close(); };
+    $("optBody").querySelectorAll("[data-o]").forEach(x => x.onclick = () => { bumpCart(b.id, x); x.textContent = `${x.dataset.o} · ${n(x.dataset.o)}`; x.classList.add("on"); });
+  });
   if ($("shopSearch")) $("shopSearch").addEventListener("input", e => { shopFilter = e.target.value; const pos = e.target.selectionStart; VIEWS["/boutique"](); $("shopSearch").focus(); $("shopSearch").setSelectionRange(pos, pos); });
   if (query.p && scrolledP !== query.p){ scrolledP = query.p; setTimeout(() => $("prod-" + query.p)?.scrollIntoView({ block: "center" }), 60); }
 };
@@ -2197,9 +2241,19 @@ function creerCommande(b, data){
     s.commandes.unshift(c); return c;
   });
 }
+// Message complet envoyé sur le WhatsApp Business du magasin : c'est là qu'il reçoit ses commandes.
 function msgBoutique(c){
-  return `Bonjour, je viens de ${c.type === "devis" ? "demander un devis" : "passer la commande"} ${c.num} sur Sédix+.\n${MODES[c.mode]}${c.mode === "domicile" ? " : " + addrLines(c.dest).full : c.mode === "relais" ? " : " + c.relais.nom : ""}\nCréneau : ${c.creneau}`;
+  const L = [`*${c.type === "devis" ? "Demande de devis" : "Nouvelle commande"} Sédix+ ${c.num}*`, ""];
+  if (c.type === "devis"){ L.push(c.demande || "Ma liste est en photo, je vous l'envoie ici."); if (c.photo && c.demande) L.push("(+ une photo, je vous l'envoie ici)"); }
+  else { c.lignes.forEach(l => L.push(`${l.qte} × ${l.nom} : ${fcfa(l.qte * l.prix)}`)); L.push("", `Total articles : ${fcfa(sousTotal(c))}`); if (c.mode !== "retrait") L.push(`Livraison (estimée) : ${fcfa(c.frais)}`); }
+  L.push("", c.mode === "retrait" ? "Je passe retirer au magasin." : c.mode === "relais" ? `Point relais : ${c.relais.nom}` : `Livraison : ${addrLines(c.dest).full}`);
+  if (c.mode === "domicile"){ if (c.dest.landmark) L.push(`Repère : ${c.dest.landmark}`); L.push(`Itinéraire : ${mapsUrl(c.dest.lat, c.dest.lng)}`); }
+  if (c.creneau && c.creneau !== "Dès que possible") L.push(`Créneau : ${c.creneau}`);
+  if (c.note) L.push(`Note : ${c.note}`);
+  return L.join("\n");
 }
+// Ouvre WhatsApp vers le magasin, dans le même geste que l'envoi (sinon le navigateur bloque).
+function envoyerWhatsApp(c, b){ if (b?.tel) window.open(waTo(b.tel, msgBoutique(c)), "_blank", "noopener"); }
 
 /* ---- Panier ---- */
 VIEWS["/panier"] = async () => {
@@ -2220,7 +2274,7 @@ VIEWS["/panier"] = async () => {
       <tr class="tot"><td>Total estimé</td><td id="totVal"></td></tr></table>
       <p class="hint" style="margin-top:10px">Vous payez le magasin directement : à la remise, en magasin ou par Mobile Money. Aucun argent ne passe par Sédix+.</p></div>
     <p class="err" id="cartErr" hidden style="margin-top:12px"></p>
-    <button class="btn btn-primary" id="sendCart" type="button" style="margin-top:14px">Envoyer la commande</button>`);
+    <button class="btn btn-primary" id="sendCart" type="button" style="margin-top:14px">${b.tel ? `${svg("chat", 18)}Commander sur WhatsApp` : "Envoyer la commande"}</button>`);
   on("[data-q]", el => { bumpCart(b.id, el); VIEWS["/panier"](); });
   const upd = () => { const r = readReception(), f = fraisEstime(b, r); $("fraisRow").hidden = !r.mode || r.mode === "retrait"; $("fraisVal").textContent = "≈ " + fcfa(f); $("totVal").textContent = fcfa(sum.total + f); };
   bindReception(upd);
@@ -2228,7 +2282,7 @@ VIEWS["/panier"] = async () => {
     const r = readReception(); if (r.err) return errBox("cartErr", r.err);
     const c = creerCommande(b, { type: "panier", rec: r, lignes: sum.lines.map(l => ({ pid: l.pid, nom: l.p.nom + (l.opt ? ` (${l.opt})` : ""), opt: l.opt || "", qte: l.qte, unite: l.p.unite, prix: l.p.prix })) });
     db.update(u => { if (u.paniers) delete u.paniers[b.id]; });
-    toast("Commande envoyée"); nav(`/commande?id=${c.id}&new=1`);
+    envoyerWhatsApp(c, b); toast("Commande envoyée"); nav(`/commande?id=${c.id}&new=1`);
   };
 };
 
@@ -2246,15 +2300,14 @@ VIEWS["/devis"] = async () => {
       <img id="dvPrev" alt="" hidden style="margin-top:10px;max-width:100%;border-radius:12px"></div>
     ${receptionHtml(b)}
     <p class="err" id="dvErr" hidden style="margin-top:12px"></p>
-    <button class="btn btn-primary" id="dvSend" type="button" style="margin-top:14px">Envoyer la demande</button>
-    <p class="hint" style="margin-top:8px">Le devis accepté sert de facture pro forma.</p>`);
+    <button class="btn btn-primary" id="dvSend" type="button" style="margin-top:14px">${b.tel ? `${svg("chat", 18)}Envoyer sur WhatsApp` : "Envoyer la demande"}</button>`);
   bindReception();
   $("dvPhoto").onchange = async e => { try { devisPhoto = await readPhoto(e.target.files[0], 1000); $("dvPrev").src = devisPhoto; $("dvPrev").hidden = false; $("dvPhotoTxt").textContent = "Changer la photo"; } catch(_){ toast("Photo illisible"); } };
   $("dvSend").onclick = () => {
     const liste = val("dvListe"); if (!liste && !devisPhoto) return errBox("dvErr", "Écrivez votre liste ou ajoutez une photo.");
     const r = readReception(); if (r.err) return errBox("dvErr", r.err);
     const c = creerCommande(b, { type: "devis", rec: r, demande: liste, photo: devisPhoto });
-    toast("Demande de devis envoyée"); nav(`/commande?id=${c.id}&new=1`);
+    envoyerWhatsApp(c, b); toast("Demande de devis envoyée"); nav(`/commande?id=${c.id}&new=1`);
   };
 };
 
@@ -2337,7 +2390,7 @@ VIEWS["/commande"] = () => {
   const moyens = Object.keys(MOYENS).filter(k => b.paiement?.[k]);
   const showCode = !FINI.includes(c.statut) && !["devis_demande", "devis_envoye"].includes(c.statut);
   show(`${topbar(c.num, "/commandes")}
-    ${query.new && b.tel ? `<a class="btn btn-primary" href="${waTo(b.tel, msgBoutique(c))}" target="_blank" rel="noopener" style="margin-bottom:12px">${svg("chat", 18)}Prévenir le magasin sur WhatsApp</a>` : ""}
+    ${query.new && b.tel ? `<div class="note" style="margin-bottom:12px">Envoyée au magasin sur WhatsApp. WhatsApp ne s'est pas ouvert ? <a class="link" href="${waTo(b.tel, msgBoutique(c))}" target="_blank" rel="noopener">Renvoyer</a></div>` : ""}
     <div class="card">
       <div class="row" style="justify-content:space-between"><strong>${esc(c.boutiqueNom)}</strong>${stBadge(c.statut)}</div>
       ${msg ? `<p class="muted small" style="margin-top:4px">${msg}</p>` : ""}
@@ -2417,7 +2470,7 @@ function shopFormHtml(b){
   return `<div class="stack">
     <div class="field"><label>Photo du magasin <span class="opt">(facultatif)</span></label>
       <label class="sc-cover tone-${CAT_TON[x.type] || "n"}" id="bkPhBox" style="display:flex;border-radius:16px;cursor:pointer;justify-content:center;align-items:center;padding:0">${x.photo ? `<img src="${x.photo}" alt="">` : `<span class="stack" style="align-items:center;gap:4px">${svg("cam", 26)}<small>Ajouter la devanture ou l'intérieur</small></span>`}<input type="file" accept="image/*" id="bkPh" hidden></label>
-      <p class="hint" style="margin-top:6px">Une belle photo donne envie d'entrer. Elle s'affiche en haut de votre page.</p></div>
+</div>
     <div class="field"><label for="bkNom">Nom du magasin</label><input id="bkNom" maxlength="60" value="${esc(x.nom || "")}" placeholder="Ex. : Quincaillerie du Carrefour"></div>
     <div class="field"><label for="bkCat">Activité</label><select id="bkCat">${CATEGORIES.map(c => `<option ${c === x.type ? "selected" : ""}>${c}</option>`).join("")}</select></div>
     <div class="field"><label>Position du magasin</label>
@@ -2427,21 +2480,22 @@ function shopFormHtml(b){
     <div class="field"><label for="bkQuartier">Quartier</label><input id="bkQuartier" maxlength="40" list="quartiersList" value="${esc(x.quartier || "")}"></div>
     <div class="field"><label>Jours d'ouverture</label><div class="days">${[1, 2, 3, 4, 5, 6, 0].map(d => `<label class="day"><input type="checkbox" data-day="${d}" ${H.jours.includes(d) ? "checked" : ""}><span>${JOURS[d]}</span></label>`).join("")}</div>
       <div class="grid2" style="margin-top:10px"><div class="field"><label for="bkDe">Ouverture</label><input id="bkDe" type="time" value="${H.de}"></div><div class="field"><label for="bkA">Fermeture</label><input id="bkA" type="time" value="${H.a}"></div></div>
-      <p class="hint" style="margin-top:6px">Les clients voient si vous êtes ouvert en ce moment.</p></div>
-    <div class="field"><label for="bkTel">WhatsApp du magasin</label><div class="phone"><span class="cc"><span class="flag"><i></i><i></i><i></i></span>+${CONFIG.COUNTRY_CODE}</span><input id="bkTel" inputmode="tel" value="${localPhone(x.tel)}"></div></div>
+</div>
+    <div class="field"><label for="bkTel">WhatsApp Business du magasin</label><div class="phone"><span class="cc"><span class="flag"><i></i><i></i><i></i></span>+${CONFIG.COUNTRY_CODE}</span><input id="bkTel" inputmode="tel" value="${localPhone(x.tel)}"></div>
+      <p class="hint" style="margin-top:6px">Les commandes arrivent sur ce numéro.</p></div>
     <div class="grid2"><div class="field"><label for="bkRccm">RCCM</label><input id="bkRccm" maxlength="40" value="${esc(x.rccm || "")}"></div>
       <div class="field"><label for="bkNif">NIF</label><input id="bkNif" maxlength="40" value="${esc(x.nif || "")}"></div></div>
     <div class="field"><label>Commandes</label>${chk("bkPanier", x.modes?.panier !== false, "Panier : articles à prix fixe")}${chk("bkDevis", x.modes?.devis, "Demande de devis : le client envoie sa liste")}</div>
     <div class="field"><label>Réception</label>${chk("bkDom", x.reception?.domicile, "Livraison à l'adresse du client")}${chk("bkRet", x.reception?.retrait, "Retrait en magasin")}${chk("bkRel", x.reception?.relais, "Point relais (petits articles)")}</div>
+    <details class="more"><summary>Plus d'options</summary><div class="stack">
     <div class="field"><label>Frais de livraison (FCFA)</label><div class="trio" style="gap:8px">
       <label class="p1">DE BASE<input id="bkFBase" inputmode="numeric" value="${x.frais?.base ?? 1000}"></label>
       <label class="p2">PAR KM<input id="bkFKm" inputmode="numeric" value="${x.frais?.parKm ?? 250}"></label>
-      <label class="p3">RELAIS<input id="bkFRel" inputmode="numeric" value="${x.frais?.relais ?? 500}"></label></div>
-      <p class="hint" style="margin-top:6px">Une estimation pour le client. Vous confirmez les frais en acceptant la commande.</p></div>
+      <label class="p3">RELAIS<input id="bkFRel" inputmode="numeric" value="${x.frais?.relais ?? 500}"></label></div></div>
     <div class="field"><label for="bkSlots">Créneaux de livraison <span class="opt">(un par ligne)</span></label><textarea id="bkSlots">${esc((x.creneaux || CRENEAUX).join("\n"))}</textarea></div>
     <div class="field"><label>Numéros marchands Mobile Money <span class="opt">(facultatif)</span></label>
-      <div class="stack" style="gap:8px"><input id="bkAirtel" class="input" inputmode="tel" placeholder="Airtel Money" value="${localPhone(x.paiement?.airtel)}"><input id="bkMoov" class="input" inputmode="tel" placeholder="Moov Money" value="${localPhone(x.paiement?.moov)}"></div>
-      <p class="hint" style="margin-top:6px">Le client paie directement sur ce compte. Sédix+ ne touche pas l'argent.</p></div>
+      <div class="stack" style="gap:8px"><input id="bkAirtel" class="input" inputmode="tel" placeholder="Airtel Money" value="${localPhone(x.paiement?.airtel)}"><input id="bkMoov" class="input" inputmode="tel" placeholder="Moov Money" value="${localPhone(x.paiement?.moov)}"></div></div>
+    </div></details>
     <p class="err" id="bkErr" hidden></p></div>`;
 }
 const bkPos = { lat: null, lng: null };
@@ -2478,10 +2532,10 @@ VIEWS["/ma-boutique"] = () => {
   const s = db.all(), shops = myShops(s);
   if (!shops.length || query.new){
     show(`${topbar("Inscrire mon magasin", shops.length ? "/ma-boutique" : "/app")}
-      <p class="muted" style="margin:0 4px 16px">Pour les magasins établis : supermarchés, quincailleries, électroménager, pièces auto, vêtements… Sédix+ vérifie le magasin (RCCM, NIF, visite) avant de l'afficher.</p>
+      <p class="muted" style="margin:0 4px 16px">Sédix+ vérifie le magasin avant de l'afficher.</p>
       ${shopFormHtml(null)}
       <button class="btn btn-primary" id="bkSave" type="button" style="margin-top:16px">Envoyer ma demande</button>
-      <p class="hint" style="margin-top:8px">1 à 2 mois d'essai gratuit, puis un abonnement mensuel payé hors de l'application.</p>`);
+`);
     bindShopForm(null);
     $("bkSave").onclick = () => {
       const f = readShopForm(); if (f.err) return errBox("bkErr", f.err);
@@ -2495,7 +2549,7 @@ VIEWS["/ma-boutique"] = () => {
   const head = `${topbar("Mon magasin", "/app", `<a class="iconbtn" href="#/boutique?id=${b.id}" aria-label="Voir comme un client">${svg("shop", 18)}</a>`)}
     ${shops.length > 1 ? `<div class="chips rail" style="margin-bottom:12px">${shops.map(x => `<a class="chip${x.id === b.id ? " on" : ""}" href="#/ma-boutique?id=${x.id}">${esc(x.nom)}</a>`).join("")}<a class="chip" href="#/ma-boutique?new=1">${svg("plus", 14)}</a></div>` : ""}
     <div class="card"><div class="row" style="justify-content:space-between"><h2>${esc(b.nom)}</h2>${b.statut === "active" ? '<span class="badge st-g">Visible</span>' : b.statut === "refusee" ? '<span class="badge st-n">Refusé</span>' : b.statut === "suspendue" ? '<span class="badge st-n">Suspendu</span>' : '<span class="badge st-y">En vérification</span>'}</div>
-      <p class="muted small">${esc(b.type)} · ${ROLES[role]}${b.essaiJusqua && !b.payeJusqua ? ` · essai gratuit jusqu'au ${fmtJour(b.essaiJusqua)}` : b.payeJusqua ? ` · abonnement jusqu'au ${fmtJour(b.payeJusqua)}` : ""}</p></div>
+      ${role !== "gerant" ? `<p class="muted small">${ROLES[role]}</p>` : ""}</div>
     ${b.statut === "active" ? aboBandeau(b) : ""}`;
   if (role === "livreur") return show(head + `<div class="card stack" style="margin-top:12px"><p class="muted">Vous êtes livreur pour ce magasin. Vos courses sont dans l'espace livreur.</p><a class="btn btn-primary" href="#/livreur">Mes courses</a></div>`);
   if (b.statut !== "active" && t === "catalogue"){
@@ -2512,7 +2566,7 @@ VIEWS["/ma-boutique"] = () => {
     return;
   }
   const nouv = s.commandes.filter(c => c.boutique === b.id && ["envoyee", "devis_demande"].includes(c.statut)).length;
-  const tabs = [["commandes", `Commandes${nouv ? ` (${nouv})` : ""}`], ["catalogue", "Catalogue"]].concat(role === "gerant" ? [["chiffres", "Chiffres"], ["equipe", "Équipe"], ["reglages", "Réglages"]] : []);
+  const tabs = [["commandes", `Commandes${nouv ? ` (${nouv})` : ""}`], ["catalogue", "Produits"]].concat(role === "gerant" ? [["chiffres", "Chiffres"], ["reglages", "Réglages"]] : []);
   const seg = `<nav class="seg" aria-label="Rubriques">${tabs.map(([k, l]) => `<a href="#/ma-boutique?id=${b.id}&t=${k}" ${k === t ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
   const body = { commandes: shopOrders, catalogue: shopCatalogue, chiffres: shopStats, equipe: shopTeam, reglages: shopSettings }[t] || shopOrders;
   show(head + `<div style="margin-top:14px">${seg}</div><div id="shopBody"></div>`);
@@ -2529,25 +2583,31 @@ function shopOrders(b, s){
     `<div class="list" style="margin-top:18px">${item("#/scanner", "qr", "n", "Scanner un colis", "Retrouver une commande avec son QR code")}</div>`;
 }
 
-/* Catalogue : ajout rapide, prix et stock modifiables sur place, import CSV */
+/* Produits : ajout en photos (plusieurs d'un coup), prix modifiable sur place, interrupteur en stock / épuisé */
+let brouillons = [];
 function shopCatalogue(b, s){
+  if (brouillons.length && brouillons[0].bid === b.id) return brouillonsView(b);
   const prods = s.produits.filter(p => p.boutique === b.id).sort((x, y) => (x.cat || "").localeCompare(y.cat || "", "fr") || x.nom.localeCompare(y.nom, "fr"));
-  $("shopBody").innerHTML = `<div class="grid2"><a class="btn btn-primary btn-sm" href="#/ma-boutique/produit?b=${b.id}">${svg("plus", 18)}Ajouter</a>
-      <label class="btn btn-secondary btn-sm" style="cursor:pointer">${svg("file", 18)}Importer<input type="file" id="csvIn" accept=".csv,.txt,text/csv" hidden></label></div>
-    <p class="hint" style="margin:8px 4px 0">Import depuis Excel : Fichier › Enregistrer sous › CSV. <button class="link" id="csvModel" type="button" style="padding:0">Télécharger le modèle</button></p>
-    ${prods.length ? `<p class="section-label">${prods.length} produit${prods.length > 1 ? "s" : ""}</p><div class="list">${prods.map(p => `<div class="item cat-row">
+  const enStock = p => p.stock !== "indisponible" && !(aQte(p) && +p.qte <= 0);
+  $("shopBody").innerHTML = `<label class="btn btn-primary" style="cursor:pointer">${svg("cam", 18)}Ajouter des produits en photo<input type="file" id="phIn" accept="image/*" multiple hidden></label>
+    <div class="row" style="justify-content:center;gap:22px;margin-top:12px"><a class="link small" href="#/ma-boutique/produit?b=${b.id}">Sans photo</a>
+      <label class="link small" style="cursor:pointer">Importer un fichier Excel<input type="file" id="csvIn" accept=".csv,.txt,text/csv" hidden></label></div>
+    ${prods.length ? `<div class="list" style="margin-top:16px">${prods.map(p => `<div class="item">
       <a href="#/ma-boutique/produit?b=${b.id}&id=${p.id}" aria-label="Modifier ${esc(p.nom)}">${thumb(p, b)}</a>
-      <span class="tx"><strong>${esc(p.nom)}</strong><span class="cat-edit">
-        <input class="inline" data-price="${p.id}" inputmode="numeric" value="${p.prix}" aria-label="Prix de ${esc(p.nom)} en FCFA"><small>FCFA / ${esc(p.unite)}</small>
-        <select class="inline" data-stock="${p.id}" aria-label="Stock de ${esc(p.nom)}">${Object.entries(STOCK).map(([k, [l]]) => `<option value="${k}" ${k === p.stock ? "selected" : ""}>${l}</option>`).join("")}</select>
-        <input class="inline" data-qte="${p.id}" inputmode="numeric" value="${p.qte ?? ""}" placeholder="Qté" style="width:64px" aria-label="Quantité en stock de ${esc(p.nom)} (facultatif)"></span>
-        ${enPromo(p) || optList(p).length ? `<small class="muted" style="display:block;margin-top:4px">${[enPromo(p) && `Promo -${remise(p)} %`, optList(p).length && `Choix : ${esc(optList(p).join(", "))}`].filter(Boolean).join(" · ")}</small>` : ""}</span></div>`).join("")}</div>`
-      : empty("Pas encore de produit. Ajoutez-les un par un, ou importez votre fichier Excel.")}`;
-  const save = (id, k, v) => { db.tx(s => { const p = s.produits.find(x => x.id === id); if (p){ if (v === null) delete p[k]; else p[k] = v; p.maj = nowIso(); } }); toast(k === "prix" ? "Prix mis à jour" : "Stock mis à jour"); };
-  $("shopBody").querySelectorAll("[data-qte]").forEach(i => i.onchange = () => { const t = i.value.replace(/\D/g, ""); i.value = t; save(i.dataset.qte, "qte", t === "" ? null : +t); });
-  $("shopBody").querySelectorAll("[data-price]").forEach(i => i.onchange = () => { const v = +i.value.replace(/\D/g, ""); i.value = v; save(i.dataset.price, "prix", v); });
-  $("shopBody").querySelectorAll("[data-stock]").forEach(i => i.onchange = () => save(i.dataset.stock, "stock", i.value));
-  $("csvModel").onclick = () => download("modele-catalogue-sedix.csv", "nom;prix;unite;stock;categorie;quantite;prix_avant;choix\nCiment 50 kg;5500;sac;en stock;Matériaux;120;;\nFer à béton 10 mm;4200;barre;en stock;Matériaux;;4500;\nPeinture blanche 20 L;32000;pièce;sur commande;Peinture;;;Blanc, Crème\n");
+      <span class="tx"><a href="#/ma-boutique/produit?b=${b.id}&id=${p.id}" style="color:inherit;text-decoration:none"><strong>${esc(p.nom)}</strong></a>
+        <span class="row" style="gap:6px;margin-top:4px"><input class="inline" data-price="${p.id}" inputmode="numeric" value="${p.prix}" style="width:96px" aria-label="Prix de ${esc(p.nom)} en FCFA"><small class="muted">FCFA${aQte(p) ? ` · ${p.qte} en stock` : ""}</small></span></span>
+      <label class="tgl" title="En stock"><input type="checkbox" data-dispo="${p.id}" ${enStock(p) ? "checked" : ""} aria-label="${esc(p.nom)} en stock"><span></span></label></div>`).join("")}</div>`
+      : empty("Prenez vos produits en photo : un nom et un prix, c'est tout.")}`;
+  const save = (id, f, msg) => { db.tx(s => { const p = s.produits.find(x => x.id === id); if (p){ f(p); p.maj = nowIso(); } }); toast(msg); };
+  $("shopBody").querySelectorAll("[data-price]").forEach(i => i.onchange = () => { const v = +i.value.replace(/\D/g, ""); if (!v) return; i.value = v; save(i.dataset.price, p => p.prix = v, "Prix mis à jour"); });
+  $("shopBody").querySelectorAll("[data-dispo]").forEach(i => i.onchange = () => save(i.dataset.dispo, p => { if (i.checked){ p.stock = "en_stock"; if (aQte(p) && +p.qte <= 0) p.qte = null; } else p.stock = "indisponible"; }, i.checked ? "En stock" : "Épuisé"));
+  $("phIn").onchange = async e => {
+    const files = [...e.target.files].slice(0, 20); if (!files.length) return;
+    toast("Préparation des photos…");
+    const out = []; for (const f of files){ try { out.push({ bid: b.id, photo: await readPhoto(f, 640), nom: "", prix: "" }); } catch(_){} }
+    if (!out.length) return toast("Photos illisibles");
+    brouillons = out; VIEWS["/ma-boutique"]();
+  };
   $("csvIn").onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     const buf = await f.arrayBuffer(); let txt;
@@ -2555,6 +2615,29 @@ function shopCatalogue(b, s){
     const r = importCatalogue(b.id, txt);
     toast(r.err || `${r.add} ajouté${r.add > 1 ? "s" : ""}, ${r.upd} mis à jour${r.skip ? `, ${r.skip} ligne${r.skip > 1 ? "s" : ""} ignorée${r.skip > 1 ? "s" : ""}` : ""}`);
     VIEWS["/ma-boutique"]();
+  };
+}
+// Une photo = un produit : on donne juste un nom et un prix à chacune.
+function brouillonsView(b){
+  const n = brouillons.length;
+  $("shopBody").innerHTML = `<div class="stack">${brouillons.map((d, i) => `<div class="card draft"><img src="${d.photo}" alt="">
+      <div class="stack" style="flex:1;gap:8px;min-width:0"><input class="input" data-dn="${i}" placeholder="Nom" value="${esc(d.nom)}" maxlength="80" aria-label="Nom du produit ${i + 1}">
+        <div class="row" style="gap:8px"><input class="input" data-dp="${i}" inputmode="numeric" placeholder="Prix" value="${d.prix}" style="flex:1;min-width:0" aria-label="Prix du produit ${i + 1}"><span class="small muted">FCFA</span></div></div>
+      <button class="iconbtn" data-dx="${i}" type="button" aria-label="Retirer cette photo">${svg("x", 16)}</button></div>`).join("")}</div>
+    <p class="err" id="drErr" hidden style="margin-top:10px"></p>
+    <button class="btn btn-primary" id="drSave" type="button" style="margin-top:14px">Enregistrer ${n > 1 ? `les ${n} produits` : "le produit"}</button>
+    <button class="link" id="drCancel" type="button" style="display:block;margin:12px auto 0">Annuler</button>`;
+  const z = $("shopBody");
+  z.querySelectorAll("[data-dn]").forEach(x => x.oninput = () => brouillons[+x.dataset.dn].nom = x.value);
+  z.querySelectorAll("[data-dp]").forEach(x => x.oninput = () => brouillons[+x.dataset.dp].prix = x.value);
+  z.querySelectorAll("[data-dx]").forEach(x => x.onclick = () => { brouillons.splice(+x.dataset.dx, 1); VIEWS["/ma-boutique"](); });
+  z.querySelector('[data-dn="0"]')?.focus();
+  $("drCancel").onclick = () => { brouillons = []; VIEWS["/ma-boutique"](); };
+  $("drSave").onclick = () => {
+    const bad = brouillons.findIndex(d => !d.nom.trim() || !+String(d.prix).replace(/\D/g, ""));
+    if (bad >= 0){ errBox("drErr", "Chaque photo a besoin d'un nom et d'un prix."); return z.querySelector(`[data-${brouillons[bad].nom.trim() ? "dp" : "dn"}="${bad}"]`)?.focus(); }
+    db.tx(s => brouillons.forEach(d => s.produits.push({ id: uid("p"), boutique: b.id, nom: d.nom.trim().slice(0, 80), prix: +String(d.prix).replace(/\D/g, ""), unite: "pièce", stock: "en_stock", cat: "", photo: d.photo, maj: nowIso() })));
+    toast(`${brouillons.length} produit${brouillons.length > 1 ? "s" : ""} ajouté${brouillons.length > 1 ? "s" : ""}`); brouillons = []; VIEWS["/ma-boutique"]();
   };
 }
 function parseCsv(txt){
@@ -2605,30 +2688,34 @@ VIEWS["/ma-boutique/produit"] = () => {
   const p = s.produits.find(x => x.id === query.id && x.boutique === b.id), cats = [...new Set(s.produits.filter(x => x.boutique === b.id).map(x => x.cat).filter(Boolean))];
   prodPhoto = p?.photo || null;
   const back = `/ma-boutique?id=${b.id}&t=catalogue`;
+  const surCmd = p?.stock === "sur_commande", enStk = !p || (p.stock !== "indisponible" && !(aQte(p) && +p.qte <= 0));
   show(`${topbar(p ? "Modifier le produit" : "Nouveau produit", back)}
     <div class="stack">
-      <label class="prod-img" style="border-radius:16px;cursor:pointer;max-width:220px;margin:0 auto;width:100%" id="ppBox">${prodPhoto ? `<img src="${prodPhoto}" alt="">` : `<span class="stack" style="align-items:center;gap:4px">${svg("cam", 28)}<small>Ajouter une photo</small></span>`}<input type="file" accept="image/*" id="ppIn" hidden></label>
+      <label class="pg-img tone-${CAT_TON[b.type] || "n"}" style="cursor:pointer;max-width:240px;margin:0 auto;width:100%" id="ppBox">${prodPhoto ? `<img src="${prodPhoto}" alt="">` : `<span class="stack" style="align-items:center;gap:4px">${svg("cam", 30)}<small>Prendre une photo</small></span>`}<input type="file" accept="image/*" id="ppIn" hidden></label>
       <div class="field"><label for="ppNom">Nom</label><input id="ppNom" maxlength="80" value="${esc(p?.nom || "")}" placeholder="Ex. : Ciment 50 kg"></div>
-      <div class="grid2"><div class="field"><label for="ppPrix">Prix (FCFA)</label><input id="ppPrix" inputmode="numeric" value="${p?.prix ?? ""}"></div>
-        <div class="field"><label for="ppUnite">Unité</label><select id="ppUnite">${UNITES.map(u => `<option ${u === (p?.unite || "pièce") ? "selected" : ""}>${u}</option>`).join("")}</select></div></div>
-      <div class="grid2"><div class="field"><label for="ppStock">Stock</label><select id="ppStock">${Object.entries(STOCK).map(([k, [l]]) => `<option value="${k}" ${k === (p?.stock || "en_stock") ? "selected" : ""}>${l}</option>`).join("")}</select></div>
-        <div class="field"><label for="ppQte">Quantité <span class="opt">(facult.)</span></label><input id="ppQte" inputmode="numeric" value="${p?.qte ?? ""}" placeholder="Ex. : 40"></div></div>
-      <p class="hint" style="margin-top:-6px">Avec une quantité, le client ne peut pas commander plus que le stock, et il baisse quand vous acceptez une commande.</p>
-      <div class="field"><label for="ppAvant">Prix avant promotion <span class="opt">(facultatif)</span></label><input id="ppAvant" inputmode="numeric" value="${p?.prixAvant ?? ""}" placeholder="Laissez vide s'il n'y a pas de promotion"></div>
-      <div class="field"><label for="ppOpts">Choix proposés <span class="opt">(facultatif)</span></label><input id="ppOpts" maxlength="120" value="${esc(p?.options || "")}" placeholder="Ex. : S, M, L, XL ou Noir, Bleu"><p class="hint" style="margin-top:6px">Tailles, couleurs… séparés par des virgules. Le client choisit en ajoutant au panier.</p></div>
-      <div class="field"><label for="ppCat">Rayon <span class="opt">(facultatif)</span></label><input id="ppCat" maxlength="30" list="ppCats" value="${esc(p?.cat || "")}" placeholder="Ex. : Matériaux"><datalist id="ppCats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist></div>
+      <div class="field"><label for="ppPrix">Prix (FCFA)</label><input id="ppPrix" inputmode="numeric" value="${p?.prix ?? ""}"></div>
+      <label class="row-tgl">En stock<span class="tgl"><input type="checkbox" id="ppDispo" ${enStk ? "checked" : ""}><span></span></span></label>
+      <details class="more"${p && (p.cat || aQte(p) || p.prixAvant || p.options || surCmd || (p.unite && p.unite !== "pièce")) ? " open" : ""}><summary>Plus d'options</summary><div class="stack">
+        <div class="grid2"><div class="field"><label for="ppUnite">Unité</label><select id="ppUnite">${UNITES.map(u => `<option ${u === (p?.unite || "pièce") ? "selected" : ""}>${u}</option>`).join("")}</select></div>
+          <div class="field"><label for="ppQte">Quantité</label><input id="ppQte" inputmode="numeric" value="${p?.qte ?? ""}" placeholder="Facultatif"></div></div>
+        <div class="field"><label for="ppCat">Rayon</label><input id="ppCat" maxlength="30" list="ppCats" value="${esc(p?.cat || "")}" placeholder="Ex. : Matériaux"><datalist id="ppCats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist></div>
+        <div class="field"><label for="ppAvant">Prix avant promotion</label><input id="ppAvant" inputmode="numeric" value="${p?.prixAvant ?? ""}" placeholder="Facultatif"></div>
+        <div class="field"><label for="ppOpts">Tailles ou couleurs</label><input id="ppOpts" maxlength="120" value="${esc(p?.options || "")}" placeholder="Ex. : S, M, L"></div>
+        <label class="check"><input type="checkbox" id="ppSurCmd" ${surCmd ? "checked" : ""}>Sur commande</label>
+      </div></details>
       <p class="err" id="ppErr" hidden></p>
       <button class="btn btn-primary" id="ppSave" type="button">Enregistrer</button>
       ${p ? `<button class="btn btn-outline" id="ppDel" type="button">Supprimer ce produit</button>` : ""}
     </div>`);
-  $("ppIn").onchange = async e => { try { prodPhoto = await readPhoto(e.target.files[0], 480); $("ppBox").querySelector("img, .stack").outerHTML = `<img src="${prodPhoto}" alt="">`; } catch(_){ toast("Photo illisible"); } };
+  $("ppIn").onchange = async e => { try { prodPhoto = await readPhoto(e.target.files[0], 640); $("ppBox").querySelector("img, .stack").outerHTML = `<img src="${prodPhoto}" alt="">`; } catch(_){ toast("Photo illisible"); } };
   $("ppSave").onclick = () => {
     const nom = val("ppNom"), prix = +val("ppPrix").replace(/\D/g, "");
     if (!nom) return errBox("ppErr", "Indiquez le nom du produit.");
     if (!prix) return errBox("ppErr", "Indiquez le prix.");
     const qt = val("ppQte").replace(/\D/g, ""), avant = +val("ppAvant").replace(/\D/g, "");
     if (avant && avant <= prix) return errBox("ppErr", "Le prix avant promotion doit être plus élevé que le prix.");
-    db.tx(s => { const d = { nom, prix, unite: $("ppUnite").value, stock: $("ppStock").value, cat: val("ppCat"), photo: prodPhoto, qte: qt === "" ? null : +qt, prixAvant: avant || null, options: val("ppOpts"), maj: nowIso() };
+    const stock = !$("ppDispo").checked ? "indisponible" : $("ppSurCmd").checked ? "sur_commande" : "en_stock";
+    db.tx(s => { const d = { nom, prix, unite: $("ppUnite").value, stock, cat: val("ppCat"), photo: prodPhoto, qte: qt === "" || (stock === "en_stock" && +qt === 0 && p && aQte(p) && +p.qte === 0) ? null : +qt, prixAvant: avant || null, options: val("ppOpts"), maj: nowIso() };
       const x = p && s.produits.find(y => y.id === p.id); if (x) Object.assign(x, d); else s.produits.push({ id: uid("p"), boutique: b.id, ...d }); });
     toast("Produit enregistré"); nav(back);
   };
@@ -2655,7 +2742,7 @@ function shopTeam(b){
   };
 }
 function shopSettings(b){
-  $("shopBody").innerHTML = shopFormHtml(b) + `<button class="btn btn-primary" id="bkSave" type="button" style="margin-top:16px">Enregistrer</button>`;
+  $("shopBody").innerHTML = `<div class="list" style="margin-bottom:18px">${item(`#/ma-boutique?id=${b.id}&t=equipe`, "users", "n", "Équipe", `${b.membres.length} membre${b.membres.length > 1 ? "s" : ""}`)}</div>` + shopFormHtml(b) + `<button class="btn btn-primary" id="bkSave" type="button" style="margin-top:16px">Enregistrer</button>`;
   bindShopForm(b);
   $("bkSave").onclick = () => { const f = readShopForm(); if (f.err) return errBox("bkErr", f.err); db.tx(s => Object.assign(shopById(s, b.id), f)); toast("Réglages enregistrés"); VIEWS["/ma-boutique"](); };
 }
