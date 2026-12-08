@@ -122,12 +122,12 @@ h3{font-size:1rem;line-height:1.35}
 .landing{position:relative;min-height:100vh;min-height:100dvh;background:var(--deep);color:#fff;overflow:hidden;display:flex;flex-direction:column}
 .landing .plan{position:absolute;inset:0;pointer-events:none;background:transparent!important;opacity:.28;mix-blend-mode:screen;filter:grayscale(1) invert(1) contrast(1.15) blur(1px)}
 .landing .plan .leaflet-tile{transition:none}
-.landing::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,43,.15) 0%,rgba(15,61,43,.55) 60%,rgba(15,61,43,.92) 100%);pointer-events:none}
+.landing::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,43,.2) 0%,rgba(15,61,43,.7) 50%,rgba(15,61,43,.9) 100%);pointer-events:none}
 .landing > *:not(.plan):not(.osm){position:relative;z-index:1}
 .landing header{display:flex;justify-content:space-between;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 24px 0;max-width:1120px;width:100%;margin:0 auto}
 .landing .about{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0}
 .landing .about:active{transform:scale(.94)}
-.landing main{flex:1;display:flex;align-items:flex-end;padding:0 24px calc(32px + env(safe-area-inset-bottom));max-width:1120px;width:100%;margin:0 auto}
+.landing main{flex:1;display:flex;align-items:center;padding:24px 24px calc(56px + env(safe-area-inset-bottom));max-width:1120px;width:100%;margin:0 auto}
 .landing .eyebrow{color:#9FD9BA;margin-bottom:14px}
 .landing h1{font-size:2.3rem;line-height:1.08;letter-spacing:-.035em;font-weight:650;max-width:14ch}
 .landing .lead{color:rgba(255,255,255,.78);font-size:1.05rem;margin-top:14px;max-width:34ch}

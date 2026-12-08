@@ -1,5 +1,5 @@
 // Garde l'application disponible même avec une connexion faible.
-const CACHE = "sedix-plus-v3-5";
+const CACHE = "sedix-plus-v3-6";
 const FILES = ["./", "index.html", "manifest.json", "relais.json", "icons/icone-192.png", "icons/icone-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
