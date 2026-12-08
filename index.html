@@ -450,6 +450,40 @@ html{scroll-padding-bottom:calc(var(--tab-h) + 24px)}
 .label-sheet .qr svg{width:150px;height:150px;display:block}
 .spin{display:inline-block;width:24px;height:24px;border-radius:50%;border:3px solid var(--g-soft);border-top-color:var(--g);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+/* V5 : horaires, promos, avis, chiffres, PIN, aide */
+.ouv-on{color:var(--g);font-weight:600}.ouv-off{color:#B4452F;font-weight:600}
+s.old{color:var(--muted);font-weight:500;font-size:.85em}
+.rate{display:inline-flex;align-items:center;gap:3px;color:var(--y-ink);font-weight:600}
+.rate svg{color:var(--y)}
+.stars{display:flex;gap:4px;justify-content:center}
+.stars button{background:none;border:0;padding:4px;cursor:pointer;color:#D9D4C7;display:grid}
+.stars button.on{color:var(--y)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.stat b{display:block;font-size:1.12rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}
+.stat span{font-size:.8rem;color:var(--muted)}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.day{position:relative}
+.day input{position:absolute;opacity:0;pointer-events:none}
+.day span{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;font-size:.88rem;cursor:pointer}
+.day input:checked + span{background:var(--g-soft);border-color:var(--g);color:var(--g);font-weight:600}
+.day input:focus-visible + span{outline:2px solid var(--g);outline-offset:2px}
+.opt-sel{margin-top:4px;padding:6px 8px;font-size:.85rem}
+.pb{border-left:3px solid var(--y)}
+.pb.ok{border-left-color:var(--g)}
+.lock{position:fixed;inset:0;z-index:5000;background:var(--bg);display:grid;place-items:center;padding:24px}
+.lock-in{width:100%;max-width:340px;display:flex;flex-direction:column;gap:14px;text-align:center}
+.pin-in{font-size:1.8rem;letter-spacing:.6em;padding:12px 12px 12px calc(12px + .6em);text-align:center;border:1px solid var(--line);border-radius:14px;background:#fff;font-weight:700;width:100%}
+.pin-in:focus{outline:none;border-color:var(--g);box-shadow:0 0 0 3px var(--g-soft)}
+.aide-ico{width:68px;height:68px;border-radius:22px;margin:4px auto 0}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s}
+.dots i.on{background:var(--g);width:18px}
+.legal-txt h3{font-size:1rem;margin:20px 0 6px}
+.legal-txt p,.legal-txt li{color:var(--ink-2);font-size:.94rem;line-height:1.55}
+.legal-txt ul{padding-left:18px;margin:6px 0}
+.legal-link{font-size:.8rem;color:var(--muted);text-align:center}
+.legal-link a{color:inherit;text-decoration:underline}
 .demo-pill{display:inline-block;margin-left:8px;margin-right:auto;padding:3px 9px;border-radius:99px;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(224,164,14,.2);color:#F2C14E;vertical-align:middle;align-self:center}
 /* Rangées de filtres qui défilent sur une seule ligne */
 .chips.rail{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px}
@@ -544,6 +578,7 @@ html{scroll-padding-bottom:calc(var(--tab-h) + 24px)}
       <p class="err" id="phoneErr" hidden></p>
       <button class="btn btn-primary" type="submit" id="phoneBtn">Continuer</button>
       <p class="hint" style="text-align:center">Votre numéro n'est jamais affiché publiquement.</p>
+      <p class="legal-link">En continuant, vous acceptez les <a href="#/cgu">conditions d'utilisation</a> et la <a href="#/confidentialite">politique de confidentialité</a>.</p>
     </form>
     <p class="switch" id="authSwitch"></p>
   </div>
@@ -825,6 +860,10 @@ html{scroll-padding-bottom:calc(var(--tab-h) + 24px)}
         <span class="tx"><strong>Vie privée</strong><small>Aucun nom demandé. Votre numéro n'est jamais affiché publiquement.</small></span></div>
       <div class="item"><span class="ico ico-n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
         <span class="tx"><strong>Adresse numérique non officielle</strong><small>Basée sur les Plus Codes de Google.</small></span></div>
+      <a class="item" href="#/cgu"><span class="ico ico-n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+        <span class="tx"><strong>Conditions d'utilisation</strong></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <a class="item" href="#/confidentialite"><span class="ico ico-n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+        <span class="tx"><strong>Politique de confidentialité</strong></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     </div>
     <button class="btn btn-outline" id="logout" style="margin-top:22px">Se déconnecter</button>
   </div>
@@ -834,7 +873,7 @@ html{scroll-padding-bottom:calc(var(--tab-h) + 24px)}
      ESPACES V2-V4 : magasins, commandes, livreurs, relais, partenaires
      (rendus par le script dans #vx)
      ========================================================= -->
-<section class="screen app" data-route="/boutiques /boutique /panier /devis /commandes /commande /ma-boutique /ma-boutique/produit /ma-boutique/commande /livreur /livreur/course /mon-relais /scanner /etiquette /attestation /partenaires /admin" hidden>
+<section class="screen app" data-route="/boutiques /boutique /panier /devis /commandes /commande /ma-boutique /ma-boutique/produit /ma-boutique/commande /livreur /livreur/course /mon-relais /scanner /etiquette /attestation /partenaires /admin /signaler /securite /cgu /confidentialite" hidden>
   <div class="container" id="vx"></div>
 </section>
 
@@ -1008,7 +1047,8 @@ const SOON = {
    ROUTEUR (#/chemin)
    ========================================================= */
 const PUBLIC = ["/", "/inscription", "/connexion", "/verification"];
-const NO_TABS = ["/adresse/position", "/adresse/infos", "/etiquette", "/attestation"];
+const NO_TABS = ["/adresse/position", "/adresse/infos", "/etiquette", "/attestation", "/cgu", "/confidentialite"];
+const OPEN = ["/cgu", "/confidentialite"];   // lisibles avec ou sans compte
 // Onglet allumé pour les écrans qui n'ont pas le leur
 const TAB_OF = { "/boutique": "/boutiques", "/panier": "/boutiques", "/devis": "/boutiques", "/commandes": "/boutiques", "/commande": "/boutiques" };
 const screens = [...document.querySelectorAll("[data-route]")];
@@ -1023,9 +1063,11 @@ function render(){
   ({ path: route, query } = parseHash());
   const s = db.session(), u = s && db.user();
   // gardes
-  if (!s && !PUBLIC.includes(route)) return nav("/");
+  if (!s && !PUBLIC.includes(route) && !OPEN.includes(route)) return nav("/");
   if (s && u?.verified && PUBLIC.includes(route)) return nav("/app");
-  if (s && u && !u.verified && route !== "/verification" && !PUBLIC.includes(route)) return nav("/verification");
+  if (s && u && !u.verified && route !== "/verification" && !PUBLIC.includes(route) && !OPEN.includes(route)) return nav("/verification");
+  if (s && u?.verified && !OPEN.includes(route) && typeof needLock === "function" && needLock()) showLock();
+  $("aideSheet")?.remove();
   const screen = screens.find(el => el.dataset.route.split(" ").includes(route));
   if (!screen) return nav(s ? "/app" : "/");   // page inconnue (ex. ancien lien #/besoins)
   screens.forEach(el => el.hidden = el !== screen);
@@ -1708,7 +1750,9 @@ VIEWS["/compte"] = () => {
   $("cPhone").textContent = fmtPhone(u.phone);
   const nf = (u.favoris || []).length;
   $("cMoi").innerHTML = item("#/favoris", "star", "y", "Mes favoris", nf ? `${nf} favori${nf > 1 ? "s" : ""}` : "Chez maman, bureau, école…")
-    + item("#/commandes", "truck", "g", "Mes commandes", "Suivi, devis et codes de remise");
+    + item("#/commandes", "truck", "g", "Mes commandes", "Suivi, devis et codes de remise")
+    + item("#/securite", "lock", "n", "Sécurité et données", u.pin ? "Code PIN activé" : "Code PIN, numéro, mes données")
+    + (alertesDispo() ? `<a class="item" href="#/compte" id="cAlert"><span class="ico ico-n">${svg("alert")}</span><span class="tx"><strong>Alertes sur ce téléphone</strong><small>${alertesTxt()}</small></span>${CHEV}</a>` : "");
   // « Mes espaces » ne montre que les espaces que la personne a vraiment.
   const sh = db.all(), shops = myShops(sh), Lv = sh.livreurs.find(l => l.phone === me()), rel = sh.relaisValides.find(r => r.gerant === me());
   const enCours = st => st === "active" ? "Compte validé" : "En vérification";
@@ -1728,6 +1772,7 @@ VIEWS["/compte"] = () => {
   const ouvrir = v => { box.hidden = !v; $("cProChev").style.transform = v ? "rotate(90deg)" : ""; };
   $("cPro").firstElementChild.onclick = e => { e.preventDefault(); ouvrir(box.hidden); };
   if (query.pro) ouvrir(true);
+  if ($("cAlert")) $("cAlert").onclick = async e => { e.preventDefault(); await demanderAlertes(); VIEWS["/compte"](); };
 };
 $("logout").onclick = () => { db.logout(); toast("Vous êtes déconnecté"); nav("/"); };
 
@@ -1820,9 +1865,9 @@ const ST = {
   devis_demande: { t: "Devis demandé", c: "y" }, devis_envoye: { t: "Devis reçu", c: "y" },
   envoyee: { t: "Envoyée", c: "y" }, acceptee: { t: "Acceptée", c: "g" }, prete: { t: "Prête", c: "g" },
   en_livraison: { t: "En route", c: "b" }, au_relais: { t: "Au point relais", c: "b" }, livree: { t: "Remise", c: "g" },
-  refusee: { t: "Refusée", c: "n" }, annulee: { t: "Annulée", c: "n" }
+  refusee: { t: "Refusée", c: "n" }, annulee: { t: "Annulée", c: "n" }, retour: { t: "Rendu au magasin", c: "n" }
 };
-const FINI = ["livree", "refusee", "annulee"];
+const FINI = ["livree", "refusee", "annulee", "retour"];
 const stBadge = s => `<span class="badge st-${ST[s].c}">${ST[s].t}</span>`;
 const CAT_TON = { "Supermarché": "g", "Électroménager et téléphonie": "b", "Vêtements et chaussures": "b", "Quincaillerie et matériaux": "y",
   "Pièces auto": "n", "Meubles et déco": "y", "Librairie": "b", "Cosmétiques": "y", "Pharmacie": "g", "Grossiste": "g" };
@@ -1921,7 +1966,9 @@ function renderProductResults(){
 VIEWS["/boutiques"] = async () => {
   await loadRelais();
   const s = db.all(), from = origin();
-  const shops = s.boutiques.filter(b => b.actif).map(b => ({ ...b, d: km(from, [b.lat, b.lng]) })).sort((a, b) => a.d - b.d);
+  const shops = s.boutiques.filter(b => b.actif).map(b => ({ ...b, d: km(from, [b.lat, b.lng]), top: enAvant(b) })).sort((a, b) => b.top - a.top || a.d - b.d);
+  const actifs = new Map(shops.map(b => [b.id, b]));
+  const promos = s.produits.filter(p => actifs.has(p.boutique) && enPromo(p) && dispo(p)).sort((x, y) => remise(y) - remise(x)).slice(0, 8);
   const cats = [...new Set(shops.map(b => b.type))];
   const enCours = s.commandes.filter(c => c.client === me() && !FINI.includes(c.statut)).length;
   show(`${topbar("Boutiques", null, `<a class="iconbtn" href="#/commandes" aria-label="Mes commandes" style="width:auto;padding:0 12px;gap:6px;display:flex;font-weight:600;font-size:.88rem">${svg("truck", 18)}${enCours ? enCours : ""}</a>`)}
@@ -1931,11 +1978,15 @@ VIEWS["/boutiques"] = async () => {
     <div id="pRes"></div>
     <div id="shopBlock">
       ${cats.length > 1 ? `<div class="chips rail" style="margin-top:16px" id="catChips"><button class="chip on" data-cat="" type="button">Tout</button>${cats.map(c => `<button class="chip" data-cat="${esc(c)}" type="button">${esc(c)}</button>`).join("")}</div>` : ""}
+      ${promos.length ? `<p class="section-label">Promotions</p><div class="list">${promos.map(p => `<a class="item" href="#/boutique?id=${p.boutique}&p=${p.id}">${thumb(p)}
+          <span class="tx"><strong>${esc(p.nom)}</strong><small><b class="ink">${fcfa(p.prix)}</b> <s class="old">${fcfa(p.prixAvant)}</s> · ${esc(actifs.get(p.boutique).nom)}</small></span><span class="badge st-y">-${remise(p)} %</span></a>`).join("")}</div>` : ""}
       <p class="section-label">Magasins près de chez vous</p>
       ${shops.length ? `<div class="list" id="shopList">${shops.map(b => {
           const modes = [b.reception?.domicile && "Livraison", b.reception?.retrait && "Retrait", b.reception?.relais && "Relais", b.modes?.devis && "Devis"].filter(Boolean).join(" · ");
+          const av = avisDe(s, b.id), ouv = ouverture(b);
           return `<a class="item" href="#/boutique?id=${b.id}" data-type="${esc(b.type)}">${shopMono(b)}
-          <span class="tx"><strong>${esc(b.nom)}</strong><small>${esc(b.type)}${b.quartier ? " · " + esc(b.quartier) : ""}</small>${modes ? `<small class="ink" style="font-size:.8rem">${modes}</small>` : ""}</span><span class="km">${fmtKm(b.d)}</span></a>`; }).join("")}</div>`
+          <span class="tx"><strong>${esc(b.nom)}${b.top ? ` <span class="badge st-g" style="vertical-align:2px">Recommandé</span>` : ""}</strong><small>${esc(b.type)}${b.quartier ? " · " + esc(b.quartier) : ""}${av.n ? " · " + noteHtml(av) : ""}</small>
+            <small style="font-size:.8rem">${ouv ? `<span class="${ouv.ouvert ? "ouv-on" : "ouv-off"}">${ouv.ouvert ? "Ouvert" : "Fermé"}</span>${modes ? " · " : ""}` : ""}<span class="ink">${modes}</span></small></span><span class="km">${fmtKm(b.d)}</span></a>`; }).join("")}</div>`
         : `<div class="card stack"><p class="muted">Pas encore de magasin inscrit près de chez vous.</p>
             ${TEST() ? `<button class="btn btn-secondary" id="loadDemo" type="button">Charger des magasins d'exemple (mode test)</button>` : ""}</div>`}
     </div>`);
@@ -1949,19 +2000,25 @@ VIEWS["/boutiques"] = async () => {
 /* ---- Fiche d'un magasin et catalogue ---- */
 let shopFilter = "", scrolledP = null;
 const cartOf = bid => ((db.user().paniers || {})[bid] || []);
-function setQty(bid, pid, qte){
+function setQty(bid, pid, qte, opt = ""){
   db.update(u => {
-    u.paniers = u.paniers || {}; const c = u.paniers[bid] || [], l = c.find(x => x.pid === pid);
-    if (l) l.qte = qte; else if (qte > 0) c.push({ pid, qte });
+    u.paniers = u.paniers || {}; const c = u.paniers[bid] || [], l = c.find(x => x.pid === pid && (x.opt || "") === opt);
+    if (l) l.qte = qte; else if (qte > 0) c.push(opt ? { pid, qte, opt } : { pid, qte });
     u.paniers[bid] = c.filter(x => x.qte > 0);
     if (!u.paniers[bid].length) delete u.paniers[bid];
   });
 }
 function cartSummary(s, b){
-  const lines = cartOf(b.id).map(l => ({ ...l, p: s.produits.find(p => p.id === l.pid) })).filter(l => l.p && l.p.stock !== "indisponible");
+  const lines = cartOf(b.id).map(l => ({ ...l, p: s.produits.find(p => p.id === l.pid) })).filter(l => l.p && dispo(l.p));
   return { lines, n: lines.reduce((t, l) => t + l.qte, 0), total: lines.reduce((t, l) => t + l.qte * l.p.prix, 0) };
 }
-function stepper(bid, pid, q){ return `<div class="step"><button type="button" data-q="${pid}" data-d="-1" aria-label="Retirer un">${svg(q > 1 ? "minus" : "x", 16)}</button><b>${q}</b><button type="button" data-q="${pid}" data-d="1" aria-label="Ajouter un">${svg("plus", 16)}</button></div>`; }
+function stepper(bid, pid, q, opt = "", max = 999){ const o = opt ? ` data-o="${esc(opt)}"` : ""; return `<div class="step"><button type="button" data-q="${pid}"${o} data-d="-1" aria-label="Retirer un">${svg(q > 1 ? "minus" : "x", 16)}</button><b>${q}</b><button type="button" data-q="${pid}"${o} data-d="1" aria-label="Ajouter un" ${q >= max ? "disabled" : ""}>${svg("plus", 16)}</button></div>`; }
+// Ajoute ou retire une unité d'un produit (avec son choix éventuel), sans dépasser le stock chiffré.
+function bumpCart(bid, el){
+  const pid = el.dataset.q, opt = el.dataset.from ? (vx().querySelector(`[data-optsel="${pid}"]`)?.value || "") : (el.dataset.o || "");
+  const p = db.all().produits.find(x => x.id === pid), cur = cartOf(bid).find(l => l.pid === pid && (l.opt || "") === opt)?.qte || 0;
+  setQty(bid, pid, Math.max(0, Math.min(p ? qteMax(p) : 999, cur + +el.dataset.d)), opt);
+}
 VIEWS["/boutique"] = () => {
   const s = db.all(), b = shopById(s, query.id);
   if (!b || (!b.actif && !roleIn(b))) return show(topbar("Magasin", "/boutiques") + empty("Ce magasin n'est pas disponible."));
@@ -1970,12 +2027,13 @@ VIEWS["/boutique"] = () => {
   const f = norm(shopFilter), vis = prods.filter(p => !f || norm(p.nom + " " + (p.cat || "")).includes(f));
   const cats = [...new Set(vis.map(p => p.cat || "Autres articles"))];
   const sum = cartSummary(s, b);
-  const catId = c => "cat-" + norm(c).replace(/\W+/g, "-");
+  const catId = c => "cat-" + norm(c).replace(/\W+/g, "-"), av = avisDe(s, b.id);
   show(`${topbar("", "/boutiques")}
     ${!b.actif ? `<p class="note" style="margin-bottom:12px">Aperçu : votre magasin n'est pas encore visible par les clients.</p>` : ""}
     <div class="shop-head">${shopMono(b)}
       <div style="min-width:0"><h2 style="line-height:1.2">${esc(b.nom)}</h2>
-        <p class="muted small" style="margin-top:3px">${esc(b.type)} · ${fmtKm(d)}${b.horaires ? " · " + esc(b.horaires) : ""}</p></div>
+        <p class="muted small" style="margin-top:3px">${esc(b.type)} · ${fmtKm(d)}${av.n ? " · " + noteHtml(av) : ""}</p>
+        <p class="small" style="margin-top:2px">${ouvBadge(b) || esc(b.horaires || "")}${ouverture(b) && b.horaires ? ` <span class="muted">· ${esc(b.horaires)}</span>` : ""}</p></div>
     </div>
     <p class="small" style="margin:12px 2px 0;color:var(--ink-2)">${svg("pin", 15)} ${esc(addrLines({ code: b.code || plusCode(b.lat, b.lng), quartier: b.quartier }).full)}</p>
     <div class="shop-modes">${Object.keys(MODES).filter(k => b.reception?.[k]).map(k => `<span class="badge st-n">${MODES[k]}</span>`).join("")}</div>
@@ -1988,14 +2046,18 @@ VIEWS["/boutique"] = () => {
     ${cats.length > 1 ? `<div class="chips rail" style="margin-top:14px">${cats.map(c => `<button class="chip" type="button" data-jump="${catId(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
     ${!prods.length ? `<div class="card" style="margin-top:16px"><p class="muted">${devis ? "Le catalogue n'est pas encore en ligne. Envoyez votre liste : le magasin vous répond avec un devis." : "Le catalogue n'est pas encore en ligne."}</p></div>` : ""}
     ${cats.map(c => `<p class="section-label cat-sec" id="${catId(c)}">${esc(c)}</p><div class="plist">${vis.filter(p => (p.cat || "Autres articles") === c).map(p => {
-      const q = cart.find(l => l.pid === p.id)?.qte || 0, can = panier && p.stock !== "indisponible";
-      return `<div class="prow${query.p === p.id ? " hl" : ""}${p.stock === "indisponible" ? " off" : ""}" id="prod-${p.id}">
+      const opts = optList(p), q = opts.length ? 0 : cart.find(l => l.pid === p.id && !l.opt)?.qte || 0, can = panier && dispo(p);
+      const choisis = opts.length ? cart.filter(l => l.pid === p.id && l.opt) : [];
+      return `<div class="prow${query.p === p.id ? " hl" : ""}${!dispo(p) ? " off" : ""}" id="prod-${p.id}">
         ${p.photo ? `<img class="pimg" src="${p.photo}" alt="">` : `<span class="pimg">${svg("bag", 22)}</span>`}
-        <span class="tx"><strong>${esc(p.nom)}</strong><span class="pp">${fcfa(p.prix)} <small>/ ${esc(p.unite)}</small></span>${p.stock !== "en_stock" ? stockBadge(p.stock) : ""}</span>
-        ${can ? (q ? stepper(b.id, p.id, q) : `<button class="add-r" type="button" data-q="${p.id}" data-d="1" aria-label="Ajouter ${esc(p.nom)}">${svg("plus", 20)}</button>`) : ""}
+        <span class="tx"><strong>${esc(p.nom)}</strong><span class="pp">${prixHtml(p)}</span>${stockInfo(p)}
+          ${can && opts.length ? `<select class="inline opt-sel" data-optsel="${p.id}" aria-label="Choix pour ${esc(p.nom)}">${opts.map(o => `<option>${esc(o)}</option>`).join("")}</select>` : ""}
+          ${choisis.length ? `<small class="muted">Dans le panier : ${choisis.map(l => `${esc(l.opt)} ×${l.qte}`).join(", ")}</small>` : ""}</span>
+        ${can ? (opts.length ? `<button class="add-r" type="button" data-q="${p.id}" data-d="1" data-from="1" aria-label="Ajouter ${esc(p.nom)}">${svg("plus", 20)}</button>`
+          : q ? stepper(b.id, p.id, q, "", qteMax(p)) : `<button class="add-r" type="button" data-q="${p.id}" data-d="1" aria-label="Ajouter ${esc(p.nom)}">${svg("plus", 20)}</button>`) : ""}
       </div>`; }).join("")}</div>`).join("")}
     ${sum.n ? `<div style="height:70px"></div><div class="cartbar"><a class="btn btn-primary" href="#/panier?b=${b.id}"><span>Voir le panier · ${sum.n} article${sum.n > 1 ? "s" : ""}</span><span>${fcfa(sum.total)}</span></a></div>` : ""}`);
-  on("[data-q]", el => { const pid = el.dataset.q, q = (cartOf(b.id).find(l => l.pid === pid)?.qte || 0) + +el.dataset.d; setQty(b.id, pid, Math.max(0, Math.min(999, q))); VIEWS["/boutique"](); });
+  on("[data-q]", el => { bumpCart(b.id, el); VIEWS["/boutique"](); });
   on("[data-jump]", c => $(c.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" }));
   if ($("shopSearch")) $("shopSearch").addEventListener("input", e => { shopFilter = e.target.value; const pos = e.target.selectionStart; VIEWS["/boutique"](); $("shopSearch").focus(); $("shopSearch").setSelectionRange(pos, pos); });
   if (query.p && scrolledP !== query.p){ scrolledP = query.p; setTimeout(() => $("prod-" + query.p)?.scrollIntoView({ block: "center" }), 60); }
@@ -2012,7 +2074,7 @@ function receptionHtml(b){
   return `<p class="section-label">Réception</p><div class="stack">${opts.map(([v, t, d, dis]) => `<label class="opt-card${dis ? " dis" : ""}"><input type="radio" name="rec" value="${v}" ${v === first ? "checked" : ""} ${dis ? "disabled" : ""}><span><strong>${t}</strong><small>${d}</small></span></label>`).join("")}</div>
     <div class="field" id="recDestF" style="margin-top:12px"><label for="recDest">Livrer à</label><select id="recDest">${a ? `<option value="home">Chez moi · ${esc(addrLines(a).lieu)}</option>` : ""}${favs.map(f => `<option value="${f.id}">${esc(f.nom)} · ${esc(addrOf(f.lat, f.lng).lieu)}</option>`).join("")}</select>
       <p class="hint" style="margin-top:6px">Un chantier, un bureau ? Ajoutez-le dans vos favoris.</p></div>
-    <div class="field" id="recRelF" style="margin-top:12px"><label for="recRel">Point relais</label><select id="recRel">${rs.map(r => `<option value="${esc(r.id)}" ${a?.relais?.id === r.id ? "selected" : ""}>${esc(r.nom)} · ${fmtKm(r.d)}</option>`).join("")}</select></div>
+    <div class="field" id="recRelF" style="margin-top:12px"><label for="recRel">Point relais</label><select id="recRel">${rs.map(r => { const full = relaisComplet(r.id); return `<option value="${esc(r.id)}" ${a?.relais?.id === r.id && !full ? "selected" : ""} ${full ? "disabled" : ""}>${esc(r.nom)} · ${fmtKm(r.d)}${full ? " · complet" : ""}</option>`; }).join("")}</select></div>
     <div class="field" style="margin-top:12px"><label for="recSlot">Créneau</label><select id="recSlot"><option>Dès que possible</option>${(b.creneaux || CRENEAUX).map(c => `<option>${esc(c)}</option>`).join("")}</select></div>
     <div class="field" style="margin-top:12px"><label for="recNote">Note pour le magasin <span class="opt">(facultatif)</span></label><textarea id="recNote" maxlength="300" placeholder="Ex. : appelez en arrivant au portail"></textarea></div>`;
 }
@@ -2030,7 +2092,7 @@ function readReception(){
     // Le nom privé d'un favori n'est jamais envoyé au magasin : seulement l'adresse.
     dest = { code: plusCode(src.lat, src.lng), lat: src.lat, lng: src.lng, quartier: home ? (src.quartier || "") : quartierOf(src.lat, src.lng), landmark: home ? src.landmark || "" : "", desc: home ? src.desc || "" : "" };
   }
-  if (m === "relais"){ const r = relais.find(x => x.id === $("recRel").value); if (!r) return { err: "Choisissez un point relais." }; rel = { id: r.id, nom: r.nom, lat: r.lat, lng: r.lng, quartier: r.quartier || "" }; }
+  if (m === "relais"){ const r = relais.find(x => x.id === $("recRel").value); if (!r || relaisComplet(r.id)) return { err: "Choisissez un point relais qui a de la place." }; rel = { id: r.id, nom: r.nom, lat: r.lat, lng: r.lng, quartier: r.quartier || "" }; }
   return { mode: m, dest, relais: rel, creneau: $("recSlot").value, note: val("recNote") };
 }
 function fraisEstime(b, rec){
@@ -2064,8 +2126,9 @@ VIEWS["/panier"] = async () => {
   if (!sum.n) return show(topbar("Mon panier", `/boutique?id=${b.id}`) + `<div class="card stack"><p class="muted">Votre panier est vide.</p><a class="btn btn-primary" href="#/boutique?id=${b.id}">Voir le catalogue</a></div>`);
   show(`${topbar("Mon panier", `/boutique?id=${b.id}`)}
     <p class="muted" style="margin:0 4px 12px">${esc(b.nom)}</p>
-    <div class="list">${sum.lines.map(l => `<div class="item">${thumb(l.p)}<span class="tx"><strong>${esc(l.p.nom)}</strong><small>${fcfa(l.p.prix)} / ${esc(l.p.unite)}${l.p.stock === "sur_commande" ? " · sur commande" : ""}</small></span>
-      <span style="width:118px;flex:none">${stepper(b.id, l.pid, l.qte)}</span></div>`).join("")}</div>
+    ${ouverture(b) && !ouverture(b).ouvert ? `<p class="note" style="margin-bottom:12px">${ouverture(b).txt}. Le magasin traitera votre commande à l'ouverture.</p>` : ""}
+    <div class="list">${sum.lines.map(l => `<div class="item">${thumb(l.p)}<span class="tx"><strong>${esc(l.p.nom)}${l.opt ? ` · ${esc(l.opt)}` : ""}</strong><small>${fcfa(l.p.prix)} / ${esc(l.p.unite)}${l.p.stock === "sur_commande" ? " · sur commande" : ""}</small></span>
+      <span style="width:118px;flex:none">${stepper(b.id, l.pid, l.qte, l.opt || "", qteMax(l.p))}</span></div>`).join("")}</div>
     ${receptionHtml(b)}
     <div class="card" style="margin-top:18px"><table class="lines">
       <tr class="sub"><td>Articles</td><td>${fcfa(sum.total)}</td></tr>
@@ -2074,12 +2137,12 @@ VIEWS["/panier"] = async () => {
       <p class="hint" style="margin-top:10px">Vous payez le magasin directement : à la remise, en magasin ou par Mobile Money. Aucun argent ne passe par Sédix+.</p></div>
     <p class="err" id="cartErr" hidden style="margin-top:12px"></p>
     <button class="btn btn-primary" id="sendCart" type="button" style="margin-top:14px">Envoyer la commande</button>`);
-  on("[data-q]", el => { const pid = el.dataset.q, q = (cartOf(b.id).find(l => l.pid === pid)?.qte || 0) + +el.dataset.d; setQty(b.id, pid, Math.max(0, q)); VIEWS["/panier"](); });
+  on("[data-q]", el => { bumpCart(b.id, el); VIEWS["/panier"](); });
   const upd = () => { const r = readReception(), f = fraisEstime(b, r); $("fraisRow").hidden = !r.mode || r.mode === "retrait"; $("fraisVal").textContent = "≈ " + fcfa(f); $("totVal").textContent = fcfa(sum.total + f); };
   bindReception(upd);
   $("sendCart").onclick = () => {
     const r = readReception(); if (r.err) return errBox("cartErr", r.err);
-    const c = creerCommande(b, { type: "panier", rec: r, lignes: sum.lines.map(l => ({ pid: l.pid, nom: l.p.nom, qte: l.qte, unite: l.p.unite, prix: l.p.prix })) });
+    const c = creerCommande(b, { type: "panier", rec: r, lignes: sum.lines.map(l => ({ pid: l.pid, nom: l.p.nom + (l.opt ? ` (${l.opt})` : ""), opt: l.opt || "", qte: l.qte, unite: l.p.unite, prix: l.p.prix })) });
     db.update(u => { if (u.paniers) delete u.paniers[b.id]; });
     toast("Commande envoyée"); nav(`/commande?id=${c.id}&new=1`);
   };
@@ -2135,6 +2198,7 @@ function etapes(c){
 }
 function timeline(c){
   if (c.statut === "refusee" || c.statut === "annulee") return `<p class="note" style="margin-top:12px">${c.statut === "refusee" ? "Le magasin n'a pas pu accepter." : "Commande annulée."}${c.motif ? " " + esc(c.motif) : ""}</p>`;
+  if (c.statut === "retour") return `<p class="note" style="margin-top:12px">Le colis n'a pas été retiré à temps au point relais : il est revenu au magasin. Contactez le magasin pour le récupérer.</p>`;
   const e = etapes(c), i = e.indexOf(c.statut), when = s => [...(c.historique || [])].reverse().find(h => h.s === s)?.at;
   const lab = s => s === "prete" && c.mode === "retrait" ? "Prête à retirer" : s === "livree" && c.mode === "retrait" ? "Retirée" : ST[s].t;
   return `<ol class="tl">${e.map((s, k) => `<li class="${k < i ? "done" : k === i ? "now" : ""}"><b></b>${lab(s)}${k <= i && when(s) ? `<small>${fmtDate(when(s))}</small>` : ""}</li>`).join("")}</ol>`;
@@ -2183,7 +2247,7 @@ VIEWS["/commande"] = () => {
     envoyee: "Le magasin doit confirmer votre commande.", acceptee: "Le magasin prépare votre commande.",
     prete: c.mode === "retrait" ? "Votre commande vous attend au magasin." : "Votre commande est prête. Un livreur va la prendre.",
     en_livraison: c.mode === "relais" ? "Votre colis part vers le point relais." : "Le livreur arrive chez vous.",
-    au_relais: "Votre colis vous attend au point relais.", livree: "Commande remise. Merci !", refusee: "", annulee: ""
+    au_relais: `Votre colis vous attend au point relais${gardeFin(c) ? ` jusqu'au ${fmtJour(gardeFin(c))}` : ""}.`, livree: "Commande remise. Merci !", refusee: "", annulee: "", retour: ""
   }[c.statut];
   const canPay = ["acceptee", "prete", "en_livraison", "au_relais"].includes(c.statut) && c.paiement?.statut !== "paye" && sousTotal(c) > 0;
   const moyens = Object.keys(MOYENS).filter(k => b.paiement?.[k]);
@@ -2209,11 +2273,16 @@ VIEWS["/commande"] = () => {
     </div>
     ${sousTotal(c) && !["refusee", "annulee", "devis_demande", "devis_envoye"].includes(c.statut) ? `<p class="section-label">Paiement</p><div class="card">
       ${c.paiement?.statut === "paye" ? `<p><strong>Payé</strong> · ${fcfa(c.paiement.montant)}</p><p class="muted small">${MOYENS[c.paiement.moyen] || c.paiement.moyen}${c.paiement.ref ? " · réf. " + esc(c.paiement.ref) : ""} · ${fmtDate(c.paiement.at)}</p>`
+        : c.statut === "livree" ? `<p class="muted small">Réglé directement avec le magasin.</p>`
         : `<p class="muted small">Vous payez le magasin directement${moyens.length ? " : par Mobile Money ici, ou à la remise." : " : à la remise ou en magasin."}</p>
            ${canPay && moyens.length ? `<button class="btn btn-primary" id="payBtn" type="button" style="margin-top:12px">${svg("money", 18)}Payer ${fcfa(cmdTotal(c))}</button>` : ""}`}</div>` : ""}
     ${c.statut === "livree" && c.preuve ? `<p class="section-label">Preuve de remise</p><img src="${c.preuve}" alt="Photo de la remise" style="max-width:100%;border-radius:14px">` : ""}
+    ${c.statut === "livree" ? avisHtml(c) : ""}
+    ${problemesHtml(c, b, "client")}
     <div class="stack" style="margin-top:18px">
+      ${peutRecommander(c) ? `<button class="btn btn-primary" id="reorder" type="button">${svg("repeat", 18)}Commander à nouveau</button>` : ""}
       ${b.tel ? `<a class="btn btn-secondary" href="${waTo(b.tel, `Bonjour, à propos de ma commande ${c.num} sur Sédix+.`)}" target="_blank" rel="noopener">${svg("chat", 18)}Écrire au magasin</a>` : ""}
+      ${!["devis_demande", "devis_envoye", "annulee"].includes(c.statut) ? `<a class="btn btn-outline" href="#/signaler?id=${c.id}">${svg("alert", 18)}Signaler un problème</a>` : ""}
       ${["envoyee", "devis_demande", "devis_envoye"].includes(c.statut) ? `<button class="btn btn-outline" id="cancelCmd" type="button">Annuler ${c.type === "devis" ? "la demande" : "la commande"}</button>` : ""}
     </div>
     <div class="about-sheet" id="paySheet" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle"><div class="sheet stack" id="payBody"></div></div>`);
@@ -2221,6 +2290,8 @@ VIEWS["/commande"] = () => {
   if ($("dvNo")) $("dvNo").onclick = () => { updCmd(c.id, x => { x.motif = "Devis refusé par le client."; logStatut(x, "annulee"); }); toast("Devis refusé"); VIEWS["/commande"](); };
   if ($("cancelCmd")) $("cancelCmd").onclick = () => { if (!confirm("Annuler ?")) return; updCmd(c.id, x => logStatut(x, "annulee")); toast("Annulée"); VIEWS["/commande"](); };
   if ($("payBtn")) $("payBtn").onclick = () => openPay(c, b, moyens);
+  if ($("reorder")) $("reorder").onclick = () => recommander(c);
+  bindAvis(c, VIEWS["/commande"]);
   if (live) setTimeout(() => drawLive(db.all().commandes.find(x => x.id === c.id)), 40);
   startLive(c.id, VIEWS["/commande"]);
 };
@@ -2258,6 +2329,7 @@ function openPay(c, b, moyens){
 function shopFormHtml(b){
   const x = b || { modes: { panier: true, devis: true }, reception: { domicile: true, retrait: true, relais: false }, frais: { base: 1000, parKm: 250, relais: 500 }, creneaux: CRENEAUX, paiement: {}, tel: me() };
   const chk = (id, on, t) => `<label class="check"><input type="checkbox" id="${id}" ${on ? "checked" : ""}>${t}</label>`;
+  const H = x.heures || parseHoraires(x.horaires) || { jours: [1, 2, 3, 4, 5, 6], de: "08:00", a: "18:00" };
   return `<div class="stack">
     <div class="field"><label for="bkNom">Nom du magasin</label><input id="bkNom" maxlength="60" value="${esc(x.nom || "")}" placeholder="Ex. : Quincaillerie du Carrefour"></div>
     <div class="field"><label for="bkCat">Activité</label><select id="bkCat">${CATEGORIES.map(c => `<option ${c === x.type ? "selected" : ""}>${c}</option>`).join("")}</select></div>
@@ -2266,7 +2338,9 @@ function shopFormHtml(b){
       <p class="status" id="bkStatus" hidden style="margin-top:8px"><b></b><span id="bkStatusTxt"></span></p>
       <div class="map" id="bkMap" style="height:200px;margin-top:10px"></div><p class="hint" style="margin-top:6px">Ou touchez la carte sur l'entrée du magasin.</p></div>
     <div class="field"><label for="bkQuartier">Quartier</label><input id="bkQuartier" maxlength="40" list="quartiersList" value="${esc(x.quartier || "")}"></div>
-    <div class="field"><label for="bkHoraires">Jours et horaires</label><input id="bkHoraires" maxlength="60" value="${esc(x.horaires || "")}" placeholder="Ex. : Lun-Sam · 8h-18h"></div>
+    <div class="field"><label>Jours d'ouverture</label><div class="days">${[1, 2, 3, 4, 5, 6, 0].map(d => `<label class="day"><input type="checkbox" data-day="${d}" ${H.jours.includes(d) ? "checked" : ""}><span>${JOURS[d]}</span></label>`).join("")}</div>
+      <div class="grid2" style="margin-top:10px"><div class="field"><label for="bkDe">Ouverture</label><input id="bkDe" type="time" value="${H.de}"></div><div class="field"><label for="bkA">Fermeture</label><input id="bkA" type="time" value="${H.a}"></div></div>
+      <p class="hint" style="margin-top:6px">Les clients voient si vous êtes ouvert en ce moment.</p></div>
     <div class="field"><label for="bkTel">WhatsApp du magasin</label><div class="phone"><span class="cc"><span class="flag"><i></i><i></i><i></i></span>+${CONFIG.COUNTRY_CODE}</span><input id="bkTel" inputmode="tel" value="${localPhone(x.tel)}"></div></div>
     <div class="grid2"><div class="field"><label for="bkRccm">RCCM</label><input id="bkRccm" maxlength="40" value="${esc(x.rccm || "")}"></div>
       <div class="field"><label for="bkNif">NIF</label><input id="bkNif" maxlength="40" value="${esc(x.nif || "")}"></div></div>
@@ -2299,9 +2373,12 @@ function readShopForm(){
   if (!modes.panier && !modes.devis) return { err: "Choisissez au moins un type de commande." };
   const reception = { domicile: $("bkDom").checked, retrait: $("bkRet").checked, relais: $("bkRel").checked };
   if (!reception.domicile && !reception.retrait && !reception.relais) return { err: "Choisissez au moins un mode de réception." };
+  const heures = { jours: [...vx().querySelectorAll("[data-day]:checked")].map(i => +i.dataset.day), de: $("bkDe").value || "08:00", a: $("bkA").value || "18:00" };
+  if (!heures.jours.length) return { err: "Choisissez au moins un jour d'ouverture." };
+  if (hm(heures.a) <= hm(heures.de)) return { err: "L'heure de fermeture doit être après l'ouverture." };
   stopWatch();
   return { nom, type: $("bkCat").value, lat: +bkPos.lat.toFixed(6), lng: +bkPos.lng.toFixed(6), code: plusCode(bkPos.lat, bkPos.lng),
-    quartier: val("bkQuartier").slice(0, 40), horaires: val("bkHoraires"), tel, rccm: val("bkRccm"), nif: val("bkNif"), modes, reception,
+    quartier: val("bkQuartier").slice(0, 40), heures, horaires: heuresTxt(heures), tel, rccm: val("bkRccm"), nif: val("bkNif"), modes, reception,
     frais: { base: +$("bkFBase").value.replace(/\D/g, "") || 0, parKm: +$("bkFKm").value.replace(/\D/g, "") || 0, relais: +$("bkFRel").value.replace(/\D/g, "") || 0 },
     creneaux: $("bkSlots").value.split("\n").map(x => x.trim()).filter(Boolean).slice(0, 8),
     paiement: { airtel: parsePhone($("bkAirtel").value) || "", moov: parsePhone($("bkMoov").value) || "", especes: true } };
@@ -2329,7 +2406,8 @@ VIEWS["/ma-boutique"] = () => {
   const head = `${topbar("Mon magasin", "/app", `<a class="iconbtn" href="#/boutique?id=${b.id}" aria-label="Voir comme un client">${svg("shop", 18)}</a>`)}
     ${shops.length > 1 ? `<div class="chips rail" style="margin-bottom:12px">${shops.map(x => `<a class="chip${x.id === b.id ? " on" : ""}" href="#/ma-boutique?id=${x.id}">${esc(x.nom)}</a>`).join("")}<a class="chip" href="#/ma-boutique?new=1">${svg("plus", 14)}</a></div>` : ""}
     <div class="card"><div class="row" style="justify-content:space-between"><h2>${esc(b.nom)}</h2>${b.statut === "active" ? '<span class="badge st-g">Visible</span>' : b.statut === "refusee" ? '<span class="badge st-n">Refusé</span>' : b.statut === "suspendue" ? '<span class="badge st-n">Suspendu</span>' : '<span class="badge st-y">En vérification</span>'}</div>
-      <p class="muted small">${esc(b.type)} · ${ROLES[role]}${b.essaiJusqua && !b.payeJusqua ? ` · essai gratuit jusqu'au ${fmtJour(b.essaiJusqua)}` : b.payeJusqua ? ` · abonnement jusqu'au ${fmtJour(b.payeJusqua)}` : ""}</p></div>`;
+      <p class="muted small">${esc(b.type)} · ${ROLES[role]}${b.essaiJusqua && !b.payeJusqua ? ` · essai gratuit jusqu'au ${fmtJour(b.essaiJusqua)}` : b.payeJusqua ? ` · abonnement jusqu'au ${fmtJour(b.payeJusqua)}` : ""}</p></div>
+    ${b.statut === "active" ? aboBandeau(b) : ""}`;
   if (role === "livreur") return show(head + `<div class="card stack" style="margin-top:12px"><p class="muted">Vous êtes livreur pour ce magasin. Vos courses sont dans l'espace livreur.</p><a class="btn btn-primary" href="#/livreur">Mes courses</a></div>`);
   if (b.statut !== "active" && t === "catalogue"){
     // Le catalogue se prépare pendant la vérification
@@ -2345,9 +2423,9 @@ VIEWS["/ma-boutique"] = () => {
     return;
   }
   const nouv = s.commandes.filter(c => c.boutique === b.id && ["envoyee", "devis_demande"].includes(c.statut)).length;
-  const tabs = [["commandes", `Commandes${nouv ? ` (${nouv})` : ""}`], ["catalogue", "Catalogue"]].concat(role === "gerant" ? [["equipe", "Équipe"], ["reglages", "Réglages"]] : []);
+  const tabs = [["commandes", `Commandes${nouv ? ` (${nouv})` : ""}`], ["catalogue", "Catalogue"]].concat(role === "gerant" ? [["chiffres", "Chiffres"], ["equipe", "Équipe"], ["reglages", "Réglages"]] : []);
   const seg = `<nav class="seg" aria-label="Rubriques">${tabs.map(([k, l]) => `<a href="#/ma-boutique?id=${b.id}&t=${k}" ${k === t ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
-  const body = { commandes: shopOrders, catalogue: shopCatalogue, equipe: shopTeam, reglages: shopSettings }[t] || shopOrders;
+  const body = { commandes: shopOrders, catalogue: shopCatalogue, chiffres: shopStats, equipe: shopTeam, reglages: shopSettings }[t] || shopOrders;
   show(head + `<div style="margin-top:14px">${seg}</div><div id="shopBody"></div>`);
   body(b, s, role);
 };
@@ -2372,12 +2450,15 @@ function shopCatalogue(b, s){
       <a href="#/ma-boutique/produit?b=${b.id}&id=${p.id}" aria-label="Modifier ${esc(p.nom)}">${thumb(p)}</a>
       <span class="tx"><strong>${esc(p.nom)}</strong><span class="cat-edit">
         <input class="inline" data-price="${p.id}" inputmode="numeric" value="${p.prix}" aria-label="Prix de ${esc(p.nom)} en FCFA"><small>FCFA / ${esc(p.unite)}</small>
-        <select class="inline" data-stock="${p.id}" aria-label="Stock de ${esc(p.nom)}">${Object.entries(STOCK).map(([k, [l]]) => `<option value="${k}" ${k === p.stock ? "selected" : ""}>${l}</option>`).join("")}</select></span></span></div>`).join("")}</div>`
+        <select class="inline" data-stock="${p.id}" aria-label="Stock de ${esc(p.nom)}">${Object.entries(STOCK).map(([k, [l]]) => `<option value="${k}" ${k === p.stock ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <input class="inline" data-qte="${p.id}" inputmode="numeric" value="${p.qte ?? ""}" placeholder="Qté" style="width:64px" aria-label="Quantité en stock de ${esc(p.nom)} (facultatif)"></span>
+        ${enPromo(p) || optList(p).length ? `<small class="muted" style="display:block;margin-top:4px">${[enPromo(p) && `Promo -${remise(p)} %`, optList(p).length && `Choix : ${esc(optList(p).join(", "))}`].filter(Boolean).join(" · ")}</small>` : ""}</span></div>`).join("")}</div>`
       : empty("Pas encore de produit. Ajoutez-les un par un, ou importez votre fichier Excel.")}`;
-  const save = (id, k, v) => { db.tx(s => { const p = s.produits.find(x => x.id === id); if (p){ p[k] = v; p.maj = nowIso(); } }); toast(k === "prix" ? "Prix mis à jour" : "Stock mis à jour"); };
+  const save = (id, k, v) => { db.tx(s => { const p = s.produits.find(x => x.id === id); if (p){ if (v === null) delete p[k]; else p[k] = v; p.maj = nowIso(); } }); toast(k === "prix" ? "Prix mis à jour" : "Stock mis à jour"); };
+  $("shopBody").querySelectorAll("[data-qte]").forEach(i => i.onchange = () => { const t = i.value.replace(/\D/g, ""); i.value = t; save(i.dataset.qte, "qte", t === "" ? null : +t); });
   $("shopBody").querySelectorAll("[data-price]").forEach(i => i.onchange = () => { const v = +i.value.replace(/\D/g, ""); i.value = v; save(i.dataset.price, "prix", v); });
   $("shopBody").querySelectorAll("[data-stock]").forEach(i => i.onchange = () => save(i.dataset.stock, "stock", i.value));
-  $("csvModel").onclick = () => download("modele-catalogue-sedix.csv", "nom;prix;unite;stock;categorie\nCiment 50 kg;5500;sac;en stock;Matériaux\nFer à béton 10 mm;4200;barre;en stock;Matériaux\nPeinture blanche 20 L;32000;pièce;sur commande;Peinture\n");
+  $("csvModel").onclick = () => download("modele-catalogue-sedix.csv", "nom;prix;unite;stock;categorie;quantite;prix_avant;choix\nCiment 50 kg;5500;sac;en stock;Matériaux;120;;\nFer à béton 10 mm;4200;barre;en stock;Matériaux;;4500;\nPeinture blanche 20 L;32000;pièce;sur commande;Peinture;;;Blanc, Crème\n");
   $("csvIn").onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     const buf = await f.arrayBuffer(); let txt;
@@ -2406,7 +2487,9 @@ function importCatalogue(bid, txt){
   const rows = parseCsv(txt); if (rows.length < 2) return { err: "Fichier vide ou illisible." };
   const h = rows[0].map(x => norm(x));
   const col = names => h.findIndex(x => names.some(n => x.startsWith(n)));
-  const iN = col(["nom", "produit", "article", "designation"]), iP = col(["prix", "tarif"]), iU = col(["unite"]), iS = col(["stock", "statut", "dispo"]), iC = col(["categorie", "rayon", "famille"]);
+  const iN = col(["nom", "produit", "article", "designation"]), iU = col(["unite"]), iS = col(["stock", "statut", "dispo"]), iC = col(["categorie", "rayon", "famille"]);
+  const iA = col(["prix avant", "prix_avant", "ancien prix", "prix barre"]), iP = h.findIndex((x, k) => k !== iA && ["prix", "tarif"].some(n => x.startsWith(n)));
+  const iQ = col(["quantite", "qte", "quantité"]), iO = col(["choix", "options", "tailles", "couleurs", "variantes"]);
   if (iN < 0 || iP < 0) return { err: "Il faut au moins les colonnes « nom » et « prix »." };
   const stockOf = v => { const n = norm(v); return !n || /^(en stock|oui|1|dispo)/.test(n) ? "en_stock" : /commande/.test(n) ? "sur_commande" : /^(non|0|indispo|rupture|epuise)/.test(n) ? "indisponible" : "en_stock"; };
   const uniteOf = v => { const n = norm(v); return UNITES.find(u => norm(u) === n) || (v || "pièce").trim().slice(0, 12) || "pièce"; };
@@ -2417,6 +2500,10 @@ function importCatalogue(bid, txt){
       if (!nom || !prix){ skip++; continue; }
       const p = s.produits.find(x => x.boutique === bid && norm(x.nom) === norm(nom));
       const d = { prix, unite: iU >= 0 ? uniteOf(r[iU]) : (p?.unite || "pièce"), stock: iS >= 0 ? stockOf(r[iS]) : (p?.stock || "en_stock"), cat: iC >= 0 ? (r[iC] || "").trim().slice(0, 30) : (p?.cat || ""), maj: nowIso() };
+      const num = i => { const t = String(r[i] || "").replace(/[^\d]/g, ""); return t === "" ? null : +t; };
+      if (iQ >= 0){ const q = num(iQ); if (q === null) delete d.qte; else d.qte = q; }
+      if (iA >= 0){ const a = num(iA); d.prixAvant = a && a > prix ? a : null; }
+      if (iO >= 0) d.options = String(r[iO] || "").trim().slice(0, 120);
       if (p){ Object.assign(p, d); upd++; } else { s.produits.push({ id: uid("p"), boutique: bid, nom, photo: null, ...d }); add++; }
     }
   });
@@ -2435,7 +2522,11 @@ VIEWS["/ma-boutique/produit"] = () => {
       <div class="field"><label for="ppNom">Nom</label><input id="ppNom" maxlength="80" value="${esc(p?.nom || "")}" placeholder="Ex. : Ciment 50 kg"></div>
       <div class="grid2"><div class="field"><label for="ppPrix">Prix (FCFA)</label><input id="ppPrix" inputmode="numeric" value="${p?.prix ?? ""}"></div>
         <div class="field"><label for="ppUnite">Unité</label><select id="ppUnite">${UNITES.map(u => `<option ${u === (p?.unite || "pièce") ? "selected" : ""}>${u}</option>`).join("")}</select></div></div>
-      <div class="field"><label for="ppStock">Stock</label><select id="ppStock">${Object.entries(STOCK).map(([k, [l]]) => `<option value="${k}" ${k === (p?.stock || "en_stock") ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+      <div class="grid2"><div class="field"><label for="ppStock">Stock</label><select id="ppStock">${Object.entries(STOCK).map(([k, [l]]) => `<option value="${k}" ${k === (p?.stock || "en_stock") ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+        <div class="field"><label for="ppQte">Quantité <span class="opt">(facult.)</span></label><input id="ppQte" inputmode="numeric" value="${p?.qte ?? ""}" placeholder="Ex. : 40"></div></div>
+      <p class="hint" style="margin-top:-6px">Avec une quantité, le client ne peut pas commander plus que le stock, et il baisse quand vous acceptez une commande.</p>
+      <div class="field"><label for="ppAvant">Prix avant promotion <span class="opt">(facultatif)</span></label><input id="ppAvant" inputmode="numeric" value="${p?.prixAvant ?? ""}" placeholder="Laissez vide s'il n'y a pas de promotion"></div>
+      <div class="field"><label for="ppOpts">Choix proposés <span class="opt">(facultatif)</span></label><input id="ppOpts" maxlength="120" value="${esc(p?.options || "")}" placeholder="Ex. : S, M, L, XL ou Noir, Bleu"><p class="hint" style="margin-top:6px">Tailles, couleurs… séparés par des virgules. Le client choisit en ajoutant au panier.</p></div>
       <div class="field"><label for="ppCat">Rayon <span class="opt">(facultatif)</span></label><input id="ppCat" maxlength="30" list="ppCats" value="${esc(p?.cat || "")}" placeholder="Ex. : Matériaux"><datalist id="ppCats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist></div>
       <p class="err" id="ppErr" hidden></p>
       <button class="btn btn-primary" id="ppSave" type="button">Enregistrer</button>
@@ -2446,7 +2537,9 @@ VIEWS["/ma-boutique/produit"] = () => {
     const nom = val("ppNom"), prix = +val("ppPrix").replace(/\D/g, "");
     if (!nom) return errBox("ppErr", "Indiquez le nom du produit.");
     if (!prix) return errBox("ppErr", "Indiquez le prix.");
-    db.tx(s => { const d = { nom, prix, unite: $("ppUnite").value, stock: $("ppStock").value, cat: val("ppCat"), photo: prodPhoto, maj: nowIso() };
+    const qt = val("ppQte").replace(/\D/g, ""), avant = +val("ppAvant").replace(/\D/g, "");
+    if (avant && avant <= prix) return errBox("ppErr", "Le prix avant promotion doit être plus élevé que le prix.");
+    db.tx(s => { const d = { nom, prix, unite: $("ppUnite").value, stock: $("ppStock").value, cat: val("ppCat"), photo: prodPhoto, qte: qt === "" ? null : +qt, prixAvant: avant || null, options: val("ppOpts"), maj: nowIso() };
       const x = p && s.produits.find(y => y.id === p.id); if (x) Object.assign(x, d); else s.produits.push({ id: uid("p"), boutique: b.id, ...d }); });
     toast("Produit enregistré"); nav(back);
   };
@@ -2500,10 +2593,12 @@ VIEWS["/ma-boutique/commande"] = () => {
       ${c.mode === "domicile" ? `<div class="item"><span class="ico ico-g">${svg("home")}</span><span class="tx"><strong>${esc(dest.l1)} · ${esc(dest.l2)}</strong><small>${esc(dest.quartier || CONFIG.CITY)}${c.dest.landmark ? " · Repère : " + esc(c.dest.landmark) : ""}${c.dest.desc ? " · " + esc(c.dest.desc) : ""}</small></span></div>
         ${item(mapsUrl(c.dest.lat, c.dest.lng), "nav", "b", "Itinéraire jusqu'à la porte", fmtKm(km([b.lat, b.lng], [c.dest.lat, c.dest.lng])) + " du magasin", CHEV, true)}` : ""}
       ${c.mode === "relais" ? `<div class="item"><span class="ico ico-b">${svg("box")}</span><span class="tx"><strong>${esc(c.relais.nom)}</strong><small>Point relais choisi par le client</small></span></div>` : ""}
-      ${item(waTo(c.client, `Bonjour, ${b.nom} au sujet de votre ${c.type === "devis" ? "demande" : "commande"} ${c.num} sur Sédix+.`), "chat", "g", "Écrire au client", "Sur WhatsApp", CHEV, true)}
+      ${c.client === "supprime" ? `<div class="item"><span class="ico ico-n">${svg("users")}</span><span class="tx"><strong>Compte client supprimé</strong></span></div>`
+        : item(waTo(c.client, `Bonjour, ${b.nom} au sujet de votre ${c.type === "devis" ? "demande" : "commande"} ${c.num} sur Sédix+.`), "chat", "g", "Écrire au client", "Sur WhatsApp", CHEV, true)}
       ${c.note ? `<div class="item"><span class="ico ico-n">${svg("edit")}</span><span class="tx"><strong>Note</strong><small>${esc(c.note)}</small></span></div>` : ""}
     </div>
     ${c.type === "devis" && (c.demande || c.photo) ? `<p class="section-label">Demande du client</p><div class="card">${c.demande ? `<p style="white-space:pre-line">${esc(c.demande)}</p>` : ""}${c.photo ? `<img src="${c.photo}" alt="Photo jointe" style="margin-top:10px;max-width:100%;border-radius:12px">` : ""}</div>` : ""}
+    ${problemesHtml(c, b, "magasin")}
     <div id="actZone"></div>
     ${c.statut !== "devis_demande" && sousTotal(c) ? `<p class="section-label">Détail</p><div class="card">${linesTable(c)}
       <p class="muted small" style="margin-top:10px">${c.paiement?.statut === "paye" ? `Payé · ${MOYENS[c.paiement.moyen] || "Espèces"}${c.paiement.ref ? " · réf. " + esc(c.paiement.ref) : ""}` : "Pas encore payé."}</p>
@@ -2540,7 +2635,12 @@ VIEWS["/ma-boutique/commande"] = () => {
       <button class="btn btn-primary" id="accept" type="button">Accepter la commande</button>
       <button class="btn btn-outline btn-sm" id="refuse" type="button">Refuser</button>${refuseHtml}</div>`;
     bindRefuse();
-    $("accept").onclick = () => { updCmd(c.id, x => { if (c.mode !== "retrait") x.frais = +($("acFrais").value.replace(/\D/g, "") || 0); x.fraisConfirme = true; x.delai = val("acDelai"); logStatut(x, "acceptee"); }); toast("Commande acceptée"); refresh(); };
+    $("accept").onclick = () => {
+      updCmd(c.id, x => { if (c.mode !== "retrait") x.frais = +($("acFrais").value.replace(/\D/g, "") || 0); x.fraisConfirme = true; x.delai = val("acDelai"); logStatut(x, "acceptee"); });
+      // Le stock chiffré baisse à l'acceptation
+      db.tx(s => c.lignes.forEach(l => { const p = s.produits.find(x => x.id === l.pid); if (p && p.qte != null && p.qte !== "") p.qte = Math.max(0, +p.qte - l.qte); }));
+      toast("Commande acceptée"); refresh();
+    };
   } else if (c.statut === "devis_envoye"){
     z.innerHTML = `<div class="card" style="margin-top:12px"><p class="muted">Devis envoyé. En attente de la réponse du client.</p></div>`;
   } else if (c.statut === "acceptee"){
@@ -2554,23 +2654,27 @@ VIEWS["/ma-boutique/commande"] = () => {
       <a class="btn btn-secondary btn-sm" href="#/etiquette?id=${c.id}">${svg("print", 18)}Imprimer l'étiquette du colis</a>
       ${c.livreur ? `<p>Confiée à ${liv.phone === me() ? "vous" : fmtPhone(liv.phone)}${c.course === "ouverte" ? " (livreur partenaire)" : ""}. Il n'a pas encore récupéré le colis.</p>
           <button class="btn btn-outline btn-sm" id="unassign" type="button">Changer de livreur</button>`
-        : c.course === "ouverte" ? `<p>Course proposée aux livreurs partenaires Sédix+. En attente d'un livreur.</p><button class="btn btn-outline btn-sm" id="unassign" type="button">Annuler la course</button>`
+        : c.course === "ouverte" ? `<p>Course proposée aux livreurs partenaires Sédix+. En attente d'un livreur.</p>${c.proposeA && Date.now() < c.proposeJusqua ? `<p class="muted small">Proposée d'abord au livreur disponible le plus proche${c.proposeKm != null ? ` (à ${fmtKm(c.proposeKm)})` : ""}, puis à tous dans 2 minutes.</p>` : ""}<button class="btn btn-outline btn-sm" id="unassign" type="button">Annuler la course</button>`
         : `<label class="opt-card"><input type="radio" name="who" value="me" checked><span><strong>Notre livreur</strong><small>Vous, ou un livreur de votre équipe.</small></span></label>
            <select class="input" id="whoSel">${livreursMag.map(m => `<option value="${m.phone}">${m.phone === me() ? "Moi-même" : fmtPhone(m.phone)} · ${ROLES[m.role]}</option>`).join("")}</select>
            <label class="opt-card"><input type="radio" name="who" value="sedix"><span><strong>Livreur partenaire Sédix+</strong><small>La course est proposée aux livreurs vérifiés les plus proches.</small></span></label>
            <button class="btn btn-primary" id="assign" type="button">Confier la livraison</button>`}</div>`;
     if ($("assign")) $("assign").onclick = () => {
       const w = vx().querySelector("[name=who]:checked").value;
-      updCmd(c.id, x => { if (w === "sedix"){ x.course = "ouverte"; x.livreur = null; } else { x.course = "magasin"; x.livreur = $("whoSel").value; } });
+      const proche = w === "sedix" ? livreurProche(db.all(), b) : null;
+      updCmd(c.id, x => { if (w === "sedix"){ x.course = "ouverte"; x.livreur = null; x.proposeA = proche?.l.phone || null; x.proposeKm = proche ? +proche.d.toFixed(2) : null; x.proposeJusqua = proche ? Date.now() + 120000 : null; } else { x.course = "magasin"; x.livreur = $("whoSel").value; } });
       toast(w === "sedix" ? "Course proposée aux livreurs" : "Livraison confiée"); refresh();
     };
     if ($("unassign")) $("unassign").onclick = () => { updCmd(c.id, x => { x.course = null; x.livreur = null; }); refresh(); };
   } else if (c.statut === "en_livraison"){
     z.innerHTML = `<div class="card" style="margin-top:12px"><p>En route avec ${c.livreur === me() ? "vous" : fmtPhone(c.livreur)}.</p></div>`;
   } else if (c.statut === "au_relais"){
-    z.innerHTML = `<div class="card" style="margin-top:12px"><p>Le colis attend le client au point relais ${esc(c.relais.nom)}.</p></div>`;
+    z.innerHTML = `<div class="card" style="margin-top:12px"><p>Le colis attend le client au point relais ${esc(c.relais.nom)}${gardeFin(c) ? `, jusqu'au ${fmtJour(gardeFin(c))}` : ""}.</p></div>`;
+  } else if (c.statut === "retour"){
+    z.innerHTML = `<div class="card" style="margin-top:12px"><p>Le client n'a pas retiré le colis à temps : le point relais l'a rendu. Contactez le client.</p></div>`;
   }
   if ($("cashOk")) $("cashOk").onclick = () => { updCmd(c.id, x => x.paiement = { statut: "paye", moyen: "especes", montant: cmdTotal(x), at: nowIso() }); toast("Paiement noté"); refresh(); };
+  bindProblemes(c, refresh);
   if (c.statut === "en_livraison") setTimeout(() => drawLive(c), 40);
   startLive(c.id, refresh);
 };
@@ -2632,8 +2736,11 @@ VIEWS["/livreur"] = () => {
   }
   const partner = L_ && L_.statut === "active";
   const mine = mesCourses(s), from = L_?.pos ? [L_.pos.lat, L_.pos.lng] : origin();
-  const dispo = partner && L_.disponible ? s.commandes.filter(c => c.course === "ouverte" && !c.livreur && c.statut === "prete").map(c => { const b = shopById(s, c.boutique); return { c, b, d: b ? km(from, [b.lat, b.lng]) : 0 }; }).sort((x, y) => x.d - y.d) : [];
-  const done = s.commandes.filter(c => c.livreur === me() && (c.statut === "livree" || c.statut === "au_relais")).slice(0, 8);
+  // Une course est d'abord proposée au livreur le plus proche pendant 2 minutes, puis à tous.
+  const pourMoi = c => c.proposeA === me() && Date.now() < c.proposeJusqua;
+  const courses = partner && L_.disponible ? s.commandes.filter(c => c.course === "ouverte" && !c.livreur && c.statut === "prete" && (!c.proposeA || pourMoi(c) || Date.now() >= c.proposeJusqua))
+    .map(c => { const b = shopById(s, c.boutique); return { c, b, d: b ? km(from, [b.lat, b.lng]) : 0 }; }).sort((x, y) => pourMoi(y.c) - pourMoi(x.c) || x.d - y.d) : [];
+  const done = s.commandes.filter(c => c.livreur === me() && ["livree", "au_relais", "retour"].includes(c.statut));
   const dTo = c => c.mode === "relais" ? c.relais?.quartier || c.relais?.nom : addrLines(c.dest).lieu;
   show(`${topbar("Espace livreur", "/app", `<a class="iconbtn" href="#/scanner" aria-label="Scanner un colis">${svg("qr", 18)}</a>`)}
     ${L_?.statut === "verification" ? `<div class="card stack" style="margin-bottom:12px"><p>Votre compte livreur partenaire est en vérification.</p>${TEST() ? `<button class="btn btn-outline btn-sm" id="lvTestOk" type="button">Valider maintenant (mode test)</button>` : ""}</div>` : ""}
@@ -2642,10 +2749,10 @@ VIEWS["/livreur"] = () => {
       <button class="btn ${L_.disponible ? "btn-outline" : "btn-primary"} btn-sm" id="lvDispo" type="button" style="width:auto">${L_.disponible ? "Me mettre en pause" : "Je suis disponible"}</button></div>` : ""}
     <p class="section-label">Mes courses</p>
     ${mine.length ? `<div class="list">${mine.map(c => item(`#/livreur/course?id=${c.id}`, "bike", "b", `${esc(c.boutiqueNom)} → ${esc(dTo(c))}`, `${c.num} · ${ST[c.statut].t}${c.frais ? " · " + fcfa(c.frais) : ""}`)).join("")}</div>` : empty("Aucune course en cours.")}
-    ${partner ? `<p class="section-label">Courses disponibles</p>${!L_.disponible ? empty("Passez en « disponible » pour voir les courses.") : dispo.length ? `<div class="list">${dispo.map(({ c, b, d }) => `<div class="item"><span class="ico ico-y">${svg("bag")}</span>
-        <span class="tx"><strong>${esc(c.boutiqueNom)} → ${esc(dTo(c))}</strong><small>À ${fmtKm(d)} de vous · trajet ${fmtKm(km([b.lat, b.lng], c.mode === "relais" ? [c.relais.lat, c.relais.lng] : [c.dest.lat, c.dest.lng]))}${c.frais ? " · " + fcfa(c.frais) : ""}</small></span>
+    ${partner ? `<p class="section-label">Courses disponibles</p>${!L_.disponible ? empty("Passez en « disponible » pour voir les courses.") : courses.length ? `<div class="list">${courses.map(({ c, b, d }) => `<div class="item"><span class="ico ico-y">${svg("bag")}</span>
+        <span class="tx"><strong>${esc(c.boutiqueNom)} → ${esc(dTo(c))}</strong>${pourMoi(c) ? `<small class="ouv-on">Proposée à vous en priorité</small>` : ""}<small>À ${fmtKm(d)} de vous · trajet ${fmtKm(km([b.lat, b.lng], c.mode === "relais" ? [c.relais.lat, c.relais.lng] : [c.dest.lat, c.dest.lng]))}${c.frais ? " · " + fcfa(c.frais) : ""}</small></span>
         <button class="btn btn-primary btn-sm" data-take="${c.id}" type="button" style="width:auto">Prendre</button></div>`).join("")}</div>` : empty("Pas de course pour l'instant.")}` : ""}
-    ${done.length ? `<p class="section-label">Terminées</p><div class="list">${done.map(c => item(`#/livreur/course?id=${c.id}`, "check", "g", `${esc(c.boutiqueNom)} · ${c.num}`, `${ST[c.statut].t} · ${ago(c.maj)}`)).join("")}</div>` : ""}`);
+    ${done.length ? gainsHtml(done) : ""}`);
   if ($("lvTestOk")) $("lvTestOk").onclick = () => { db.tx(s => { const l = s.livreurs.find(l => l.phone === me()); l.statut = "active"; l.disponible = true; }); toast("Compte livreur validé"); VIEWS["/livreur"](); };
   if ($("lvDispo")) $("lvDispo").onclick = () => {
     const turnOn = !L_.disponible;
@@ -2703,16 +2810,24 @@ VIEWS["/mon-relais"] = async () => {
   }
   const r = mes.find(x => x.id === query.id) || mes[0];
   const colis = s.commandes.filter(c => c.mode === "relais" && c.relais?.id === r.id);
-  const recevoir = colis.filter(c => ["prete", "en_livraison", "acceptee"].includes(c.statut)), remettre = colis.filter(c => c.statut === "au_relais"), fini = colis.filter(c => c.statut === "livree").slice(0, 8);
+  const recevoir = colis.filter(c => ["prete", "en_livraison", "acceptee"].includes(c.statut)), remettre = colis.filter(c => c.statut === "au_relais"), fini = colis.filter(c => ["livree", "retour"].includes(c.statut)).slice(0, 8);
+  const cap = r.capacite || 20, charge = remettre.length + recevoir.length;
   show(`${topbar("Mon point relais", "/app", `<a class="iconbtn" href="#/scanner" aria-label="Scanner un colis">${svg("qr", 18)}</a>`)}
-    <div class="card"><h2>${esc(r.nom)}</h2><p class="muted small">${esc(r.type)}${r.quartier ? " · " + esc(r.quartier) : ""}${r.horaires ? " · " + esc(r.horaires) : ""}</p></div>
+    <div class="card"><h2>${esc(r.nom)}</h2><p class="muted small">${esc(r.type)}${r.quartier ? " · " + esc(r.quartier) : ""}${r.horaires ? " · " + esc(r.horaires) : ""}</p>
+      <div class="row" style="justify-content:space-between;margin-top:12px;gap:10px"><span class="small"><b>${charge}</b> colis sur <b>${cap}</b> places${charge >= cap ? ` · <span class="ouv-off">complet</span>` : ""}</span>
+        <label class="small row" style="gap:6px">Places <input class="inline" id="rlCap" inputmode="numeric" value="${cap}" style="width:60px" aria-label="Nombre de colis que vous pouvez garder"></label></div>
+      <p class="hint" style="margin-top:6px">Quand c'est complet, les clients ne peuvent plus choisir votre point relais. Un colis est gardé ${GARDE_JOURS} jours.</p></div>
     <p class="section-label">À remettre (${remettre.length})</p>
-    ${remettre.length ? `<div class="stack">${remettre.map(c => `<div class="card" id="rc-${c.id}"><div class="row" style="justify-content:space-between"><strong>${c.num}</strong><span class="muted small">${esc(c.boutiqueNom)} · arrivé ${ago(c.maj)}</span></div>
+    ${remettre.length ? `<div class="stack">${remettre.map(c => { const fin = gardeFin(c), passe = fin && fin < new Date(); return `<div class="card${passe ? " pb" : ""}" id="rc-${c.id}"><div class="row" style="justify-content:space-between"><strong>${c.num}</strong><span class="muted small">${esc(c.boutiqueNom)} · arrivé ${ago(arriveRelais(c) || c.maj)}</span></div>
+        ${fin ? `<p class="small ${passe ? "ouv-off" : "muted"}" style="margin-top:4px">${passe ? `Délai dépassé depuis le ${fmtJour(fin)}. Rendez le colis au magasin.` : `À garder jusqu'au ${fmtJour(fin)}`}</p>` : ""}
+        ${passe ? `<button class="btn btn-outline btn-sm" data-ret="${c.id}" type="button" style="margin-top:8px">Colis rendu au magasin</button>` : ""}
         <div class="row" style="margin-top:10px"><input class="input" data-code="${c.id}" inputmode="numeric" maxlength="4" placeholder="Code du client" style="flex:1"><button class="btn btn-primary btn-sm" data-give="${c.id}" type="button" style="width:auto">Remettre</button></div>
-        <p class="err" id="rcErr-${c.id}" hidden style="margin-top:6px"></p></div>`).join("")}</div>` : empty("Aucun colis à remettre.")}
+        <p class="err" id="rcErr-${c.id}" hidden style="margin-top:6px"></p></div>`; }).join("")}</div>` : empty("Aucun colis à remettre.")}
     <p class="section-label">Annoncés (${recevoir.length})</p>
     ${recevoir.length ? `<div class="list">${recevoir.map(c => `<div class="item"><span class="ico ico-b">${svg("truck")}</span><span class="tx"><strong>${c.num} · ${esc(c.boutiqueNom)}</strong><small>${ST[c.statut].t}</small></span></div>`).join("")}</div>` : empty("Aucun colis annoncé.")}
-    ${fini.length ? `<p class="section-label">Remis récemment</p><div class="list">${fini.map(c => `<div class="item"><span class="ico ico-g">${svg("check")}</span><span class="tx"><strong>${c.num}</strong><small>${ago(c.maj)}</small></span></div>`).join("")}</div>` : ""}`);
+    ${fini.length ? `<p class="section-label">Remis récemment</p><div class="list">${fini.map(c => `<div class="item"><span class="ico ico-${c.statut === "retour" ? "n" : "g"}">${svg(c.statut === "retour" ? "repeat" : "check")}</span><span class="tx"><strong>${c.num}</strong><small>${ST[c.statut].t} · ${ago(c.maj)}</small></span></div>`).join("")}</div>` : ""}`);
+  $("rlCap").onchange = () => { const n = Math.max(1, Math.min(500, +$("rlCap").value.replace(/\D/g, "") || 20)); db.tx(s => { const x = s.relaisValides.find(y => y.id === r.id); if (x) x.capacite = n; }); toast("Capacité enregistrée"); VIEWS["/mon-relais"](); };
+  on("[data-ret]", el => { if (!confirm("Le colis a bien été rendu au magasin ?")) return; updCmd(el.dataset.ret, x => logStatut(x, "retour")); toast("Colis noté comme rendu"); VIEWS["/mon-relais"](); });
   if (query.c) setTimeout(() => { const el = $("rc-" + query.c); if (el){ el.scrollIntoView({ block: "center" }); el.querySelector("input").focus(); } }, 60);
   on("[data-give]", el => {
     const id = el.dataset.give, c = db.all().commandes.find(x => x.id === id), code = vx().querySelector(`[data-code="${id}"]`).value.trim();
@@ -2844,19 +2959,37 @@ function inscrireRegistre(a){
    ========================================================= */
 VIEWS["/admin"] = () => {
   if (!isAdmin()) return nav("/app");
-  const s = db.all(), t = query.t || "boutiques";
-  const tabs = [["boutiques", "Magasins"], ["livreurs", "Livreurs"], ["relais", "Relais"], ["partenaires", "Partenaires"], ["registre", "Registre"]];
+  const s = db.all(), t = query.t || "chiffres";
+  const nPb = s.commandes.reduce((t, c) => t + (c.problemes || []).filter(x => x.statut === "ouvert").length, 0);
+  const tabs = [["chiffres", "Chiffres"], ["boutiques", "Magasins"], ["signalements", `Signalements${nPb ? ` (${nPb})` : ""}`], ["livreurs", "Livreurs"], ["relais", "Relais"], ["partenaires", "Partenaires"], ["registre", "Registre"]];
   const seg = `<nav class="seg">${tabs.map(([k, l]) => `<a href="#/admin?t=${k}" ${k === t ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
   const act = (id, ok, no) => `<div class="grid2" style="margin-top:10px">${no ? `<button class="btn btn-outline btn-sm" data-no="${id}" type="button">${no}</button>` : "<span></span>"}<button class="btn btn-primary btn-sm" data-ok="${id}" type="button">${ok}</button></div>`;
   let body = "";
   if (t === "boutiques"){
-    const att = s.boutiques.filter(b => b.statut === "verification"), act_ = s.boutiques.filter(b => b.statut === "active");
+    const att = s.boutiques.filter(b => b.statut === "verification"), act_ = s.boutiques.filter(b => b.statut === "active").sort((x, y) => (aboInfo(x)?.j ?? 999) - (aboInfo(y)?.j ?? 999)), susp = s.boutiques.filter(b => b.statut === "suspendue");
     body = `<p class="section-label" style="margin-top:4px">À vérifier (${att.length})</p>${att.length ? att.map(b => `<div class="card" style="margin-bottom:10px"><strong>${esc(b.nom)}</strong>
         <p class="muted small">${esc(b.type)} · ${esc(addrLines(b).full)}</p><p class="small">RCCM : ${esc(b.rccm || "—")} · NIF : ${esc(b.nif || "—")} · ${fmtPhone(b.tel)}</p>
         <a class="link small" href="${mapsUrl(b.lat, b.lng)}" target="_blank" rel="noopener">Voir sur la carte</a>${act(b.id, "Valider (2 mois d'essai)", "Refuser")}</div>`).join("") : empty("Rien à vérifier.")}
-      <p class="section-label">Visibles (${act_.length})</p>${act_.length ? `<div class="list">${act_.map(b => `<div class="item"><span class="ico ico-y">${svg("bag")}</span><span class="tx"><strong>${esc(b.nom)}</strong>
-        <small>${b.payeJusqua ? "Payé jusqu'au " + fmtJour(b.payeJusqua) : "Essai jusqu'au " + fmtJour(b.essaiJusqua)}</small></span><button class="btn btn-secondary btn-sm" data-pay="${b.id}" type="button" style="width:auto">+1 mois payé</button></div>`).join("")}</div>
-        <p class="hint" style="margin:8px 4px">L'abonnement est payé hors de l'application : notez ici le paiement reçu.</p>` : empty("Aucun magasin visible.")}`;
+      <p class="section-label">Visibles (${act_.length})</p>${act_.length ? `<div class="stack">${act_.map(b => { const ab = aboInfo(b);
+        return `<div class="card${ab && ab.j < 0 ? " pb" : ""}"><div class="row" style="justify-content:space-between;gap:8px"><strong>${esc(b.nom)}</strong>${ab && ab.j < 0 ? `<span class="badge st-y">Échu</span>` : ab && ab.j <= 7 ? `<span class="badge st-y">J-${ab.j}</span>` : enAvant(b) ? `<span class="badge st-g">Recommandé</span>` : ""}</div>
+        <p class="muted small">${ab ? `${ab.essai ? "Essai" : "Payé"} jusqu'au ${fmtJour(ab.fin)}` : "Sans échéance"}${enAvant(b) ? ` · mis en avant jusqu'au ${fmtJour(b.avantJusqua)}` : ""}</p>
+        <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn btn-primary btn-sm" data-pay="${b.id}" type="button" style="width:auto">+1 mois payé</button>
+          <button class="btn btn-secondary btn-sm" data-top="${b.id}" type="button" style="width:auto">${enAvant(b) ? "Retirer la mise en avant" : "Mettre en avant 30 j"}</button>
+          <button class="btn btn-outline btn-sm" data-sus="${b.id}" type="button" style="width:auto">Suspendre</button></div></div>`; }).join("")}</div>
+        <p class="hint" style="margin:8px 4px">L'abonnement et la mise en avant sont payés hors de l'application : notez ici le paiement reçu.</p>` : empty("Aucun magasin visible.")}
+      ${susp.length ? `<p class="section-label">Suspendus (${susp.length})</p><div class="list">${susp.map(b => `<div class="item"><span class="tx"><strong>${esc(b.nom)}</strong><small>Invisible pour les clients</small></span><button class="btn btn-secondary btn-sm" data-react="${b.id}" type="button" style="width:auto">Réactiver</button></div>`).join("")}</div>` : ""}`;
+  } else if (t === "chiffres"){
+    body = adminStats(s);
+  } else if (t === "signalements"){
+    const pbs = []; s.commandes.forEach(c => (c.problemes || []).forEach(x => pbs.push({ c, x })));
+    pbs.sort((a, b) => (a.x.statut === "ouvert" ? 0 : 1) - (b.x.statut === "ouvert" ? 0 : 1) || b.x.at.localeCompare(a.x.at));
+    body = pbs.length ? `<div class="stack" style="margin-top:4px">${pbs.slice(0, 40).map(({ c, x }) => { const b = shopById(s, c.boutique) || {};
+      return `<div class="card pb${x.statut === "ouvert" ? "" : " ok"}"><div class="row" style="justify-content:space-between;gap:8px"><strong>${esc(x.motif)}</strong><span class="badge ${x.statut === "ouvert" ? "st-y" : "st-g"}">${x.statut === "ouvert" ? "Ouvert" : "Résolu"}</span></div>
+        <p class="muted small">${c.num} · ${esc(c.boutiqueNom)} · ${ago(x.at)}</p>${x.texte ? `<p class="small" style="margin-top:6px">${esc(x.texte)}</p>` : ""}${x.photo ? `<img src="${x.photo}" alt="Photo du problème" style="margin-top:8px;max-width:160px;border-radius:10px">` : ""}
+        ${x.reponse ? `<p class="small" style="margin-top:6px"><b>Réponse :</b> ${esc(x.reponse)}</p>` : ""}
+        <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">${c.client !== "supprime" ? `<a class="btn btn-secondary btn-sm" style="width:auto" href="${waTo(c.client, `Bonjour, l'équipe Sédix+ au sujet de votre signalement sur la commande ${c.num}.`)}" target="_blank" rel="noopener">Client</a>` : ""}
+          ${b.tel ? `<a class="btn btn-secondary btn-sm" style="width:auto" href="${waTo(b.tel, `Bonjour, l'équipe Sédix+ au sujet d'un signalement sur la commande ${c.num}.`)}" target="_blank" rel="noopener">Magasin</a>` : ""}
+          ${x.statut === "ouvert" ? `<button class="btn btn-primary btn-sm" style="width:auto" data-pbok="${c.id}|${x.id}" type="button">Marquer résolu</button>` : ""}</div></div>`; }).join("")}</div>` : empty("Aucun signalement.");
   } else if (t === "livreurs"){
     const att = s.livreurs.filter(l => l.statut === "verification"), ok = s.livreurs.filter(l => l.statut !== "verification");
     body = `<p class="section-label" style="margin-top:4px">À vérifier (${att.length})</p>${att.length ? att.map(l => `<div class="card" style="margin-bottom:10px"><strong>${fmtPhone(l.phone)}</strong><p class="muted small">${esc(l.engin)}${l.zone ? " · " + esc(l.zone) : ""} · ${ago(l.cree)}</p>${act(l.phone, "Valider", "Refuser")}</div>`).join("") : empty("Rien à vérifier.")}
@@ -2891,6 +3024,10 @@ VIEWS["/admin"] = () => {
     if (t === "livreurs") db.tx(s => { s.livreurs.find(x => x.phone === id).statut = "refuse"; });
     if (t === "relais") db.tx(s => { s.relaisDemandes.find(x => x.id === id).statut = "refusee"; });
     toast("Refusé"); refresh(); });
+  on("[data-top]", el => { db.tx(s => { const b = shopById(s, el.dataset.top); b.avantJusqua = enAvant(b) ? null : new Date(Date.now() + 30 * 864e5).toISOString(); }); refresh(); });
+  on("[data-sus]", el => { if (!confirm("Suspendre ce magasin ? Il ne sera plus visible par les clients.")) return; db.tx(s => { const b = shopById(s, el.dataset.sus); b.statut = "suspendue"; b.actif = false; }); toast("Magasin suspendu"); refresh(); });
+  on("[data-react]", el => { db.tx(s => { const b = shopById(s, el.dataset.react); b.statut = "active"; b.actif = true; }); toast("Magasin réactivé"); refresh(); });
+  on("[data-pbok]", el => { const [cid, pid] = el.dataset.pbok.split("|"); updCmd(cid, c => { const x = (c.problemes || []).find(y => y.id === pid); if (x){ x.statut = "resolu"; x.resoluLe = nowIso(); x.reponse = x.reponse || "Traité par l'équipe Sédix+."; } }); toast("Signalement résolu"); refresh(); });
   on("[data-pay]", el => { db.tx(s => { const b = shopById(s, el.dataset.pay), base = Math.max(Date.now(), new Date(b.payeJusqua || b.essaiJusqua || Date.now()).getTime()); b.payeJusqua = new Date(base + 30 * 864e5).toISOString(); }); toast("Abonnement prolongé"); refresh(); });
   on("[data-susp]", el => { db.tx(s => { const l = s.livreurs.find(x => x.phone === el.dataset.susp); l.statut = l.statut === "active" ? "suspendu" : "active"; l.disponible = false; }); refresh(); });
   on("[data-pt]", el => { db.tx(s => { s.partenaires.find(x => x.id === el.dataset.pt).statut = "contacte"; }); refresh(); });
@@ -2905,27 +3042,482 @@ function chargerExemples(){
   const [la, lo] = CONFIG.DEFAULT_CENTER, p = me();
   const E = [
     ["Quincaillerie exemple", "Quincaillerie et matériaux", [.006, -.004], { panier: true, devis: true }, [
-      ["Ciment 50 kg", 5500, "sac", "Matériaux"], ["Fer à béton 10 mm", 4200, "barre", "Matériaux"], ["Tôle ondulée 3 m", 7500, "pièce", "Toiture"],
+      ["Ciment 50 kg", 5500, "sac", "Matériaux", "", { qte: 120 }], ["Fer à béton 10 mm", 4200, "barre", "Matériaux", "", { prixAvant: 4600 }], ["Tôle ondulée 3 m", 7500, "pièce", "Toiture", "", { qte: 4 }],
       ["Sable", 85000, "camion", "Matériaux"], ["Peinture blanche 20 L", 32000, "pièce", "Peinture", "sur_commande"], ["Brouette", 28000, "pièce", "Outillage"]]],
     ["Supermarché exemple", "Supermarché", [-.008, .003], { panier: true, devis: false }, [
-      ["Riz parfumé 25 kg", 17500, "sac", "Épicerie"], ["Huile végétale 5 L", 6500, "pièce", "Épicerie"], ["Sucre en morceaux 1 kg", 900, "paquet", "Épicerie"],
+      ["Riz parfumé 25 kg", 17500, "sac", "Épicerie"], ["Huile végétale 5 L", 6500, "pièce", "Épicerie", "", { prixAvant: 7500 }], ["Sucre en morceaux 1 kg", 900, "paquet", "Épicerie"],
       ["Eau minérale 1,5 L (x6)", 2700, "lot", "Boissons"], ["Lait en poudre 400 g", 3800, "pièce", "Épicerie"], ["Savon de toilette (x4)", 1500, "lot", "Hygiène"]]],
     ["Électroménager exemple", "Électroménager et téléphonie", [.002, .009], { panier: true, devis: true }, [
       ["Réfrigérateur 200 L", 245000, "pièce", "Froid"], ["Ventilateur sur pied", 25000, "pièce", "Climatisation"], ["Climatiseur 12 000 BTU", 320000, "pièce", "Climatisation", "sur_commande"],
-      ["Téléphone Android 64 Go", 65000, "pièce", "Téléphonie"], ["Télévision 43 pouces", 210000, "pièce", "Image et son"], ["Fer à repasser", 12000, "pièce", "Petit électroménager", "indisponible"]]]
+      ["Téléphone Android 64 Go", 65000, "pièce", "Téléphonie", "", { options: "Noir, Bleu, Vert", qte: 6 }], ["Télévision 43 pouces", 210000, "pièce", "Image et son"], ["Fer à repasser", 12000, "pièce", "Petit électroménager", "indisponible"]]]
   ];
   db.tx(s => {
     E.forEach(([nom, type, [dl, dg], modes, prods]) => {
       if (s.boutiques.some(b => b.nom === nom)) return;
       const lat = +(la + dl).toFixed(6), lng = +(lo + dg).toFixed(6), id = uid("b");
-      const b = { id, nom, type, lat, lng, code: plusCode(lat, lng), quartier: quartierOf(lat, lng), horaires: "Lun-Sam · 8h-18h", tel: p, rccm: "TEST", nif: "TEST", modes,
+      const heures = type === "Supermarché" ? { jours: [0, 1, 2, 3, 4, 5, 6], de: "07:30", a: "21:00" } : { jours: [1, 2, 3, 4, 5, 6], de: "08:00", a: "18:00" };
+      const b = { id, nom, type, lat, lng, code: plusCode(lat, lng), quartier: quartierOf(lat, lng), heures, horaires: heuresTxt(heures), tel: p, rccm: "TEST", nif: "TEST", modes,
         reception: { domicile: true, retrait: true, relais: type !== "Quincaillerie et matériaux" }, frais: { base: 1000, parKm: 250, relais: 500 }, creneaux: CRENEAUX,
         paiement: { airtel: p, moov: p, especes: true }, membres: [{ phone: p, role: "gerant" }], exemple: true, cree: nowIso() };
       validerBoutique(s, b); s.boutiques.push(b);
-      prods.forEach(([n, prix, unite, cat, stock]) => s.produits.push({ id: uid("p"), boutique: id, nom: n, prix, unite, cat, stock: stock || "en_stock", photo: null, maj: nowIso() }));
+      prods.forEach(([n, prix, unite, cat, stock, extra]) => s.produits.push({ id: uid("p"), boutique: id, nom: n, prix, unite, cat, stock: stock || "en_stock", photo: null, ...(extra || {}), maj: nowIso() }));
     });
   });
 }
+
+/* =========================================================
+   V5 : fonctions complémentaires, sans serveur
+   Horaires et « ouvert maintenant », avis, promotions, choix (tailles,
+   couleurs), stock chiffré, signalements, « commander à nouveau »,
+   alertes sur le téléphone, chiffres du magasin et de Sédix+, abonnement,
+   attribution au livreur le plus proche, garde et capacité des relais,
+   compte (PIN, changement de numéro, export, suppression), aide au
+   démarrage, pages légales.
+   ========================================================= */
+Object.assign(ICON, {
+  alert: '<path d="M12 3.5l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+  lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  dl: '<path d="M12 3v12M7 10l5 5 5-5M4 21h16"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+  phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  repeat: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>'
+});
+
+/* ---- Horaires : « ouvert maintenant » ---- */
+const JOURS = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+const JOURS_LONG = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const hm = t => { const [h, m] = String(t || "0:0").split(":").map(Number); return (h || 0) * 60 + (m || 0); };
+const hTxt = t => { const [h, m] = String(t).split(":").map(Number); return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`; };
+function heuresTxt(H){
+  if (!H?.jours?.length) return "";
+  const k = [...H.jours].map(d => (d + 6) % 7).sort((a, b) => a - b), nom = i => JOURS[(i + 1) % 7];   // lundi d'abord
+  const jours = k.length === 7 ? "Tous les jours" : k.length > 2 && k[k.length - 1] - k[0] === k.length - 1 ? `${nom(k[0])}-${nom(k[k.length - 1])}` : k.map(nom).join(", ");
+  return `${jours} · ${hTxt(H.de)}-${hTxt(H.a)}`;
+}
+// Lit un ancien texte libre du type « Lun-Sam · 8h-18h »
+function parseHoraires(txt){
+  const t = norm(txt || ""); if (!t) return null;
+  const idx = j => ["dim", "lun", "mar", "mer", "jeu", "ven", "sam"].indexOf(j.slice(0, 3));
+  const h = t.match(/(\d{1,2})\s*h\s*(\d{2})?\s*(?:-|a)\s*(\d{1,2})\s*h\s*(\d{2})?/); if (!h) return null;
+  let jours = [1, 2, 3, 4, 5, 6];
+  const r = t.match(/(lun|mar|mer|jeu|ven|sam|dim)\w*\s*(?:-|a)\s*(lun|mar|mer|jeu|ven|sam|dim)/);
+  if (/tous les jours|7\s*j/.test(t)) jours = [0, 1, 2, 3, 4, 5, 6];
+  else if (r){ jours = []; for (let i = idx(r[1]), n = 0; n < 7; i = (i + 1) % 7, n++){ jours.push(i); if (i === idx(r[2])) break; } }
+  const p2 = x => String(x || 0).padStart(2, "0");
+  return { jours, de: `${p2(h[1])}:${p2(h[2])}`, a: `${p2(h[3])}:${p2(h[4])}` };
+}
+function ouverture(b, now = new Date()){
+  const H = b.heures || parseHoraires(b.horaires); if (!H?.jours?.length) return null;
+  const d = now.getDay(), t = now.getHours() * 60 + now.getMinutes(), de = hm(H.de), a = hm(H.a);
+  if (H.jours.includes(d) && t >= de && t < a) return { ouvert: true, txt: `Ouvert · ferme à ${hTxt(H.a)}` };
+  for (let k = 0; k < 8; k++){
+    const dd = (d + k) % 7; if (!H.jours.includes(dd) || (k === 0 && t >= de)) continue;
+    return { ouvert: false, txt: `Fermé · ouvre ${k === 0 ? "à" : k === 1 ? "demain à" : JOURS_LONG[dd] + " à"} ${hTxt(H.de)}` };
+  }
+  return { ouvert: false, txt: "Fermé" };
+}
+const ouvBadge = b => { const o = ouverture(b); return o ? `<span class="${o.ouvert ? "ouv-on" : "ouv-off"}">${o.txt}</span>` : ""; };
+
+/* ---- Produits : promotions, stock chiffré, choix ---- */
+const enPromo = p => +p.prixAvant > +p.prix;
+const remise = p => Math.round((1 - p.prix / p.prixAvant) * 100);
+const prixHtml = p => `${fcfa(p.prix)} <small>/ ${esc(p.unite)}</small>${enPromo(p) ? ` <s class="old">${fcfa(p.prixAvant)}</s>` : ""}`;
+const aQte = p => p.qte != null && p.qte !== "";
+const qteMax = p => aQte(p) ? +p.qte : 999;
+const dispo = p => p.stock !== "indisponible" && qteMax(p) > 0;
+const optList = p => String(p.options || "").split(",").map(x => x.trim()).filter(Boolean).slice(0, 12);
+function stockInfo(p){
+  if (p.stock === "indisponible") return stockBadge("indisponible");
+  if (aQte(p) && +p.qte <= 0) return `<span class="badge st-n">Épuisé</span>`;
+  return [enPromo(p) && `<span class="badge st-y">-${remise(p)} %</span>`, p.stock === "sur_commande" && stockBadge("sur_commande"),
+    aQte(p) && +p.qte <= 5 && `<span class="badge st-y">Plus que ${p.qte}</span>`].filter(Boolean).join(" ");
+}
+
+/* ---- Magasins : avis, mise en avant, abonnement ---- */
+function avisDe(s, bid){ const l = s.commandes.filter(c => c.boutique === bid && c.avis); return { n: l.length, moy: l.length ? l.reduce((t, c) => t + c.avis.note, 0) / l.length : 0, l }; }
+const noteHtml = a => `<span class="rate">${svg("starf", 13)}${a.moy.toFixed(1).replace(".", ",")}</span> (${a.n} avis)`;
+const enAvant = b => !!b.avantJusqua && new Date(b.avantJusqua) > new Date();
+function aboInfo(b){ const fin = b.payeJusqua || b.essaiJusqua; if (!fin) return null; return { fin, j: Math.ceil((new Date(fin) - Date.now()) / 864e5), essai: !b.payeJusqua }; }
+function aboBandeau(b){
+  const a = aboInfo(b); if (!a || a.j > 7) return "";
+  const quoi = a.essai ? "Votre essai gratuit" : "Votre abonnement";
+  const txt = a.j < 0 ? `${quoi} est terminé depuis le ${fmtJour(a.fin)}. Réglez l'abonnement pour que votre magasin reste visible.`
+    : `${quoi} se termine ${a.j === 0 ? "aujourd'hui" : a.j === 1 ? "demain" : `dans ${a.j} jours`} (${fmtJour(a.fin)}). Pour continuer, réglez l'abonnement auprès de Sédix+.`;
+  return `<div class="note" style="margin-top:12px">${txt}${CONFIG.SERVICE_WHATSAPP ? ` <a class="link" href="${waService(`Bonjour, je souhaite régler l'abonnement du magasin ${b.nom}.`)}" target="_blank" rel="noopener">Contacter Sédix+</a>` : ""}</div>`;
+}
+
+/* ---- Livreur le plus proche (la course lui est proposée 2 minutes avant les autres) ---- */
+function livreurProche(s, b){
+  return s.livreurs.filter(l => l.statut === "active" && l.disponible && l.pos)
+    .map(l => ({ l, d: km([l.pos.lat, l.pos.lng], [b.lat, b.lng]) })).sort((x, y) => x.d - y.d)[0] || null;
+}
+function gainsHtml(done){
+  const t = c => new Date(c.remiseLe || c.maj).getTime(), now = new Date();
+  const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const fr = l => l.reduce((x, c) => x + (+c.frais || 0), 0), jour = done.filter(c => t(c) >= d0), mois = done.filter(c => t(c) >= m0);
+  return `<p class="section-label">Mes gains</p><div class="stats">
+      <div class="stat"><b>${fcfa(fr(jour))}</b><span>Aujourd'hui · ${jour.length} course${jour.length > 1 ? "s" : ""}</span></div>
+      <div class="stat"><b>${fcfa(fr(mois))}</b><span>Ce mois-ci · ${mois.length} course${mois.length > 1 ? "s" : ""}</span></div></div>
+    <p class="hint" style="margin:8px 4px 0">Frais de livraison des courses terminées. Vous les recevez directement du client ou du magasin.</p>
+    <p class="section-label">Historique</p><div class="list">${done.slice(0, 20).map(c => item(`#/livreur/course?id=${c.id}`, c.statut === "retour" ? "repeat" : "check", c.statut === "retour" ? "n" : "g",
+      `${esc(c.boutiqueNom)} · ${c.num}`, `${ST[c.statut].t} · ${fmtDate(c.remiseLe || c.maj)}`, c.frais ? `<span class="km">${fcfa(c.frais)}</span>` : CHEV)).join("")}</div>`;
+}
+
+/* ---- Points relais : délai de garde et capacité ---- */
+const GARDE_JOURS = 7;
+const arriveRelais = c => [...(c.historique || [])].reverse().find(h => h.s === "au_relais")?.at;
+const gardeFin = c => { const a = arriveRelais(c); return a ? new Date(new Date(a).getTime() + GARDE_JOURS * 864e5) : null; };
+function relaisComplet(rid){
+  const s = db.all(), r = s.relaisValides.find(x => x.id === rid); if (!r?.capacite) return false;
+  return s.commandes.filter(c => c.mode === "relais" && c.relais?.id === rid && ["acceptee", "prete", "en_livraison", "au_relais"].includes(c.statut)).length >= r.capacite;
+}
+
+/* ---- Client : avis, signalements, commander à nouveau ---- */
+function avisHtml(c){
+  if (c.avis) return `<p class="section-label">Mon avis</p><div class="card"><p class="rate">${svg("starf", 16).repeat(c.avis.note)}</p>${c.avis.texte ? `<p class="small" style="margin-top:6px">${esc(c.avis.texte)}</p>` : ""}</div>`;
+  return `<p class="section-label">Votre avis</p><div class="card stack" style="text-align:center"><p class="small muted">Comment s'est passée la commande chez ${esc(c.boutiqueNom)} ?</p>
+    <div class="stars" role="radiogroup" aria-label="Note de 1 à 5">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-star="${n}" role="radio" aria-checked="false" aria-label="${n} sur 5">${svg("starf", 30)}</button>`).join("")}</div>
+    <textarea id="avTxt" maxlength="300" placeholder="Un commentaire ? (facultatif)" hidden></textarea>
+    <button class="btn btn-primary btn-sm" id="avOk" type="button" hidden>Envoyer mon avis</button></div>`;
+}
+function bindAvis(c, again){
+  let note = 0;
+  on("[data-star]", el => { note = +el.dataset.star; vx().querySelectorAll("[data-star]").forEach(b => { const v = +b.dataset.star <= note; b.classList.toggle("on", v); b.setAttribute("aria-checked", String(+b.dataset.star === note)); }); $("avTxt").hidden = $("avOk").hidden = false; });
+  if ($("avOk")) $("avOk").onclick = () => { if (!note) return; updCmd(c.id, x => x.avis = { note, texte: val("avTxt"), at: nowIso() }); toast("Merci pour votre avis"); again(); };
+}
+const MOTIFS = ["Colis abîmé", "Article manquant ou différent", "Livreur absent ou très en retard", "Problème de paiement", "Autre"];
+function problemesHtml(c, b, qui){
+  const l = c.problemes || []; if (!l.length) return "";
+  return `<p class="section-label">${qui === "magasin" ? "Problème signalé par le client" : "Mes signalements"}</p><div class="stack">${l.map(x => `<div class="card pb${x.statut === "ouvert" ? "" : " ok"}">
+      <div class="row" style="justify-content:space-between;gap:8px"><strong>${esc(x.motif)}</strong><span class="badge ${x.statut === "ouvert" ? "st-y" : "st-g"}">${x.statut === "ouvert" ? "En cours" : "Résolu"}</span></div>
+      <p class="muted small">${fmtDate(x.at)}</p>${x.texte ? `<p class="small" style="margin-top:6px">${esc(x.texte)}</p>` : ""}${x.photo ? `<img src="${x.photo}" alt="Photo jointe" style="margin-top:8px;max-width:180px;border-radius:10px">` : ""}
+      ${x.reponse ? `<p class="small" style="margin-top:8px"><b>Réponse :</b> ${esc(x.reponse)}</p>` : ""}
+      ${qui === "client" && x.statut === "ouvert" && b.tel ? `<a class="link small" style="display:inline-block;margin-top:8px" href="${waTo(b.tel, `Bonjour, je signale un problème sur la commande ${c.num} (Sédix+) : ${x.motif}.${x.texte ? "\n" + x.texte : ""}`)}" target="_blank" rel="noopener">Prévenir le magasin sur WhatsApp</a>` : ""}
+      ${qui === "magasin" && x.statut === "ouvert" ? `<div class="field" style="margin-top:10px"><input class="input" data-pbrep="${x.id}" maxlength="200" placeholder="Votre réponse au client (facultatif)"><button class="btn btn-primary btn-sm" data-pbfix="${x.id}" type="button" style="margin-top:8px">Marquer comme résolu</button></div>` : ""}
+    </div>`).join("")}</div>`;
+}
+function bindProblemes(c, again){
+  on("[data-pbfix]", el => {
+    const id = el.dataset.pbfix, rep = vx().querySelector(`[data-pbrep="${id}"]`)?.value.trim() || "";
+    updCmd(c.id, x => { const p = (x.problemes || []).find(y => y.id === id); if (p){ p.statut = "resolu"; p.reponse = rep; p.resoluLe = nowIso(); } });
+    toast("Signalement résolu"); again();
+  });
+}
+VIEWS["/signaler"] = () => {
+  const c = db.all().commandes.find(x => x.id === query.id);
+  if (!c || c.client !== me()) return show(topbar("Signaler un problème", "/commandes") + empty("Commande introuvable."));
+  let ph = null;
+  show(`${topbar("Signaler un problème", `/commande?id=${c.id}`)}
+    <p class="muted" style="margin:0 4px 14px">${esc(c.boutiqueNom)} · ${c.num}. Le magasin et l'équipe Sédix+ voient votre signalement.</p>
+    <div class="stack">${MOTIFS.map((m, i) => `<label class="opt-card"><input type="radio" name="mot" value="${esc(m)}" ${i ? "" : "checked"}><span><strong>${m}</strong></span></label>`).join("")}</div>
+    <div class="field" style="margin-top:14px"><label for="sgTxt">Expliquez <span class="opt">(facultatif)</span></label><textarea id="sgTxt" maxlength="500" placeholder="Ce qui s'est passé"></textarea></div>
+    <label class="btn btn-secondary btn-sm" style="cursor:pointer;margin-top:12px">${svg("cam", 18)}<span id="sgPhTxt">Ajouter une photo</span><input type="file" accept="image/*" id="sgPh" hidden></label>
+    <p class="err" id="sgErr" hidden style="margin-top:12px"></p>
+    <button class="btn btn-primary" id="sgSend" type="button" style="margin-top:14px">Envoyer le signalement</button>`);
+  $("sgPh").onchange = async e => { try { ph = await readPhoto(e.target.files[0], 900); $("sgPhTxt").textContent = "Photo ajoutée"; } catch(_){ toast("Photo illisible"); } };
+  $("sgSend").onclick = () => {
+    const motif = vx().querySelector("[name=mot]:checked").value, texte = val("sgTxt");
+    if (motif === "Autre" && !texte) return errBox("sgErr", "Expliquez le problème en quelques mots.");
+    updCmd(c.id, x => (x.problemes = x.problemes || []).push({ id: uid("pb"), motif, texte, photo: ph, at: nowIso(), statut: "ouvert" }));
+    toast("Signalement envoyé"); nav(`/commande?id=${c.id}`);
+  };
+};
+const peutRecommander = c => c.type === "panier" && FINI.includes(c.statut) && (c.lignes || []).some(l => l.pid);
+function recommander(c){
+  const s = db.all(), lignes = c.lignes.map(l => ({ l, p: s.produits.find(p => p.id === l.pid) })).filter(x => x.p && dispo(x.p));
+  if (!lignes.length) return toast("Ces articles ne sont plus disponibles.");
+  db.update(u => { u.paniers = u.paniers || {}; u.paniers[c.boutique] = lignes.map(({ l, p }) => ({ pid: p.id, qte: Math.min(l.qte, qteMax(p)), ...(l.opt ? { opt: l.opt } : {}) })); });
+  toast(lignes.length < c.lignes.length ? "Certains articles ne sont plus disponibles" : "Articles remis dans le panier");
+  nav(`/panier?b=${c.boutique}`);
+}
+
+/* ---- Chiffres du magasin ---- */
+function shopStats(b, s){
+  const all = s.commandes.filter(c => c.boutique === b.id), rem = all.filter(c => c.statut === "livree");
+  const now = new Date(), d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime(), m0 = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  const t = c => new Date(c.remiseLe || c.maj).getTime(), sum = l => l.reduce((x, c) => x + sousTotal(c), 0);
+  const jour = rem.filter(c => t(c) >= d0), mois = rem.filter(c => t(c) >= m0);
+  const acc = all.filter(c => (c.historique || []).some(h => ["acceptee", "devis_envoye"].includes(h.s))).length, ref = all.filter(c => c.statut === "refusee").length;
+  const top = {}; mois.forEach(c => c.lignes.forEach(l => { top[l.nom] = (top[l.nom] || 0) + (+l.qte || 0); }));
+  const av = avisDe(s, b.id), pb = all.reduce((x, c) => x + (c.problemes || []).filter(p => p.statut === "ouvert").length, 0);
+  const tile = (v, l) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+  $("shopBody").innerHTML = `<div class="stats">
+      ${tile(fcfa(sum(jour)), `Aujourd'hui · ${jour.length} vente${jour.length > 1 ? "s" : ""}`)}${tile(fcfa(sum(mois)), `Ce mois-ci · ${mois.length} vente${mois.length > 1 ? "s" : ""}`)}
+      ${tile(mois.length ? fcfa(sum(mois) / mois.length) : "–", "Panier moyen du mois")}${tile(acc + ref ? Math.round(acc / (acc + ref) * 100) + " %" : "–", "Commandes acceptées")}</div>
+    <p class="hint" style="margin:8px 4px 0">Montant des articles des commandes remises, hors frais de livraison.</p>
+    ${pb ? `<p class="note" style="margin-top:12px">${pb} problème${pb > 1 ? "s" : ""} signalé${pb > 1 ? "s" : ""} par des clients, à traiter dans Commandes.</p>` : ""}
+    <p class="section-label">Les plus demandés ce mois-ci</p>
+    ${Object.keys(top).length ? `<div class="list">${Object.entries(top).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, q], i) => `<div class="item"><span class="ico ico-n mono">${i + 1}</span><span class="tx"><strong>${esc(n)}</strong></span><span class="km">${q}</span></div>`).join("")}</div>` : empty("Pas encore de vente ce mois-ci.")}
+    <p class="section-label">Avis des clients</p>
+    ${av.n ? `<div class="card"><p style="font-size:1.4rem;font-weight:700">${noteHtml(av)}</p></div>${av.l.filter(c => c.avis.texte).slice(0, 5).map(c => `<div class="card" style="margin-top:8px"><p class="rate">${svg("starf", 13).repeat(c.avis.note)}</p><p class="small" style="margin-top:4px">${esc(c.avis.texte)}</p><p class="muted small">${c.num} · ${ago(c.avis.at)}</p></div>`).join("")}` : empty("Pas encore d'avis.")}
+    <button class="btn btn-secondary" id="stCsv" type="button" style="margin-top:16px" ${all.length ? "" : "disabled"}>${svg("dl", 18)}Exporter mes commandes (CSV)</button>`;
+  $("stCsv").onclick = () => download(`commandes-${norm(b.nom).replace(/\W+/g, "-")}.csv`, "numero;date;type;statut;reception;articles;frais;total;paiement\n" +
+    all.map(c => [c.num, c.cree.slice(0, 10), c.type, ST[c.statut].t, MODES[c.mode], sousTotal(c), c.mode === "retrait" ? 0 : c.frais || 0, cmdTotal(c), c.paiement?.statut === "paye" ? (MOYENS[c.paiement.moyen] || "Espèces") : "Non payé"].join(";")).join("\n"));
+}
+
+/* ---- Chiffres de Sédix+ ---- */
+function adminStats(s){
+  const m0 = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime(), mois = s.commandes.filter(c => new Date(c.cree).getTime() >= m0);
+  const act = s.boutiques.filter(b => b.statut === "active"), abo = act.map(aboInfo).filter(Boolean);
+  const tile = (v, l) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`;
+  const pb = s.commandes.reduce((x, c) => x + (c.problemes || []).filter(p => p.statut === "ouvert").length, 0);
+  return `<div class="stats" style="margin-top:4px">
+      ${tile(act.length, `Magasins visibles · ${s.boutiques.filter(b => b.statut === "verification").length} à vérifier`)}
+      ${tile(abo.filter(a => !a.essai && a.j >= 0).length, `Abonnés · ${abo.filter(a => a.essai && a.j >= 0).length} en essai · ${abo.filter(a => a.j < 0).length} échus`)}
+      ${tile(s.livreurs.filter(l => l.statut === "active").length, `Livreurs actifs · ${s.livreurs.filter(l => l.disponible).length} disponibles`)}
+      ${tile(s.relaisValides.length, "Points relais inscrits")}
+      ${tile(mois.length, `Commandes ce mois-ci · ${s.commandes.length} au total`)}
+      ${tile(fcfa(mois.filter(c => c.statut === "livree").reduce((x, c) => x + sousTotal(c), 0)), "Ventes remises ce mois-ci (pour les magasins)")}
+      ${tile(pb, "Signalements ouverts")}${tile(s.registre.length, "Adresses au registre")}</div>
+    <p class="hint" style="margin:8px 4px 0">Sans serveur, ces chiffres ne comptent que les données de ce téléphone.</p>`;
+}
+
+/* ---- Alertes sur le téléphone (nouvelle commande, commande qui avance, nouvelle course) ----
+   Sans serveur, elles ne marchent que quand l'app est ouverte. */
+let alertSnap = null, audioCtx = null;
+const alertesDispo = () => "Notification" in window;
+const alertesTxt = () => ({ granted: "Activées", denied: "Bloquées dans le navigateur" }[Notification.permission] || "Touchez pour les activer");
+async function demanderAlertes(){ if (alertesDispo() && Notification.permission === "default"){ try { await Notification.requestPermission(); } catch(_){} } if (Notification.permission === "granted") toast("Alertes activées"); }
+function bip(){
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    [0, .18].forEach(t0 => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.0001, audioCtx.currentTime + t0);
+      g.gain.exponentialRampToValueAtTime(.2, audioCtx.currentTime + t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, audioCtx.currentTime + t0 + .15);
+      o.connect(g).connect(audioCtx.destination); o.start(audioCtx.currentTime + t0); o.stop(audioCtx.currentTime + t0 + .16); });
+  } catch(_){}
+}
+function alerter(msg, tag){
+  bip(); try { navigator.vibrate?.([120, 80, 120]); } catch(_){}
+  toast(msg);
+  if (alertesDispo() && Notification.permission === "granted" && document.hidden){
+    const o = { body: msg, icon: "icons/icone-192.png", tag };
+    navigator.serviceWorker?.getRegistration().then(r => r ? r.showNotification("Sédix+", o) : new Notification("Sédix+", o)).catch(() => {});
+  }
+}
+function alertesTick(){
+  const ph = me(); if (!ph || !db.user()?.verified){ alertSnap = null; return; }
+  const s = db.all(), shops = new Set(myShops(s).map(b => b.id)), L_ = s.livreurs.find(l => l.phone === ph && l.statut === "active"), snap = {};
+  for (const c of s.commandes){
+    if (c.client === ph || shops.has(c.boutique) || c.livreur === ph || (L_ && c.course === "ouverte")) snap[c.id] = { st: c.statut, pb: (c.problemes || []).length, open: c.course === "ouverte" && !c.livreur && c.statut === "prete" };
+  }
+  if (alertSnap) for (const c of s.commandes){
+    const was = alertSnap[c.id], now = snap[c.id]; if (!now) continue;
+    const par = (c.historique || []).slice(-1)[0]?.par;
+    if (!was && shops.has(c.boutique) && c.client !== ph) alerter(`Nouvelle ${c.type === "devis" ? "demande de devis" : "commande"} ${c.num}`, c.id);
+    else if (was && c.client === ph && was.st !== now.st && par !== ph) alerter(`${c.num} · ${ST[c.statut].t}`, c.id);
+    else if (was && shops.has(c.boutique) && now.pb > was.pb) alerter(`Problème signalé sur ${c.num}`, c.id);
+    else if (L_?.disponible && now.open && !was?.open && (!c.proposeA || c.proposeA === ph)) alerter(`Nouvelle course : ${c.boutiqueNom}`, c.id);
+  }
+  alertSnap = snap;
+}
+setInterval(alertesTick, 4000);
+window.addEventListener("storage", e => { if (e.key === "sedix:shared") alertesTick(); });
+
+/* ---- Code PIN (facultatif) : demandé à l'ouverture de l'app ---- */
+async function pinHash(pin, sel){
+  const txt = `sedix:${sel}:${pin}`;
+  if (crypto?.subtle){ const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)); return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join(""); }
+  let h = 5381; for (const ch of txt) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return "x" + h.toString(16);
+}
+const ss = { get: k => { try { return sessionStorage.getItem(k); } catch(_){ return null; } }, set: (k, v) => { try { sessionStorage.setItem(k, v); } catch(_){} }, del: k => { try { sessionStorage.removeItem(k); } catch(_){} } };
+function needLock(){ const s = db.session(), u = s && db.user(); return !!(u?.verified && u.pin) && ss.get("sedix:ok") !== s.phone; }
+function showLock(){
+  if ($("lockScr")) return;
+  document.body.insertAdjacentHTML("beforeend", `<div class="lock" id="lockScr" role="dialog" aria-modal="true" aria-labelledby="lockT"><div class="lock-in">
+    <span class="brand" style="font-size:1.6rem"><span class="s">S</span><span class="e">é</span><span class="d">d</span>ix<sup>+</sup></span>
+    <h2 id="lockT">Votre code PIN</h2><p class="muted small">${fmtPhone(me())}</p>
+    <input class="pin-in" id="lockIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Code PIN à 4 chiffres">
+    <p class="err" id="lockErr" hidden></p>
+    <button class="btn btn-primary" id="lockOk" type="button">Déverrouiller</button>
+    <button class="link" id="lockForgot" type="button">Code oublié ?</button>
+    <button class="link muted" id="lockOut" type="button">Ce n'est pas mon compte</button></div></div>`);
+  const go = async () => {
+    const u = db.user(), v = $("lockIn").value.trim();
+    if (v.length !== 4) return errBox("lockErr", "Le code a 4 chiffres.");
+    if (await pinHash(v, u.pin.sel) === u.pin.h){ ss.set("sedix:ok", u.phone); ss.del("sedix:essais"); $("lockScr").remove(); return; }
+    const n = +(ss.get("sedix:essais") || 0) + 1; ss.set("sedix:essais", n); $("lockIn").value = "";
+    if (n >= 5){ ss.del("sedix:essais"); $("lockScr").remove(); db.logout(); toast("Trop d'essais. Reconnectez-vous avec votre numéro."); return nav("/connexion"); }
+    errBox("lockErr", `Code incorrect. Encore ${5 - n} essai${5 - n > 1 ? "s" : ""}.`);
+  };
+  $("lockOk").onclick = go; $("lockIn").onkeydown = e => { if (e.key === "Enter") go(); };
+  $("lockIn").oninput = () => { if ($("lockIn").value.length === 4) go(); };
+  $("lockForgot").onclick = () => {
+    if (!confirm("Pour retirer le code PIN, vous allez de nouveau confirmer votre numéro par WhatsApp. Continuer ?")) return;
+    db.update(u => { u.verified = false; delete u.pin; u.code = code4(); }); $("lockScr").remove(); nav("/verification");
+  };
+  $("lockOut").onclick = () => { $("lockScr").remove(); db.logout(); nav("/"); };
+  setTimeout(() => $("lockIn")?.focus(), 50);
+}
+
+/* ---- Sécurité et données ---- */
+let numFlow = null;   // { tel, code } pendant un changement de numéro
+VIEWS["/securite"] = () => {
+  const u = db.user(), f = query.f || "";
+  show(`${topbar("Sécurité et données", "/compte")}
+    <p class="section-label" style="margin-top:4px">Sécurité</p>
+    <div class="list">
+      ${item("#/securite?f=pin", "lock", "g", "Code PIN", u.pin ? "Activé · demandé à l'ouverture de l'app" : "Désactivé · protégez l'app sur ce téléphone")}
+      ${item("#/securite?f=num", "phone", "b", "Changer de numéro", fmtPhone(u.phone))}
+    </div>
+    <div id="secForm"></div>
+    <p class="section-label">Mes données</p>
+    <div class="list">
+      <a class="item" href="#/securite" data-act="dl"><span class="ico ico-n">${svg("dl")}</span><span class="tx"><strong>Télécharger mes données</strong><small>Adresse, favoris et commandes, dans un fichier</small></span>${CHEV}</a>
+      <a class="item" href="#/securite?f=del"><span class="ico ico-n">${svg("trash")}</span><span class="tx"><strong>Supprimer mon compte</strong><small>Efface votre adresse, vos favoris et vos espaces</small></span>${CHEV}</a>
+    </div>
+    <p class="hint" style="margin:10px 4px 0">${TEST() ? "Version de démonstration : vos données sont seulement sur ce téléphone." : "Vos données sont gardées sur ce téléphone et envoyées à Sédix+ seulement quand vous le choisissez."} <a class="link" href="#/confidentialite">Politique de confidentialité</a></p>`);
+  on("[data-act=dl]", (el, e) => { e.preventDefault(); exporterDonnees(); });
+  const z = $("secForm");
+  if (f === "pin"){
+    z.innerHTML = `<div class="card stack" style="margin-top:12px"><p class="small muted">${u.pin ? "Choisissez un nouveau code, ou retirez-le." : "4 chiffres, demandés à chaque ouverture de l'app sur ce téléphone."}</p>
+      <input class="pin-in" id="pin1" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Nouveau code PIN" placeholder="····">
+      <input class="pin-in" id="pin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Confirmez le code PIN" placeholder="····">
+      <p class="err" id="pinErr" hidden></p>
+      <button class="btn btn-primary" id="pinOk" type="button">${u.pin ? "Changer le code" : "Activer le code PIN"}</button>
+      ${u.pin ? `<button class="btn btn-outline" id="pinOff" type="button">Retirer le code PIN</button>` : ""}</div>`;
+    $("pin1").focus();
+    $("pinOk").onclick = async () => {
+      const a = $("pin1").value.trim(), b = $("pin2").value.trim();
+      if (!/^\d{4}$/.test(a)) return errBox("pinErr", "Le code a 4 chiffres.");
+      if (/^(\d)\1{3}$/.test(a) || "0123456789".includes(a) || "9876543210".includes(a)) return errBox("pinErr", "Choisissez un code moins facile à deviner.");
+      if (a !== b) return errBox("pinErr", "Les deux codes ne sont pas identiques.");
+      const sel = uid("s"), h = await pinHash(a, sel);
+      db.update(x => x.pin = { sel, h }); ss.set("sedix:ok", u.phone);
+      toast("Code PIN activé"); nav("/securite");
+    };
+    if ($("pinOff")) $("pinOff").onclick = () => { db.update(x => delete x.pin); toast("Code PIN retiré"); nav("/securite"); };
+  }
+  if (f === "num") numForm(z, u);
+  if (f === "del"){
+    z.innerHTML = `<div class="card stack" style="margin-top:12px"><p><strong>Supprimer mon compte ?</strong></p>
+      <p class="small muted">Votre adresse, vos favoris, votre code PIN et vos espaces (livreur, point relais, membre d'un magasin) seront effacés. Les magasins gardent la trace de leurs ventes, sans votre numéro ni votre adresse détaillée.</p>
+      <div class="field"><label for="delOk">Écrivez SUPPRIMER pour confirmer</label><input class="input" id="delOk" autocomplete="off"></div>
+      <p class="err" id="delErr" hidden></p><button class="btn btn-outline" id="delGo" type="button" style="color:#B4452F;border-color:#E3B5AC">Supprimer définitivement</button></div>`;
+    $("delGo").onclick = () => {
+      if (norm(val("delOk")) !== "supprimer") return errBox("delErr", "Écrivez SUPPRIMER pour confirmer.");
+      const err = supprimerCompte(); if (err) return errBox("delErr", err);
+      toast("Votre compte est supprimé"); nav("/");
+    };
+  }
+};
+function numForm(z, u){
+  if (!numFlow){
+    z.innerHTML = `<div class="card stack" style="margin-top:12px"><p class="small muted">Votre adresse, vos favoris, vos commandes et vos espaces passent sur le nouveau numéro.</p>
+      <div class="phone"><span class="cc"><span class="flag"><i></i><i></i><i></i></span>+${CONFIG.COUNTRY_CODE}</span><input id="nnTel" inputmode="tel" placeholder="Nouveau numéro WhatsApp"></div>
+      <p class="err" id="nnErr" hidden></p><button class="btn btn-primary" id="nnGo" type="button">Continuer</button></div>`;
+    $("nnTel").focus();
+    $("nnGo").onclick = () => {
+      const tel = parsePhone($("nnTel").value); if (!tel) return errBox("nnErr", "Vérifiez le numéro (ex. : 77 12 34 56).");
+      if (tel === u.phone) return errBox("nnErr", "C'est déjà votre numéro.");
+      if (store.get("sedix:u:" + tel)?.verified) return errBox("nnErr", "Ce numéro a déjà un compte Sédix+.");
+      numFlow = { tel, code: code4() }; numForm(z, u);
+    };
+    return;
+  }
+  z.innerHTML = `<div class="card stack" style="margin-top:12px;text-align:center"><p class="small muted">Envoyez ce code à Sédix+ sur WhatsApp depuis le <b class="ink">${fmtPhone(numFlow.tel)}</b>.</p>
+    <div class="code-boxes">${[...numFlow.code].map(c => `<span>${c}</span>`).join("")}</div>
+    ${TEST() ? `<p class="note">Mode test : appuyez sur « Confirmer ».</p>` : `<a class="btn btn-secondary" id="nnSend" href="${waService(`Code Sédix+ : ${numFlow.code}`)}" target="_blank" rel="noopener">${svg("chat", 18)}Envoyer le code sur WhatsApp</a>`}
+    <button class="btn btn-primary" id="nnOk" type="button" ${TEST() ? "" : "disabled"}>${TEST() ? "Confirmer" : "J'ai envoyé le code"}</button>
+    <button class="link" id="nnBack" type="button">Changer de numéro saisi</button></div>`;
+  if ($("nnSend")) $("nnSend").onclick = () => setTimeout(() => $("nnOk").disabled = false, 600);
+  $("nnBack").onclick = () => { numFlow = null; numForm(z, u); };
+  $("nnOk").onclick = () => { const tel = numFlow.tel; numFlow = null; migrerNumero(u.phone, tel); toast("Numéro changé"); nav("/compte"); };
+}
+function migrerNumero(a, b){
+  const u = store.get("sedix:u:" + a); if (!u) return;
+  u.phone = b; store.set("sedix:u:" + b, u); store.del("sedix:u:" + a);
+  db.tx(s => {
+    s.commandes.forEach(c => { if (c.client === a) c.client = b; if (c.livreur === a) c.livreur = b; if (c.proposeA === a) c.proposeA = b; (c.historique || []).forEach(h => { if (h.par === a) h.par = b; }); });
+    s.livreurs.forEach(l => { if (l.phone === a) l.phone = b; });
+    s.boutiques.forEach(x => (x.membres || []).forEach(m => { if (m.phone === a) m.phone = b; }));
+    s.relaisValides.forEach(r => { if (r.gerant === a) r.gerant = b; });
+    s.relaisDemandes.forEach(r => { if (r.gerant === a) r.gerant = b; });
+    s.registre.forEach(r => { if (r.id === a) r.id = b; });
+  });
+  db.login(b); if (ss.get("sedix:ok") === a) ss.set("sedix:ok", b);
+}
+function exporterDonnees(){
+  const u = { ...db.user() }; delete u.pin; delete u.code;
+  const s = db.all(), moi = me();
+  const data = { exporte_le: nowIso(), compte: u, commandes: s.commandes.filter(c => c.client === moi).map(c => ({ ...c, code: undefined })),
+    livreur: s.livreurs.find(l => l.phone === moi) || null, magasins: myShops(s).map(b => ({ nom: b.nom, role: roleIn(b) })),
+    points_relais: s.relaisValides.filter(r => r.gerant === moi).map(r => r.nom), registre: s.registre.some(r => r.id === moi) };
+  download(`mes-donnees-sedix-${localPhone(moi).replace(/\D/g, "")}.json`, JSON.stringify(data, null, 2), "application/json;charset=utf-8");
+  toast("Fichier téléchargé");
+}
+function supprimerCompte(){
+  const a = me(), s = db.all();
+  const seul = s.boutiques.filter(b => (b.membres || []).some(m => m.phone === a && m.role === "gerant") && !(b.membres || []).some(m => m.phone !== a && m.role === "gerant"));
+  if (seul.length) return `Vous êtes le seul gérant de ${seul.map(b => b.nom).join(", ")}. Nommez un autre gérant dans Équipe, ou demandez à Sédix+ de fermer le magasin.`;
+  const mesRelais = s.relaisValides.filter(r => r.gerant === a).map(r => r.id);
+  const enCours = s.commandes.filter(c => !FINI.includes(c.statut) && (c.client === a || c.livreur === a || (c.mode === "relais" && mesRelais.includes(c.relais?.id))));
+  if (enCours.length) return `Vous avez ${enCours.length} commande${enCours.length > 1 ? "s" : ""} ou colis en cours. Attendez qu'ils soient terminés.`;
+  db.tx(s => {
+    s.commandes.forEach(c => { if (c.client === a){ c.client = "supprime"; if (c.dest){ c.dest.desc = ""; c.dest.landmark = ""; } c.problemes = (c.problemes || []).map(p => ({ ...p, photo: null })); } });
+    s.livreurs = s.livreurs.filter(l => l.phone !== a);
+    s.boutiques.forEach(b => b.membres = (b.membres || []).filter(m => m.phone !== a));
+    s.relaisDemandes = s.relaisDemandes.filter(d => d.gerant !== a);
+    s.relaisValides = s.relaisValides.filter(r => r.gerant !== a);
+    s.registre = s.registre.filter(r => r.id !== a);
+  });
+  store.del("sedix:u:" + a); ss.del("sedix:ok"); db.logout();
+  if (typeof relaisJson !== "undefined" && relaisJson) relais = [...relaisJson, ...db.all().relaisValides];
+  return null;
+}
+
+/* ---- Aide au premier lancement ---- */
+const AIDE = [
+  ["pin", "g", "Votre adresse en 1 minute", "Placez-vous devant votre maison : Sédix+ crée une adresse précise, N° · Secteur · Zone."],
+  ["share", "y", "Partagez-la sur WhatsApp", "Livreurs, taxis, visiteurs : ils arrivent jusqu'à votre porte, sans se perdre."],
+  ["bag", "b", "Commandez dans les magasins", "Livraison chez vous, retrait en magasin ou en point relais. Vous payez le magasin directement."]
+];
+function aideDemarrage(){
+  const u = db.user(); if (!u || u.aideVue || $("aideSheet")) return;
+  db.update(x => x.aideVue = true);
+  let k = 0;
+  document.body.insertAdjacentHTML("beforeend", `<div class="about-sheet" id="aideSheet" role="dialog" aria-modal="true" aria-labelledby="aideT"><div class="sheet stack" style="text-align:center" id="aideBody"></div></div>`);
+  const draw = () => {
+    const [ico, c, t, d] = AIDE[k];
+    $("aideBody").innerHTML = `<span class="ico ico-${c} aide-ico">${svg(ico, 30)}</span><h2 id="aideT">${t}</h2><p class="muted">${d}</p>
+      <div class="dots" aria-hidden="true">${AIDE.map((_, i) => `<i class="${i === k ? "on" : ""}"></i>`).join("")}</div>
+      <button class="btn btn-primary" id="aideNext" type="button">${k < AIDE.length - 1 ? "Suivant" : "C'est parti"}</button>
+      ${k < AIDE.length - 1 ? `<button class="link" id="aideSkip" type="button">Passer</button>` : ""}`;
+    $("aideNext").onclick = () => { if (k < AIDE.length - 1){ k++; draw(); } else close(); };
+    if ($("aideSkip")) $("aideSkip").onclick = close;
+    $("aideNext").focus();
+  };
+  const close = () => $("aideSheet")?.remove();
+  $("aideSheet").onclick = e => { if (e.target === $("aideSheet")) close(); };
+  draw();
+}
+{ const home = VIEWS["/app"]; VIEWS["/app"] = async (...a) => { await home(...a); if (route === "/app" && !needLock()) aideDemarrage(); }; }
+
+/* ---- Pages légales (projets à faire relire par un juriste avant le lancement) ---- */
+const LEGAL = {
+  "/cgu": ["Conditions d'utilisation", `
+    <p class="note">Projet de texte, à faire relire par un juriste avant le lancement officiel.</p>
+    <h3>1. Le service</h3><p>Sédix+, édité par Sédix (« Solutions numériques »), permet de créer une adresse numérique pour sa maison à Libreville, de la partager, de commander dans des magasins inscrits et de se faire livrer à domicile, en magasin ou en point relais.</p>
+    <h3>2. Une adresse non officielle</h3><p>L'adresse Sédix+ (N° · Secteur · Zone) est calculée à partir de la position GPS. Elle aide à trouver une maison, mais ne remplace pas une adresse administrative ni un document officiel.</p>
+    <h3>3. Votre compte</h3><p>Le compte est lié à votre numéro WhatsApp. Vous êtes responsable de ce qui est fait avec votre téléphone. Vous pouvez protéger l'app par un code PIN, changer de numéro ou supprimer votre compte à tout moment, dans Compte › Sécurité et données.</p>
+    <h3>4. Commandes et paiements</h3><ul><li>Le contrat de vente est conclu entre vous et le magasin. Le magasin fixe ses prix, ses frais de livraison et ses délais.</li><li>Vous payez le magasin directement (espèces, Mobile Money…). Aucun argent ne transite par Sédix+.</li><li>Une commande n'est remise que contre votre code à 4 chiffres. Ne le donnez qu'une fois la commande en main.</li><li>En cas de problème, utilisez « Signaler un problème » : le magasin et Sédix+ en sont informés. Sédix+ aide à trouver une solution, mais le magasin reste responsable de ses produits.</li></ul>
+    <h3>5. Magasins, livreurs et points relais</h3><p>Ils sont vérifiés par Sédix+ avant d'être visibles. Ils s'engagent à donner des informations exactes, à respecter les prix affichés et à ne remettre un colis que contre le code du client. Sédix+ peut suspendre un compte qui ne respecte pas ces règles.</p>
+    <h3>6. Abonnement des magasins</h3><p>Après une période d'essai, les magasins paient un abonnement mensuel, réglé hors de l'application. Sans paiement, le magasin peut être suspendu.</p>
+    <h3>7. Ce qui est interdit</h3><p>Fausses commandes, faux avis, usurpation du numéro d'un autre, produits illégaux, usage des adresses d'autrui sans leur accord.</p>
+    <h3>8. Responsabilité</h3><p>Sédix+ fait son possible pour que le service marche bien, mais ne peut garantir qu'il soit toujours disponible ni que chaque position soit parfaitement exacte.</p>
+    <h3>9. Contact et droit applicable</h3><p>Pour toute question, écrivez à Sédix+ sur WhatsApp. Ces conditions sont soumises au droit gabonais.</p>
+    <p class="muted small">Version du ${fmtJour("2026-12-08")}.</p>`],
+  "/confidentialite": ["Politique de confidentialité", `
+    <p class="note">Projet de texte, à faire relire par un juriste avant le lancement officiel.</p>
+    <h3>Ce que nous ne demandons pas</h3><p>Ni nom, ni pièce d'identité, ni mot de passe pour les habitants. Votre numéro n'est jamais affiché publiquement, ni sur les étiquettes des colis.</p>
+    <h3>Ce que nous utilisons</h3><ul><li><b>Votre numéro WhatsApp</b> : pour votre compte et pour que le magasin ou le livreur puisse vous joindre au sujet d'une commande.</li><li><b>La position de votre maison</b> : pour calculer votre adresse. Les repères et la description sont facultatifs.</li><li><b>Vos commandes</b> : transmises seulement au magasin concerné, et au livreur ou au point relais qui s'en charge.</li><li><b>La position du livreur</b> : partagée avec le client seulement pendant la livraison.</li><li><b>Vos favoris</b> : leurs noms (« Chez maman »…) restent privés et ne sont jamais envoyés aux magasins.</li></ul>
+    <h3>Le registre des adresses</h3><p>Vous pouvez choisir d'y inscrire votre adresse, pour aider les mairies et les secours. Le registre ne contient aucun numéro de téléphone. Il n'est remis qu'à des partenaires officiels, avec une convention écrite.</p>
+    <h3>Vos droits</h3><p>Vous pouvez télécharger vos données, les corriger, changer de numéro ou supprimer votre compte depuis Compte › Sécurité et données. Les magasins gardent la trace de leurs ventes, sans votre numéro ni votre adresse détaillée. Ces droits s'exercent selon la loi gabonaise sur la protection des données personnelles.</p>
+    <h3>Conservation et sécurité</h3><p>${TEST() ? "Dans cette version de démonstration, vos données restent sur votre téléphone." : "Vos données sont stockées chez notre hébergeur, protégées par des règles d'accès : chacun ne voit que ce qui le concerne."} Le code PIN est enregistré sous une forme brouillée, jamais en clair.</p>
+    <h3>Contact</h3><p>Pour toute demande sur vos données, écrivez à Sédix+ sur WhatsApp.</p>
+    <p class="muted small">Version du ${fmtJour("2026-12-08")}.</p>`]
+};
+const legalView = () => { const [t, html] = LEGAL[route]; show(`${topbar(t, db.session() ? "/compte" : "/inscription")}<div class="legal-txt">${html}</div>`); };
+VIEWS["/cgu"] = VIEWS["/confidentialite"] = legalView;
 
 /* Écrans mis à jour en direct quand un autre onglet change les données */
 const LIVE_ROUTES = ["/boutiques", "/commandes", "/ma-boutique", "/livreur", "/mon-relais", "/admin", "/livreur/course"];
