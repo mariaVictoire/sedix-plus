@@ -559,6 +559,34 @@ s.old{color:var(--muted);font-weight:500;font-size:.85em;white-space:nowrap}
 .opt-grid{display:flex;flex-wrap:wrap;gap:8px}
 .opt-b{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;min-width:72px}
 .opt-b.on{border-color:var(--g);background:var(--g-soft);color:var(--g)}
+/* Fiche article et panier */
+.pg-imgw{position:relative}
+.pg-a{display:block;text-decoration:none;color:inherit}
+.cart-btn{position:relative}
+.cart-btn .cnt{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:var(--g);color:#fff;font-size:.72rem;font-weight:700;display:grid;place-items:center;padding:0 5px;border:2px solid var(--bg)}
+.hero-cart{position:absolute;top:12px;right:12px}
+.hero-cart .iconbtn{background:rgba(255,255,255,.94)}
+.art-img{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;display:grid;place-items:center}
+.art-img > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art-img > svg{opacity:.5}
+.art-img .pg-promo,.art-img .pg-out{top:auto;bottom:12px;left:12px;font-size:.84rem;padding:4px 10px}
+.art-shop{display:inline-flex;align-items:center;gap:8px;margin-top:16px;color:var(--ink-2);text-decoration:none;font-weight:600;font-size:.9rem}
+.art-shop .ico{width:28px;height:28px;border-radius:8px;font-size:.8rem}
+.art-shop .chev{width:16px;height:16px}
+.art-n{font-size:1.35rem;font-weight:700;line-height:1.2;margin-top:6px;letter-spacing:-.01em}
+.art-p{font-size:1.25rem;font-weight:700;margin-top:6px}
+.art-p small{font-size:.86rem;color:var(--muted);font-weight:500}
+.art-desc{color:var(--ink-2);line-height:1.55;margin-top:16px;white-space:pre-line}
+.art-h{font-weight:600;margin:20px 0 10px}
+.buybar{position:fixed;left:0;right:0;bottom:calc(var(--tab-h) + env(safe-area-inset-bottom));z-index:1400;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px}
+.buybar-in{max-width:460px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.buybar .step{width:118px;flex:none;height:50px}
+.buybar .btn{flex:1;min-width:0}
+.cart-shop{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.cart-shop-h{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;margin-bottom:6px}
+.cart-shop-h .ico{width:34px;height:34px;border-radius:10px;font-size:.9rem}
+.cart-shop-h strong{flex:1}
+.cart-shop .item{padding-left:0;padding-right:0}
 /* Interrupteur (en stock / épuisé) */
 .tgl{position:relative;flex:none;width:46px;height:28px;cursor:pointer;display:block}
 .tgl input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
@@ -964,7 +992,7 @@ details.more[open] summary{margin-bottom:8px}
      ESPACES V2-V4 : magasins, commandes, livreurs, relais, partenaires
      (rendus par le script dans #vx)
      ========================================================= -->
-<section class="screen app" data-route="/boutiques /boutique /panier /devis /commandes /commande /ma-boutique /ma-boutique/produit /ma-boutique/commande /livreur /livreur/course /mon-relais /scanner /etiquette /attestation /partenaires /admin /signaler /securite /cgu /confidentialite" hidden>
+<section class="screen app" data-route="/boutiques /boutique /panier /devis /commandes /commande /ma-boutique /ma-boutique/produit /ma-boutique/commande /livreur /livreur/course /mon-relais /scanner /etiquette /attestation /partenaires /admin /signaler /securite /cgu /confidentialite /article" hidden>
   <div class="container" id="vx"></div>
 </section>
 
@@ -1141,7 +1169,7 @@ const PUBLIC = ["/", "/inscription", "/connexion", "/verification"];
 const NO_TABS = ["/adresse/position", "/adresse/infos", "/etiquette", "/attestation", "/cgu", "/confidentialite"];
 const OPEN = ["/cgu", "/confidentialite"];   // lisibles avec ou sans compte
 // Onglet allumé pour les écrans qui n'ont pas le leur
-const TAB_OF = { "/boutique": "/boutiques", "/panier": "/boutiques", "/devis": "/boutiques", "/commandes": "/boutiques", "/commande": "/boutiques" };
+const TAB_OF = { "/boutique": "/boutiques", "/article": "/boutiques", "/panier": "/boutiques", "/devis": "/boutiques", "/commandes": "/boutiques", "/commande": "/boutiques" };
 const screens = [...document.querySelectorAll("[data-route]")];
 let route = "/", query = {};
 function nav(path){ if (location.hash !== "#" + path) location.hash = path; else render(); }
@@ -2066,11 +2094,14 @@ function renderProductResults(){
   if (!q.trim()){ box.innerHTML = ""; return; }
   box.innerHTML = `<div class="row" style="justify-content:space-between;margin:16px 4px 8px"><span class="muted small">${res.length ? `${res.length} résultat${res.length > 1 ? "s" : ""}` : ""}</span>
       <span class="chips"><button class="chip${bSort === "prix" ? " on" : ""}" data-sort="prix" type="button">Moins cher</button><button class="chip${bSort === "dist" ? " on" : ""}" data-sort="dist" type="button">Plus proche</button></span></div>` +
-    (res.length ? `<div class="list">${res.map(({ p, b, d }) => `<a class="item" href="#/boutique?id=${b.id}&p=${p.id}">${thumb(p, b)}
+    (res.length ? `<div class="list">${res.map(({ p, b, d }) => `<a class="item" href="#/article?id=${p.id}">${thumb(p, b)}
         <span class="tx"><strong>${safeName(p.nom, norm(q).split(" "))}</strong><small><b class="ink">${fcfa(p.prix)}</b> / ${esc(p.unite)} · ${STOCK[p.stock][0]}</small><small>${esc(b.nom)} · ${fmtKm(d)}</small></span>${CHEV}</a>`).join("")}</div>`
       : empty(`Aucun produit trouvé pour « ${esc(q)} ».`));
   box.querySelectorAll("[data-sort]").forEach(c => c.onclick = () => { bSort = c.dataset.sort; renderProductResults(); });
 }
+// Icône panier : articles dans les paniers + commandes en cours
+function cartCount(){ const u = db.user(), s = db.all(); return Object.values(u?.paniers || {}).reduce((t, l) => t + l.reduce((x, y) => x + y.qte, 0), 0) + s.commandes.filter(c => c.client === me() && !FINI.includes(c.statut)).length; }
+const cartBtn = () => { const n = cartCount(); return `<a class="iconbtn cart-btn" href="#/panier" aria-label="Panier${n ? ` (${n})` : ""}">${svg("cart", 20)}${n ? `<b class="cnt">${n > 99 ? "99+" : n}</b>` : ""}</a>`; };
 let bCat = "";
 VIEWS["/boutiques"] = async () => {
   await loadRelais();
@@ -2084,13 +2115,11 @@ VIEWS["/boutiques"] = async () => {
   const cours = s.commandes.filter(c => c.client === me() && !FINI.includes(c.statut));
   const promoN = bid => s.produits.filter(p => p.boutique === bid && enPromo(p) && dispo(p)).length;
   const tags = b => [b.reception?.domicile && "Livraison", b.reception?.retrait && "Retrait", b.reception?.relais && "Point relais", b.modes?.devis && "Devis"].filter(Boolean);
-  show(`${topbar("Boutiques", null, `<a class="iconbtn" href="#/commandes" aria-label="Mes commandes" style="width:auto;padding:0 12px;gap:6px;display:flex;font-weight:600;font-size:.88rem">${svg("truck", 18)}${cours.length || ""}</a>`)}
+  show(`${topbar("Boutiques", null, cartBtn())}
     <label class="sr" for="pSearch">Chercher un produit</label>
     <div class="search">${svg("search")}<input id="pSearch" type="search" placeholder="Chercher un produit" autocomplete="off" value="${esc(query.q || "")}"></div>
     <div id="pRes"></div>
     <div id="shopBlock">
-      ${cours.length ? `<a class="cur" href="#/commande?id=${cours[0].id}"><span class="ico">${svg(cours[0].statut === "en_livraison" ? "bike" : "truck")}</span>
-        <span class="tx"><strong>Commande ${cours[0].num} · ${ST[cours[0].statut].t}</strong><small>${esc(cours[0].boutiqueNom)}${cours.length > 1 ? ` · et ${cours.length - 1} autre${cours.length > 2 ? "s" : ""}` : ""}</small></span>${CHEV}</a>` : ""}
       ${cats.length > 1 ? `<div class="chips rail" style="margin-top:14px">
         <button class="chip${bCat ? "" : " on"}" data-cat="" type="button">Tout</button>${cats.map(c => `<button class="chip${bCat === c ? " on" : ""}" data-cat="${esc(c)}" type="button">${esc(CAT_COURT[c] || c).replace(/\u00AD/g, "")}</button>`).join("")}</div>` : ""}
       ${promos.length ? `<div class="sec-h"><h3>Promotions</h3></div>
@@ -2136,18 +2165,16 @@ function bumpCart(bid, el){
 // Carte d'un article (image, prix, nom), comme sur les sites de vente en ligne.
 function pgCard(p, b, o = {}){
   const tone = CAT_TON[b.type] || "n", opts = optList(p), cart = o.lien ? [] : cartOf(b.id), can = !o.lien && b.modes?.panier !== false && dispo(p);
-  const q = opts.length ? cart.filter(l => l.pid === p.id).reduce((t, l) => t + l.qte, 0) : cart.find(l => l.pid === p.id && !l.opt)?.qte || 0;
+  const q = opts.length ? 0 : cart.find(l => l.pid === p.id && !l.opt)?.qte || 0, href = `#/article?id=${p.id}`;
   const info = o.lien ? esc(b.nom) : [p.unite && p.unite !== "pièce" && `par ${esc(p.unite)}`, p.stock === "sur_commande" && "sur commande", aQte(p) && +p.qte > 0 && +p.qte <= 5 && `plus que ${p.qte}`].filter(Boolean).join(" · ");
-  const tag = o.lien ? "a" : "div", attrs = o.lien ? ` href="#/boutique?id=${b.id}&p=${p.id}"` : ` id="prod-${p.id}"`;
-  return `<${tag} class="pg${query.p === p.id && !o.lien ? " hl" : ""}${dispo(p) ? "" : " off"}"${attrs}>
-    <div class="pg-img tone-${tone}">${p.photo ? `<img src="${p.photo}" alt="" loading="lazy">` : svg(catIco(b.type), 36)}
-      ${!dispo(p) ? `<span class="pg-out">${p.stock === "indisponible" ? "Indisponible" : "Épuisé"}</span>` : enPromo(p) ? `<span class="pg-promo">-${remise(p)} %</span>` : ""}
-      ${can ? (opts.length ? `<button class="pg-add" type="button" data-pick="${p.id}" aria-label="Ajouter ${esc(p.nom)}">${q ? `<b>${q}</b>` : svg("plus", 20)}</button>`
+  return `<div class="pg${query.p === p.id && !o.lien ? " hl" : ""}${dispo(p) ? "" : " off"}" id="prod-${p.id}">
+    <div class="pg-imgw"><a class="pg-a" href="${href}" aria-label="${esc(p.nom)}"><div class="pg-img tone-${tone}">${p.photo ? `<img src="${p.photo}" alt="" loading="lazy">` : svg(catIco(b.type), 36)}
+      ${!dispo(p) ? `<span class="pg-out">${p.stock === "indisponible" ? "Indisponible" : "Épuisé"}</span>` : enPromo(p) ? `<span class="pg-promo">-${remise(p)} %</span>` : ""}</div></a>
+      ${can ? (opts.length ? `<a class="pg-add" href="${href}" aria-label="Choisir une taille pour ${esc(p.nom)}">${svg("plus", 20)}</a>`
         : q ? `<div class="pg-step">${stepper(b.id, p.id, q, "", qteMax(p))}</div>`
-        : `<button class="pg-add" type="button" data-q="${p.id}" data-d="1" aria-label="Ajouter ${esc(p.nom)}">${svg("plus", 20)}</button>`) : ""}
-    </div>
-    <p class="pg-p">${fcfa(p.prix)}${enPromo(p) ? ` <s class="old">${fcfa(p.prixAvant)}</s>` : ""}</p>
-    <p class="pg-n">${esc(p.nom)}</p><p class="pg-u">${info}</p></${tag}>`;
+        : `<button class="pg-add" type="button" data-q="${p.id}" data-d="1" aria-label="Ajouter ${esc(p.nom)}">${svg("plus", 20)}</button>`) : ""}</div>
+    <a class="pg-a" href="${href}"><p class="pg-p">${fcfa(p.prix)}${enPromo(p) ? ` <s class="old">${fcfa(p.prixAvant)}</s>` : ""}</p>
+    <p class="pg-n">${esc(p.nom)}</p>${info ? `<p class="pg-u">${info}</p>` : ""}</a></div>`;
 }
 let shopCat = "", shopVu = null;
 VIEWS["/boutique"] = () => {
@@ -2160,7 +2187,7 @@ VIEWS["/boutique"] = () => {
   const f = norm(shopFilter), vis = prods.filter(p => (!shopCat || p.cat === shopCat) && (!f || norm(p.nom + " " + (p.cat || "")).includes(f))).sort((x, y) => dispo(y) - dispo(x));
   const sum = cartSummary(s, b), av = avisDe(s, b.id), ouv = ouverture(b);
   show(`${!b.actif ? `<p class="note" style="margin-bottom:12px">Aperçu : votre magasin n'est pas encore visible par les clients.</p>` : ""}
-    <div class="shop-hero tone-${CAT_TON[b.type] || "n"}">${coverHtml(b, 96)}<div class="hero-back">${backBtn("/boutiques")}</div></div>
+    <div class="shop-hero tone-${CAT_TON[b.type] || "n"}">${coverHtml(b, 96)}<div class="hero-back">${backBtn("/boutiques")}</div><div class="hero-cart">${cartBtn()}</div></div>
     <div class="shop-head2">${shopMono(b, "mono-l")}<h2 style="line-height:1.2">${esc(b.nom)}</h2>
       <p class="sc-meta">${[fmtKm(d), ouv && `<span class="${ouv.ouvert ? "ouv-on" : "ouv-off"}">${ouv.txt}</span>`, av.n && noteHtml(av)].filter(Boolean).join(" · ")}</p></div>
     <div class="quick" style="justify-content:flex-start;gap:18px;margin:16px 0 4px">
@@ -2173,20 +2200,9 @@ VIEWS["/boutique"] = () => {
     ${!prods.length ? `<div class="card" style="margin-top:16px"><p class="muted">${devis ? "Pas encore d'articles en ligne. Demandez un devis." : "Pas encore d'articles en ligne."}</p></div>` : ""}
     <div class="pgrid">${vis.map(p => pgCard(p, b)).join("")}</div>
     ${prods.length && !vis.length ? empty("Aucun article.") : ""}
-    ${sum.n ? `<div style="height:70px"></div><div class="cartbar"><a class="btn btn-primary" href="#/panier?b=${b.id}"><span>Panier · ${sum.n} article${sum.n > 1 ? "s" : ""}</span><span>${fcfa(sum.total)}</span></a></div>` : ""}
-    <div class="about-sheet" id="optSheet" hidden role="dialog" aria-modal="true" aria-labelledby="optT"><div class="sheet stack" id="optBody"></div></div>`);
+    ${sum.n ? `<div style="height:70px"></div><div class="cartbar"><a class="btn btn-primary" href="#/panier?b=${b.id}"><span>Panier · ${sum.n} article${sum.n > 1 ? "s" : ""}</span><span>${fcfa(sum.total)}</span></a></div>` : ""}`);
   on("[data-q]", el => { bumpCart(b.id, el); VIEWS["/boutique"](); });
   on("[data-scat]", c => { shopCat = c.dataset.scat; VIEWS["/boutique"](); });
-  on("[data-pick]", el => {
-    const p = db.all().produits.find(x => x.id === el.dataset.pick), n = o => cartOf(b.id).find(l => l.pid === p.id && l.opt === o)?.qte || 0;
-    $("optBody").innerHTML = `<div class="row" style="justify-content:space-between;gap:10px"><h2 id="optT">${esc(p.nom)}</h2><button class="iconbtn" id="optX" type="button" aria-label="Fermer">${svg("x", 18)}</button></div>
-      <div class="opt-grid">${optList(p).map(o => `<button class="opt-b${n(o) ? " on" : ""}" type="button" data-q="${p.id}" data-o="${esc(o)}" data-d="1">${esc(o)}${n(o) ? ` · ${n(o)}` : ""}</button>`).join("")}</div>
-      <button class="btn btn-primary" id="optOk" type="button">OK</button>`;
-    $("optSheet").hidden = false;
-    const close = () => { $("optSheet").hidden = true; VIEWS["/boutique"](); };
-    $("optX").onclick = $("optOk").onclick = close; $("optSheet").onclick = e => { if (e.target === $("optSheet")) close(); };
-    $("optBody").querySelectorAll("[data-o]").forEach(x => x.onclick = () => { bumpCart(b.id, x); x.textContent = `${x.dataset.o} · ${n(x.dataset.o)}`; x.classList.add("on"); });
-  });
   if ($("shopSearch")) $("shopSearch").addEventListener("input", e => { shopFilter = e.target.value; const pos = e.target.selectionStart; VIEWS["/boutique"](); $("shopSearch").focus(); $("shopSearch").setSelectionRange(pos, pos); });
   if (query.p && scrolledP !== query.p){ scrolledP = query.p; setTimeout(() => $("prod-" + query.p)?.scrollIntoView({ block: "center" }), 60); }
 };
@@ -2255,15 +2271,62 @@ function msgBoutique(c){
 // Ouvre WhatsApp vers le magasin, dans le même geste que l'envoi (sinon le navigateur bloque).
 function envoyerWhatsApp(c, b){ if (b?.tel) window.open(waTo(b.tel, msgBoutique(c)), "_blank", "noopener"); }
 
-/* ---- Panier ---- */
+/* ---- Fiche d'un article : photo, prix, taille, quantité ---- */
+let artVu = null, artOpt = "", artQte = 1;
+VIEWS["/article"] = () => {
+  const s = db.all(), p = s.produits.find(x => x.id === query.id), b = p && shopById(s, p.boutique);
+  if (!p || !b || (!b.actif && !roleIn(b))) return show(topbar("Article", "/boutiques") + empty("Cet article n'est plus disponible."));
+  if (artVu !== p.id){ artVu = p.id; artOpt = ""; artQte = 1; }
+  const opts = optList(p), can = b.modes?.panier !== false && dispo(p), dans = cartOf(b.id).filter(l => l.pid === p.id).reduce((t, l) => t + l.qte, 0);
+  const max = Math.max(1, qteMax(p)), etat = !dispo(p) ? (p.stock === "indisponible" ? "Indisponible" : "Épuisé") : p.stock === "sur_commande" ? "Sur commande" : aQte(p) && +p.qte <= 5 ? `Plus que ${p.qte} en stock` : "En stock";
+  const habit = /vetement|chaussure/.test(norm(b.type));
+  show(`<div class="art-img tone-${CAT_TON[b.type] || "n"}">${p.photo ? `<img src="${p.photo}" alt="${esc(p.nom)}">` : svg(catIco(b.type), 110)}
+      <div class="hero-back">${backBtn(`/boutique?id=${b.id}`)}</div><div class="hero-cart">${cartBtn()}</div>
+      ${enPromo(p) && dispo(p) ? `<span class="pg-promo">-${remise(p)} %</span>` : ""}</div>
+    <a class="art-shop" href="#/boutique?id=${b.id}">${shopMono(b)}${esc(b.nom)}${CHEV}</a>
+    <h1 class="art-n">${esc(p.nom)}</h1>
+    <p class="art-p">${fcfa(p.prix)}${enPromo(p) ? ` <s class="old">${fcfa(p.prixAvant)}</s>` : ""}${p.unite && p.unite !== "pièce" ? ` <small>/ ${esc(p.unite)}</small>` : ""}</p>
+    <p class="small ${dispo(p) ? "ouv-on" : "ouv-off"}" style="margin-top:4px">${etat}${dans ? ` <span class="muted">· ${dans} dans votre panier</span>` : ""}</p>
+    ${opts.length ? `<p class="art-h">${habit ? "Taille" : "Choix"}</p><div class="opt-grid" role="radiogroup" aria-label="${habit ? "Taille" : "Choix"}">${opts.map(o => `<button class="opt-b${o === artOpt ? " on" : ""}" type="button" role="radio" aria-checked="${o === artOpt}" data-opt="${esc(o)}">${esc(o)}</button>`).join("")}</div>` : ""}
+    ${p.desc ? `<p class="art-desc">${esc(p.desc)}</p>` : ""}
+    <p class="err" id="artErr" hidden style="margin-top:14px"></p>
+    <div style="height:90px"></div>
+    ${can ? `<div class="buybar"><div class="buybar-in">
+        <div class="step"><button type="button" id="aqM" aria-label="Moins" ${artQte <= 1 ? "disabled" : ""}>${svg("minus", 16)}</button><b id="aqN">${artQte}</b><button type="button" id="aqP" aria-label="Plus" ${artQte >= max ? "disabled" : ""}>${svg("plus", 16)}</button></div>
+        <button class="btn btn-primary" id="artAdd" type="button">Ajouter · ${fcfa(p.prix * artQte)}</button></div></div>` : ""}`);
+  on("[data-opt]", el => { artOpt = el.dataset.opt; VIEWS["/article"](); });
+  if (!can) return;
+  $("aqM").onclick = () => { artQte = Math.max(1, artQte - 1); VIEWS["/article"](); };
+  $("aqP").onclick = () => { artQte = Math.min(max, artQte + 1); VIEWS["/article"](); };
+  $("artAdd").onclick = () => {
+    if (opts.length && !artOpt) return errBox("artErr", habit ? "Choisissez une taille." : "Faites votre choix.");
+    const cur = cartOf(b.id).find(l => l.pid === p.id && (l.opt || "") === artOpt)?.qte || 0;
+    setQty(b.id, p.id, Math.min(qteMax(p), cur + artQte), artOpt);
+    toast("Ajouté au panier"); artQte = 1; VIEWS["/article"]();
+  };
+};
+
+/* ---- Panier : les paniers de chaque magasin, puis les commandes ---- */
+function panierGeneral(){
+  const s = db.all(), paniers = Object.keys(db.user().paniers || {}).map(id => shopById(s, id)).filter(Boolean).map(b => ({ b, sum: cartSummary(s, b) })).filter(x => x.sum.n);
+  const mine = s.commandes.filter(c => c.client === me()), cours = mine.filter(c => !FINI.includes(c.statut)), fin = mine.filter(c => FINI.includes(c.statut));
+  show(`${topbar("Panier", "/boutiques")}
+    ${!paniers.length && !mine.length ? `<div class="card bq-empty"><span class="ico tone-g">${svg("cart", 30)}</span><h3>Votre panier est vide</h3><a class="btn btn-primary" href="#/boutiques" style="margin-top:16px">Voir les magasins</a></div>` : ""}
+    ${paniers.map(({ b, sum }) => `<div class="cart-shop"><a class="cart-shop-h" href="#/boutique?id=${b.id}">${shopMono(b)}<strong>${esc(b.nom)}</strong>${CHEV}</a>
+      <div>${sum.lines.map(l => `<a class="item" href="#/article?id=${l.pid}">${thumb(l.p, b)}<span class="tx"><strong>${esc(l.p.nom)}${l.opt ? ` · ${esc(l.opt)}` : ""}</strong><small>${l.qte} × ${fcfa(l.p.prix)}</small></span></a>`).join("")}</div>
+      <a class="btn btn-primary" href="#/panier?b=${b.id}" style="margin-top:10px;justify-content:space-between;padding:0 20px"><span>Commander</span><span>${fcfa(sum.total)}</span></a></div>`).join("")}
+    ${cours.length ? `<p class="section-label">Commandes en cours</p><div class="list">${cours.map(c => cmdItem(c, `#/commande?id=${c.id}`)).join("")}</div>` : ""}
+    ${fin.length ? `<p class="section-label">Commandes passées</p><div class="list">${fin.slice(0, 10).map(c => cmdItem(c, `#/commande?id=${c.id}`)).join("")}</div>` : ""}`);
+}
+
+/* ---- Panier d'un magasin : réception et envoi ---- */
 VIEWS["/panier"] = async () => {
   await loadRelais();
   const s = db.all(), b = shopById(s, query.b);
-  if (!b) return nav("/boutiques");
+  if (!b) return panierGeneral();
   const sum = cartSummary(s, b);
-  if (!sum.n) return show(topbar("Mon panier", `/boutique?id=${b.id}`) + `<div class="card stack"><p class="muted">Votre panier est vide.</p><a class="btn btn-primary" href="#/boutique?id=${b.id}">Voir le catalogue</a></div>`);
-  show(`${topbar("Mon panier", `/boutique?id=${b.id}`)}
-    <p class="muted" style="margin:0 4px 12px">${esc(b.nom)}</p>
+  if (!sum.n) return show(topbar("Mon panier", "/panier") + `<div class="card stack"><p class="muted">Votre panier est vide.</p><a class="btn btn-primary" href="#/boutique?id=${b.id}">Voir le catalogue</a></div>`);
+  show(`${topbar(b.nom, "/panier")}
     ${ouverture(b) && !ouverture(b).ouvert ? `<p class="note" style="margin-bottom:12px">${ouverture(b).txt}. Le magasin traitera votre commande à l'ouverture.</p>` : ""}
     <div class="list">${sum.lines.map(l => `<div class="item">${thumb(l.p, b)}<span class="tx"><strong>${esc(l.p.nom)}${l.opt ? ` · ${esc(l.opt)}` : ""}</strong><small>${fcfa(l.p.prix)} / ${esc(l.p.unite)}${l.p.stock === "sur_commande" ? " · sur commande" : ""}</small></span>
       <span style="width:118px;flex:none">${stepper(b.id, l.pid, l.qte, l.opt || "", qteMax(l.p))}</span></div>`).join("")}</div>
@@ -2389,7 +2452,7 @@ VIEWS["/commande"] = () => {
   const canPay = ["acceptee", "prete", "en_livraison", "au_relais"].includes(c.statut) && c.paiement?.statut !== "paye" && sousTotal(c) > 0;
   const moyens = Object.keys(MOYENS).filter(k => b.paiement?.[k]);
   const showCode = !FINI.includes(c.statut) && !["devis_demande", "devis_envoye"].includes(c.statut);
-  show(`${topbar(c.num, "/commandes")}
+  show(`${topbar(c.num, "/panier")}
     ${query.new && b.tel ? `<div class="note" style="margin-bottom:12px">Envoyée au magasin sur WhatsApp. WhatsApp ne s'est pas ouvert ? <a class="link" href="${waTo(b.tel, msgBoutique(c))}" target="_blank" rel="noopener">Renvoyer</a></div>` : ""}
     <div class="card">
       <div class="row" style="justify-content:space-between"><strong>${esc(c.boutiqueNom)}</strong>${stBadge(c.statut)}</div>
@@ -2695,11 +2758,12 @@ VIEWS["/ma-boutique/produit"] = () => {
       <div class="field"><label for="ppNom">Nom</label><input id="ppNom" maxlength="80" value="${esc(p?.nom || "")}" placeholder="Ex. : Ciment 50 kg"></div>
       <div class="field"><label for="ppPrix">Prix (FCFA)</label><input id="ppPrix" inputmode="numeric" value="${p?.prix ?? ""}"></div>
       <label class="row-tgl">En stock<span class="tgl"><input type="checkbox" id="ppDispo" ${enStk ? "checked" : ""}><span></span></span></label>
-      <details class="more"${p && (p.cat || aQte(p) || p.prixAvant || p.options || surCmd || (p.unite && p.unite !== "pièce")) ? " open" : ""}><summary>Plus d'options</summary><div class="stack">
+      <details class="more"${p && (p.cat || aQte(p) || p.prixAvant || p.options || p.desc || surCmd || (p.unite && p.unite !== "pièce")) ? " open" : ""}><summary>Plus d'options</summary><div class="stack">
         <div class="grid2"><div class="field"><label for="ppUnite">Unité</label><select id="ppUnite">${UNITES.map(u => `<option ${u === (p?.unite || "pièce") ? "selected" : ""}>${u}</option>`).join("")}</select></div>
           <div class="field"><label for="ppQte">Quantité</label><input id="ppQte" inputmode="numeric" value="${p?.qte ?? ""}" placeholder="Facultatif"></div></div>
         <div class="field"><label for="ppCat">Rayon</label><input id="ppCat" maxlength="30" list="ppCats" value="${esc(p?.cat || "")}" placeholder="Ex. : Matériaux"><datalist id="ppCats">${cats.map(c => `<option value="${esc(c)}">`).join("")}</datalist></div>
         <div class="field"><label for="ppAvant">Prix avant promotion</label><input id="ppAvant" inputmode="numeric" value="${p?.prixAvant ?? ""}" placeholder="Facultatif"></div>
+        <div class="field"><label for="ppDesc">Description</label><textarea id="ppDesc" maxlength="500" placeholder="Matière, dimensions, marque…">${esc(p?.desc || "")}</textarea></div>
         <div class="field"><label for="ppOpts">Tailles ou couleurs</label><input id="ppOpts" maxlength="120" value="${esc(p?.options || "")}" placeholder="Ex. : S, M, L"></div>
         <label class="check"><input type="checkbox" id="ppSurCmd" ${surCmd ? "checked" : ""}>Sur commande</label>
       </div></details>
@@ -2715,7 +2779,7 @@ VIEWS["/ma-boutique/produit"] = () => {
     const qt = val("ppQte").replace(/\D/g, ""), avant = +val("ppAvant").replace(/\D/g, "");
     if (avant && avant <= prix) return errBox("ppErr", "Le prix avant promotion doit être plus élevé que le prix.");
     const stock = !$("ppDispo").checked ? "indisponible" : $("ppSurCmd").checked ? "sur_commande" : "en_stock";
-    db.tx(s => { const d = { nom, prix, unite: $("ppUnite").value, stock, cat: val("ppCat"), photo: prodPhoto, qte: qt === "" || (stock === "en_stock" && +qt === 0 && p && aQte(p) && +p.qte === 0) ? null : +qt, prixAvant: avant || null, options: val("ppOpts"), maj: nowIso() };
+    db.tx(s => { const d = { nom, prix, unite: $("ppUnite").value, stock, cat: val("ppCat"), photo: prodPhoto, qte: qt === "" || (stock === "en_stock" && +qt === 0 && p && aQte(p) && +p.qte === 0) ? null : +qt, prixAvant: avant || null, options: val("ppOpts"), desc: val("ppDesc").slice(0, 500), maj: nowIso() };
       const x = p && s.produits.find(y => y.id === p.id); if (x) Object.assign(x, d); else s.produits.push({ id: uid("p"), boutique: b.id, ...d }); });
     toast("Produit enregistré"); nav(back);
   };
