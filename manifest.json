@@ -1,7 +1,7 @@
 {
   "name": "Sédix+",
   "short_name": "Sédix+",
-  "description": "Votre adresse, vos commandes dans les boutiques du quartier et vos livraisons, à Libreville.",
+  "description": "Votre adresse, vos commandes dans les boutiques et vos livraisons, à Libreville.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
