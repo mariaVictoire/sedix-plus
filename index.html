@@ -125,7 +125,8 @@ h3{font-size:1rem;line-height:1.35}
 .landing::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,61,43,.15) 0%,rgba(15,61,43,.55) 60%,rgba(15,61,43,.92) 100%);pointer-events:none}
 .landing > *:not(.plan):not(.osm){position:relative;z-index:1}
 .landing header{display:flex;justify-content:space-between;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 24px 0;max-width:1120px;width:100%;margin:0 auto}
-.landing .about{background:none;border:0;color:rgba(255,255,255,.8);cursor:pointer;font-size:.9rem;padding:8px 0}
+.landing .about{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;cursor:pointer;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;padding:0}
+.landing .about:active{transform:scale(.94)}
 .landing main{flex:1;display:flex;align-items:flex-end;padding:0 24px calc(32px + env(safe-area-inset-bottom));max-width:1120px;width:100%;margin:0 auto}
 .landing .eyebrow{color:#9FD9BA;margin-bottom:14px}
 .landing h1{font-size:2.3rem;line-height:1.08;letter-spacing:-.035em;font-weight:650;max-width:14ch}
@@ -493,7 +494,7 @@ html{scroll-padding-bottom:calc(var(--tab-h) + 24px)}
   <div class="plan" id="heroMap" aria-hidden="true"></div>
   <header>
     <span class="brand light" aria-label="Sédix+"><span class="s">S</span><span class="e">é</span><span class="d">d</span>ix<sup>+</sup></span>
-    <button class="about" id="aboutBtn">Comment ça marche ?</button>
+    <button class="about" id="aboutBtn" type="button" aria-label="Comment ça marche ?" title="Comment ça marche ?"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.01"/></svg></button>
   </header>
   <main>
     <div>
@@ -504,7 +505,6 @@ html{scroll-padding-bottom:calc(var(--tab-h) + 24px)}
         <a class="btn btn-light" href="#/inscription">Créer un compte</a>
         <a class="btn btn-ghost-light" href="#/connexion">Se connecter</a>
       </div>
-      <p class="legal">Gratuit · Aucun nom demandé · Adresse numérique non officielle</p>
     </div>
   </main>
   <span class="osm">© OpenStreetMap</span>
@@ -2941,8 +2941,6 @@ window.addEventListener("storage", e => {
 // Version de démonstration (mode test) : on le dit clairement.
 if (TEST()){
   document.querySelectorAll(".brand.light").forEach(b => b.insertAdjacentHTML("afterend", `<span class="demo-pill">Démo</span>`));
-  const lg = document.querySelector(".landing .legal");
-  if (lg) lg.insertAdjacentHTML("afterend", `<p class="legal" style="margin-top:6px">Version de démonstration : vos données restent sur votre téléphone.</p>`);
 }
 render();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
