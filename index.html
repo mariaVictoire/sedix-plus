@@ -361,6 +361,14 @@ h3{font-size:1rem;line-height:1.35}
 .search > svg{flex:none;color:var(--muted)}
 .search input{flex:1;min-width:0;border:0;background:transparent;padding:15px 0;font-size:1.05rem}
 .search input:focus{outline:none}
+.srow{display:flex;gap:10px;align-items:stretch}.srow .search{flex:1;min-width:0}
+.fbtn{width:54px;height:auto;border-radius:var(--r);position:relative;flex:none}
+.fbtn.on{border-color:var(--g);color:var(--g)}
+.fbtn i{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--g);border:2px solid var(--surface)}
+.fsheet .fopt{display:flex;align-items:center;gap:12px;width:100%;padding:13px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:1.02rem;text-align:left;cursor:pointer}
+.fsheet .fopt:last-child{border-bottom:0}.fsheet .fopt .ck{margin-left:auto;color:var(--g)}
+.fsheet .fopt.on{font-weight:700}
+.sec-h .fclear{margin-left:8px;display:inline-flex;align-items:center;gap:4px;font-size:.85rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--surface);color:var(--ink);cursor:pointer}
 .search input::-webkit-search-cancel-button{display:none}
 .clear{flex:none;border:0;background:var(--soft);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink-2)}
 .s-group{margin-top:18px}
@@ -519,7 +527,7 @@ s.old{color:var(--muted);font-weight:500;font-size:.85em;white-space:nowrap}
 .sc-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sc-cover > svg{opacity:.5}
 .sc-tag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.94);color:var(--ink);border-radius:99px;padding:4px 10px;font-size:.74rem;font-weight:700}
-.sc-body{position:relative;padding:32px 16px 14px}
+.sc-body{position:relative;padding:12px 16px 14px}
 .mono-l{position:absolute;top:-28px;left:14px;width:56px!important;height:56px!important;border-radius:16px!important;border:3px solid var(--surface);font-size:1.4rem}
 .sc-name{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .sc-name strong{font-size:1.05rem;font-weight:700}
@@ -527,12 +535,16 @@ s.old{color:var(--muted);font-weight:500;font-size:.85em;white-space:nowrap}
 .sc-meta{font-size:.86rem;color:var(--muted);margin-top:2px}
 .sc-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .sc-tags span{font-size:.74rem;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--soft);color:var(--ink-2)}
-.shop-hero{position:relative;height:150px;border-radius:20px;display:flex;align-items:center;justify-content:flex-end;padding-right:28px;overflow:hidden}
+.shop-hero{position:relative;height:170px;border-radius:20px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-acts{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.hero-acts a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 12px rgba(23,34,28,.15);text-decoration:none}
+.hero-acts a:active{transform:scale(.92)}
+.hero-acts a.wa{background:var(--g);color:#fff}
 .shop-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shop-hero > svg{opacity:.5}
+.shop-hero > svg{opacity:.5;margin-bottom:26px}
 .hero-back{position:absolute;top:12px;left:12px}
 .hero-back .iconbtn{background:rgba(255,255,255,.94)}
-.shop-head2{position:relative;padding:36px 2px 0}
+.shop-head2{position:relative;padding:14px 2px 0}
 .shop-head2 .mono-l{border-color:var(--bg)}
 .pimg.tone-g,.thumb.tone-g{background:var(--g-soft);color:var(--g)}.pimg.tone-y,.thumb.tone-y{background:var(--y-soft);color:#946A00}.pimg.tone-b,.thumb.tone-b{background:var(--b-soft);color:var(--b)}
 .mono-l{background:var(--surface)!important;box-shadow:0 4px 12px rgba(23,34,28,.08)}
@@ -1186,7 +1198,7 @@ function render(){
   if (s && u?.verified && PUBLIC.includes(route)) return nav("/app");
   if (s && u && !u.verified && route !== "/verification" && !PUBLIC.includes(route) && !OPEN.includes(route)) return nav("/verification");
   if (s && u?.verified && !OPEN.includes(route) && typeof needLock === "function" && needLock()) showLock();
-  $("aideSheet")?.remove();
+  $("aideSheet")?.remove(); $("fSheet")?.remove();
   const screen = screens.find(el => el.dataset.route.split(" ").includes(route));
   if (!screen) return nav(s ? "/app" : "/");   // page inconnue (ex. ancien lien #/besoins)
   screens.forEach(el => el.hidden = el !== screen);
@@ -1926,7 +1938,8 @@ Object.assign(ICON, {
   file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
   list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
   shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/>',
-  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'
+  search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  filter: '<path d="M4 6h16M7 12h10M10 18h4"/>'
 });
 Object.assign(TYPE_ICO, { "Boutique": ["bag", "y"], "Produit": ["bag", "y"] });
 
@@ -2117,18 +2130,17 @@ VIEWS["/boutiques"] = async () => {
   const tags = b => [b.reception?.domicile && "Livraison", b.reception?.retrait && "Retrait", b.reception?.relais && "Point relais", b.modes?.devis && "Devis"].filter(Boolean);
   show(`${topbar("Boutiques", null, cartBtn())}
     <label class="sr" for="pSearch">Chercher un produit</label>
-    <div class="search">${svg("search")}<input id="pSearch" type="search" placeholder="Chercher un produit" autocomplete="off" value="${esc(query.q || "")}"></div>
+    <div class="srow"><div class="search">${svg("search")}<input id="pSearch" type="search" placeholder="Chercher un produit" autocomplete="off" value="${esc(query.q || "")}"></div>
+      ${cats.length > 1 ? `<button class="iconbtn fbtn${bCat ? " on" : ""}" id="bFilt" type="button" aria-label="Filtrer par catégorie">${svg("filter", 20)}${bCat ? "<i></i>" : ""}</button>` : ""}</div>
     <div id="pRes"></div>
     <div id="shopBlock">
-      ${cats.length > 1 ? `<div class="chips rail" style="margin-top:14px">
-        <button class="chip${bCat ? "" : " on"}" data-cat="" type="button">Tout</button>${cats.map(c => `<button class="chip${bCat === c ? " on" : ""}" data-cat="${esc(c)}" type="button">${esc(CAT_COURT[c] || c).replace(/\u00AD/g, "")}</button>`).join("")}</div>` : ""}
       ${promos.length ? `<div class="sec-h"><h3>Promotions</h3></div>
         <div class="hrail">${promos.map(p => pgCard(p, actifs.get(p.boutique), { lien: true })).join("")}</div>` : ""}
-      ${all.length ? `<div class="sec-h"><h3>${bCat ? esc(bCat) : "Magasins"}</h3></div>
+      ${all.length ? `<div class="sec-h"><h3>${bCat ? esc(bCat) : "Magasins"}${bCat ? `<button class="fclear" data-cat="" type="button" aria-label="Retirer le filtre">${svg("x", 14)}</button>` : ""}</h3></div>
         <div class="shops" id="shopList">${shops.map(b => { const av = avisDe(s, b.id), pn = promoN(b.id);
           return `<a class="shop-card" href="#/boutique?id=${b.id}" data-type="${esc(b.type)}">
             <div class="sc-cover tone-${CAT_TON[b.type] || "n"}">${coverHtml(b)}${b.top ? `<span class="sc-tag">Recommandé</span>` : pn ? `<span class="sc-tag">${pn} promo${pn > 1 ? "s" : ""}</span>` : ""}</div>
-            <div class="sc-body">${shopMono(b, "mono-l")}
+            <div class="sc-body">
               <div class="sc-name"><strong>${esc(b.nom)}</strong><span class="km">${fmtKm(b.d)}</span></div>
               <p class="sc-meta">${[b.ouv && `<span class="${b.ouv.ouvert ? "ouv-on" : "ouv-off"}">${b.ouv.ouvert ? "Ouvert" : "Fermé"}</span>`, av.n && noteHtml(av)].filter(Boolean).join(" · ") || esc(b.type)}</p></div></a>`; }).join("")}</div>`
         : `<div class="card bq-empty"><span class="ico tone-y">${svg("bag", 30)}</span><h3>Bientôt des magasins ici</h3>
@@ -2137,6 +2149,14 @@ VIEWS["/boutiques"] = async () => {
   $("pSearch").addEventListener("input", () => { clearTimeout(VIEWS.pT); VIEWS.pT = setTimeout(renderProductResults, 80); });
   if (query.q) renderProductResults();
   on("[data-cat]", c => { bCat = c.dataset.cat; VIEWS["/boutiques"](); });
+  if ($("bFilt")) $("bFilt").onclick = () => {
+    document.body.insertAdjacentHTML("beforeend", `<div class="about-sheet fsheet" id="fSheet" role="dialog" aria-modal="true" aria-label="Catégories"><div class="sheet">
+      <h3 style="margin-bottom:6px">Catégories</h3>
+      ${["", ...cats].map(c => `<button class="fopt${bCat === c ? " on" : ""}" data-f="${esc(c)}" type="button">${c ? svg(catIco(c), 20) : svg("grid", 20)}<span>${c ? esc(c) : "Tout"}</span>${bCat === c ? `<span class="ck">${svg("check", 18)}</span>` : ""}</button>`).join("")}</div></div>`);
+    const f = $("fSheet"), close = () => f.remove();
+    f.onclick = e => { if (e.target === f) close(); };
+    f.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { bCat = b.dataset.f; close(); VIEWS["/boutiques"](); });
+  };
   if ($("loadDemo")) $("loadDemo").onclick = () => { chargerExemples(); toast("Magasins d'exemple ajoutés"); VIEWS["/boutiques"](); };
 };
 
@@ -2187,22 +2207,16 @@ VIEWS["/boutique"] = () => {
   const f = norm(shopFilter), vis = prods.filter(p => (!shopCat || p.cat === shopCat) && (!f || norm(p.nom + " " + (p.cat || "")).includes(f))).sort((x, y) => dispo(y) - dispo(x));
   const sum = cartSummary(s, b), av = avisDe(s, b.id), ouv = ouverture(b);
   show(`${!b.actif ? `<p class="note" style="margin-bottom:12px">Aperçu : votre magasin n'est pas encore visible par les clients.</p>` : ""}
-    <div class="shop-hero tone-${CAT_TON[b.type] || "n"}">${coverHtml(b, 96)}<div class="hero-back">${backBtn("/boutiques")}</div><div class="hero-cart">${cartBtn()}</div></div>
-    <div class="shop-head2">${shopMono(b, "mono-l")}<h2 style="line-height:1.2">${esc(b.nom)}</h2>
+    <div class="shop-hero tone-${CAT_TON[b.type] || "n"}">${coverHtml(b, 76)}<div class="hero-back">${backBtn("/boutiques")}</div><div class="hero-cart">${cartBtn()}</div>
+      <div class="hero-acts"><a href="${mapsUrl(b.lat, b.lng)}" target="_blank" rel="noopener" aria-label="Y aller" title="Y aller">${svg("nav", 19)}</a>${devis ? `<a href="#/devis?b=${b.id}" aria-label="Demander un devis" title="Devis">${svg("list", 19)}</a>` : ""}${b.tel ? `<a class="wa" href="${waTo(b.tel, "Bonjour, je vous contacte depuis Sédix+.")}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">${svg("chat", 19)}</a>` : ""}</div></div>
+    <div class="shop-head2"><h2 style="line-height:1.2">${esc(b.nom)}</h2>
       <p class="sc-meta">${[fmtKm(d), ouv && `<span class="${ouv.ouvert ? "ouv-on" : "ouv-off"}">${ouv.txt}</span>`, av.n && noteHtml(av)].filter(Boolean).join(" · ")}</p></div>
-    <div class="quick" style="justify-content:flex-start;gap:18px;margin:16px 0 4px">
-      <a class="qa" href="${mapsUrl(b.lat, b.lng)}" target="_blank" rel="noopener"><span class="c">${svg("nav", 21)}</span>Y aller</a>
-      ${devis ? `<a class="qa" href="#/devis?b=${b.id}"><span class="c">${svg("list", 21)}</span>Devis</a>` : ""}
-      ${b.tel ? `<a class="qa" href="${waTo(b.tel, "Bonjour, je vous contacte depuis Sédix+.")}" target="_blank" rel="noopener"><span class="c">${svg("chat", 21)}</span>WhatsApp</a>` : ""}
-    </div>
     ${prods.length > 8 ? `<div class="search" style="margin-top:14px">${svg("search")}<input id="shopSearch" type="search" placeholder="Chercher dans ce magasin" value="${esc(shopFilter)}" autocomplete="off"></div>` : ""}
-    ${cats.length > 1 ? `<div class="chips rail" style="margin-top:14px"><button class="chip${shopCat ? "" : " on"}" type="button" data-scat="">Tout</button>${cats.map(c => `<button class="chip${shopCat === c ? " on" : ""}" type="button" data-scat="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
     ${!prods.length ? `<div class="card" style="margin-top:16px"><p class="muted">${devis ? "Pas encore d'articles en ligne. Demandez un devis." : "Pas encore d'articles en ligne."}</p></div>` : ""}
     <div class="pgrid">${vis.map(p => pgCard(p, b)).join("")}</div>
     ${prods.length && !vis.length ? empty("Aucun article.") : ""}
     ${sum.n ? `<div style="height:70px"></div><div class="cartbar"><a class="btn btn-primary" href="#/panier?b=${b.id}"><span>Panier · ${sum.n} article${sum.n > 1 ? "s" : ""}</span><span>${fcfa(sum.total)}</span></a></div>` : ""}`);
   on("[data-q]", el => { bumpCart(b.id, el); VIEWS["/boutique"](); });
-  on("[data-scat]", c => { shopCat = c.dataset.scat; VIEWS["/boutique"](); });
   if ($("shopSearch")) $("shopSearch").addEventListener("input", e => { shopFilter = e.target.value; const pos = e.target.selectionStart; VIEWS["/boutique"](); $("shopSearch").focus(); $("shopSearch").setSelectionRange(pos, pos); });
   if (query.p && scrolledP !== query.p){ scrolledP = query.p; setTimeout(() => $("prod-" + query.p)?.scrollIntoView({ block: "center" }), 60); }
 };
