@@ -1,0 +1,18 @@
+{
+  "_aide": "Voir LISEZMOI.md. Mettre \"actif\": true seulement quand la convention est signée et les fichiers fournis par l'administration.",
+  "actif": false,
+  "autorites": [
+    {
+      "communes": ["11000"],
+      "nom": "[Nom exact de l'autorité, ex. Mairie de Libreville]",
+      "entete": "[En-tête fourni par l'administration]",
+      "service": "[Service, ex. Direction de l'urbanisme]",
+      "embleme": "officiel/embleme.png",
+      "logo": "officiel/logo.png",
+      "cachet": "officiel/cachet.png",
+      "signature": "officiel/signature.png",
+      "signataire": "[Qualité du signataire, ex. Le Maire]",
+      "convention": "[Convention n° … du …]"
+    }
+  ]
+}

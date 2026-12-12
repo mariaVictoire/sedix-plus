@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0&icon_names=add_location_alt,admin_panel_settings,article,check_circle,delete_forever,description,download,edit,how_to_reg,info,location_on,lock,notifications,policy,privacy_tip,report,signpost,smartphone,verified&display=block">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* =========================================================
@@ -95,6 +96,9 @@ h3{font-size:1rem;line-height:1.35}
 .item small{display:block;color:var(--muted);font-size:.86rem;line-height:1.35}
 .chev{color:#B3B8B4;flex:none}
 .ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+/* Icônes de liste : Material Symbols pleines, une seule couleur (vert Sédix), sans pastille */
+.ms{font-family:"Material Symbols Rounded";font-weight:400;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-variation-settings:"FILL" 1,"wght" 400,"GRAD" 0,"opsz" 24;-webkit-font-smoothing:antialiased;display:inline-block;width:24px;overflow:hidden}
+.item .ico.m,.feed .ico.m,.flow .ico.m{background:none;width:28px;height:28px;border-radius:0;color:var(--g)}
 .ico-g{background:var(--g-soft);color:var(--g)} .ico-y{background:var(--y-soft);color:#946A00} .ico-b{background:var(--b-soft);color:var(--b)} .ico-n{background:var(--soft);color:var(--ink-2)}
 
 .brand{font-weight:800;font-size:1.45rem;letter-spacing:-.03em;line-height:1;text-decoration:none;color:var(--ink);white-space:nowrap}
@@ -164,6 +168,7 @@ h3{font-size:1rem;line-height:1.35}
 
 /* --- Espace connecté --- */
 .app{padding-bottom:calc(var(--tab-h) + 24px + env(safe-area-inset-bottom))}
+.sans-onglets .app{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .hello{padding:6px 0 18px}
 .hello h1{font-size:1.5rem}
 .feature{background:var(--deep);color:#fff;border-radius:var(--r-lg);padding:20px;position:relative;overflow:hidden}
@@ -290,6 +295,12 @@ h3{font-size:1rem;line-height:1.35}
 .home-body .pcard{margin-top:-58px;background:var(--surface);border-radius:22px;padding:16px 18px;box-shadow:0 14px 30px rgba(15,61,43,.15)}
 .pl-link{display:block;text-decoration:none;color:var(--ink)}
 .pl-top{display:flex;align-items:center;gap:10px}
+/* Adresse encadrée, comme une étiquette postale : on voit tout de suite que c'est « l'adresse » */
+.pl-eyebrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.pl-eyebrow .t{display:flex;align-items:center;gap:8px;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pl-cadre{border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px;background:#FFFDF8;font-family:inherit;font-size:1rem;line-height:1.5;color:var(--ink)}
+.pl-cadre b{font-weight:800;font-size:1.15rem}
+.pcard.cadre .pl-top,.pcard.cadre .pl-sub{display:none}
 .pl-top .flag{width:22px;height:15px;flex:none}
 .pl-num{font-size:2.1rem;font-weight:800;letter-spacing:-.03em;color:var(--b);line-height:1.05;font-variant-numeric:tabular-nums}
 .pl-q{margin-left:auto;font-size:.76rem;font-weight:700;background:var(--y-soft);color:var(--y-ink);border-radius:99px;padding:4px 10px;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
@@ -640,7 +651,85 @@ details.more[open] summary{margin-bottom:8px}
 .add-r:active{transform:scale(.92)}
 .prow .step{width:112px;flex:none}
 .cat-sec{scroll-margin:80px}
+/* Adresse postale (4 lignes) */
+.pos-apercu{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--surface);font-size:.92rem}
+.pos-apercu .l{font-weight:700;font-size:1.02rem}
+.pos-apercu .s{color:var(--muted);font-size:.84rem;margin-top:2px}
+.pos-apercu.warn{border-color:var(--warn)}
+.adr4{border:1.5px solid var(--ink);border-radius:12px;padding:14px 16px;background:#FFFDF8;font-size:1rem;line-height:1.5;color:var(--ink)}
+.adr4 b{font-weight:800;font-size:1.15rem}
+.adr-statut{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--y-soft);color:var(--y-ink)}
+.adr-statut.ok{background:var(--g-soft);color:var(--g-600)}
+.adr-statut i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.sedix-mini{font-size:.85rem;color:var(--muted);margin-top:8px}
+.sedix-mini b{color:var(--ink-2);font-variant-numeric:tabular-nums}
+/* Attestation */
+.attest{--ag:#009E60;--ay:#FCD116;--ab:#3A75C4;position:relative;background:#FFFEFA;color:#141a16;border-radius:4px;max-width:760px;margin:0 auto;overflow:hidden;
+  padding:40px 44px 30px;font-size:.9rem;box-shadow:0 1px 0 #e3e0d6,0 10px 30px rgba(15,61,43,.08);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.attest .fond{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.attest>*:not(.fond):not(.filigrane){position:relative;z-index:1}
+.attest .at-tete{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.attest .at-marque{display:flex;align-items:center;gap:12px}
+.attest .at-marque .brand{font-size:1.7rem}
+.attest .at-marque small{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#4d5650;font-weight:700;line-height:1.5}
+.attest .at-ref{text-align:right;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#4d5650}
+.attest .at-ref b{display:block;font-size:1.02rem;letter-spacing:.04em;color:#141a16;font-variant-numeric:tabular-nums;text-transform:none;margin:2px 0}
+.attest .at-tri{display:flex;height:5px;margin:16px 0 0;border-radius:3px;overflow:hidden}.attest .at-tri i{flex:1}
+.attest .at-tri i:nth-child(1){background:var(--ag)}.attest .at-tri i:nth-child(2){background:var(--ay)}.attest .at-tri i:nth-child(3){background:var(--ab)}
+.attest h1{font-size:1.55rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin:24px 0 4px;color:#0F3D2B}
+.attest .sous{text-align:center;color:#4d5650;font-size:.84rem;margin:0 auto 20px;max-width:520px;line-height:1.45}
+.attest .at-adr{border:2px solid #0F3D2B;border-radius:10px;padding:16px 22px;background:rgba(255,255,255,.82);text-align:left}
+.attest .at-adr .lbl{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ag);font-weight:800;margin-bottom:6px}
+.attest .at-adr .l{font-size:1.08rem;line-height:1.5}.attest .at-adr .l b{font-size:1.45rem;font-weight:800;display:block;color:#0F3D2B}
+.attest .corps{display:grid;grid-template-columns:1fr 168px;gap:22px;align-items:start;margin-top:18px}
+.attest table{width:100%;border-collapse:collapse;font-size:.82rem}
+.attest td{padding:6px 0;border-bottom:1px solid rgba(15,61,43,.1);vertical-align:top}
+.attest td:first-child{color:#5b645e;width:38%;padding-right:10px;font-size:.74rem;letter-spacing:.04em;text-transform:uppercase}
+.attest .qrw{text-align:center;font-size:.68rem;color:#4d5650;background:#fff;border:1px solid rgba(15,61,43,.15);border-radius:10px;padding:10px 10px 8px}
+.attest .qrw svg{width:100%;height:auto;display:block}
+.attest .qrw p{margin-top:4px;line-height:1.3}
+.attest .at-auth{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:12px 16px;border-radius:10px;
+  background:linear-gradient(90deg,rgba(0,158,96,.09),rgba(252,209,22,.12),rgba(58,117,196,.09));border:1px solid rgba(15,61,43,.14)}
+.attest .at-auth .k{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:#4d5650;font-weight:700}
+.attest .at-auth .code{font-size:1.25rem;font-weight:800;letter-spacing:.12em;color:#0F3D2B;font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace}
+.attest .at-auth .how{font-size:.72rem;color:#4d5650;text-align:right;line-height:1.4;max-width:260px}
+.attest .at-pied{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-top:16px}
+.attest .mention{font-size:.68rem;color:#4d5650;line-height:1.45;flex:1}
+.attest .tampon{flex:none;width:104px;height:104px;transform:rotate(-12deg);opacity:.9}
+.attest .micro{margin-top:12px;font-size:5px;line-height:1;letter-spacing:.02em;color:rgba(15,61,43,.55);white-space:nowrap;overflow:hidden}
+.attest.officiel h1{margin:10px 0 2px;font-size:1.3rem}.attest.officiel .of-tete{margin-bottom:8px}.attest.officiel .of-emb{height:74px}.attest.officiel .of-emb img{max-height:74px}.attest.officiel .of-visa>div{min-height:62px}.attest.officiel .sous{margin-bottom:10px}.attest.officiel .corps{margin-top:10px}
+.attest.officiel td{padding:3px 0}.attest.officiel .at-adr{padding:10px 20px}.attest.officiel .at-adr .l b{font-size:1.28rem}
+.attest.officiel .at-auth{margin-top:10px;padding:8px 14px}.attest.officiel .at-tri{margin-top:10px}.attest.officiel .qrw{padding:8px}
+.attest.officiel .tampon{width:84px;height:84px}.attest.officiel .at-pied{margin-top:8px}
+.attest .of-tete{display:grid;grid-template-columns:84px 1fr 84px;align-items:center;gap:14px;margin:-8px 0 12px;padding-bottom:10px;border-bottom:1px solid rgba(15,61,43,.18)}
+.attest .of-emb{height:84px;display:flex;align-items:center;justify-content:center}.attest .of-emb img{max-width:84px;max-height:84px;object-fit:contain}
+.attest .of-aut{text-align:center}.attest .of-aut .a1{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#4d5650;font-weight:700}
+.attest .of-aut .a2{font-size:1.02rem;font-weight:800;color:#0F3D2B;letter-spacing:.05em;text-transform:uppercase;margin:3px 0}.attest .of-aut .a3{font-size:.68rem;color:#4d5650}
+.attest .of-visa{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.attest .of-visa>div{border:1px solid rgba(15,61,43,.18);border-radius:8px;padding:8px 12px;min-height:70px;font-size:.74rem;background:rgba(255,255,255,.75)}
+.attest .of-visa .k{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:#4d5650;font-weight:700;margin-bottom:3px}.attest .of-visa .c{font-size:.64rem;color:#5b645e;margin-top:3px}
+.attest .of-visa .sc{position:relative;display:flex;align-items:center;justify-content:center}
+.attest .of-visa .cachet{max-height:76px;max-width:120px;opacity:.92}.attest .of-visa .signat{max-height:52px;max-width:130px;margin-left:-30px}
+.attest .filigrane{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
+.attest .filigrane span{transform:rotate(-24deg);font-size:2.6rem;font-weight:800;letter-spacing:.1em;color:rgba(180,87,12,.16);border:4px solid rgba(180,87,12,.16);padding:6px 18px;white-space:nowrap}
+@media (max-width:560px){.attest{padding:30px 20px 22px}.attest .corps{grid-template-columns:1fr}.attest .qrw{max-width:170px;margin:0 auto}
+  .attest .at-auth{flex-direction:column;align-items:flex-start}.attest .at-auth .how{text-align:left}.attest h1{font-size:1.2rem}.attest .filigrane span{font-size:1.5rem}
+  .attest .at-ref b{font-size:.86rem}.attest .tampon{width:84px;height:84px}}
+.verif-ok{border-left:4px solid var(--g)}
+.verif-ko{border-left:4px solid var(--warn)}
+
 @media print{
+  @page{size:A4;margin:14mm}
+  @page attest{size:A4;margin:0}
+  .attest{page:attest}
+  .attest{max-width:none;box-shadow:none;border-radius:0;padding:17mm 16mm 12mm;font-size:10pt;height:297mm;box-sizing:border-box;display:flex;flex-direction:column;margin:0}
+  html,body{margin:0!important;padding:0!important}
+  .container{padding:0!important;margin:0!important}
+  .attest .at-pied{margin-top:auto}
+  .container{max-width:none!important}
+  .attest .corps{grid-template-columns:1fr 150px!important}
+  .attest .qrw{max-width:none!important}
+  .attest .filigrane span{font-size:3.4rem!important}
   body{background:#fff}
   .tabbar,.noprint,.toast{display:none!important}
   .app{padding:0!important}
@@ -663,9 +752,9 @@ details.more[open] summary{margin-bottom:8px}
   </header>
   <main>
     <div>
-      <p class="eyebrow">Adresse · Commandes · Livraison</p>
-      <h1>Tout Libreville, jusqu'à votre porte.</h1>
-      <p class="lead">Une adresse précise pour votre maison. Commandez dans les boutiques, faites-vous livrer chez vous ou en point relais, et trouvez n'importe quelle adresse.</p>
+      <p class="eyebrow">Adresse postale numérique · Estuaire</p>
+      <h1>Une vraie adresse pour votre maison.</h1>
+      <p class="lead">Numéro, rue, quartier et code postal, calculés à partir de votre portail. Partagez-la, recevez votre attestation d'adresse et trouvez n'importe quelle maison.</p>
       <div class="ctas">
         <a class="btn btn-light" href="#/inscription">Créer un compte</a>
         <a class="btn btn-ghost-light" href="#/connexion">Se connecter</a>
@@ -682,7 +771,7 @@ details.more[open] summary{margin-bottom:8px}
     <div class="list">
       <div class="item"><span class="ico ico-g">1</span><span class="tx"><strong>Créez votre compte</strong><small>Avec votre numéro WhatsApp, sans mot de passe.</small></span></div>
       <div class="item"><span class="ico ico-y">2</span><span class="tx"><strong>Placez votre maison</strong><small>Devant votre portail, en un appui.</small></span></div>
-      <div class="item"><span class="ico ico-b">3</span><span class="tx"><strong>Commandez et faites-vous livrer</strong><small>Dans les magasins de Libreville. Vous payez la boutique directement.</small></span></div>
+      <div class="item"><span class="ico ico-b">3</span><span class="tx"><strong>Recevez votre adresse</strong><small>Numéro, rue, quartier, code postal. Et votre attestation à imprimer.</small></span></div>
       <div class="item"><span class="ico ico-n">4</span><span class="tx"><strong>Guidez et déplacez-vous</strong><small>Partagez votre adresse, ou allez à celle d'un proche.</small></span></div>
     </div>
     <a class="btn btn-primary" href="#/inscription" id="aboutCta">Créer un compte</a>
@@ -755,11 +844,12 @@ details.more[open] summary{margin-bottom:8px}
       <a class="pl-link" id="plateLink" href="#/adresse" aria-label="Voir le détail de mon adresse">
         <div class="pl-top"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span><b class="pl-num" id="pdNum">N° –</b><span class="pl-q" id="plateQ" hidden></span></div>
         <p class="pl-sub" id="plateSub">Votre adresse apparaîtra ici.</p>
+        <div id="plateCadre" hidden></div>
       </a>
       <div class="pl-acts" id="plateActs"></div>
     </div>
     <button class="search-fake" id="homeSearch" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Où allez-vous ?</span></button>
-    <p class="section-label">Raccourcis</p>
+    <p class="section-label" id="homeBentoLbl">Raccourcis</p>
     <div class="shortcuts" id="homeBento"></div>
     <div class="flow" id="homeRelais"></div>
     <div id="homeActions"></div>
@@ -779,16 +869,11 @@ details.more[open] summary{margin-bottom:8px}
     </div>
     <div id="addrFull" class="stack" hidden>
       <div class="addr-card">
-        <p class="eyebrow muted" style="margin-bottom:10px">Libreville · Gabon</p>
-        <div class="num" id="aNum"></div>
-        <div class="rue" id="aRue"></div>
-        <div class="parts">
-          <div class="p1"><small>ZONE</small><strong id="pZone"></strong></div>
-          <div class="p2"><small>SECTEUR</small><strong id="pSect"></strong></div>
-          <div class="p3"><small>N°</small><strong id="pNum"></strong></div>
-        </div>
-        <div class="meta" id="aMeta"></div>
-        <div class="google"><span>Code Google Maps</span><b id="aCode"></b></div>
+        <div class="row" style="justify-content:space-between;margin-bottom:12px"><p class="eyebrow muted">Adresse postale · Gabon</p><span class="adr-statut" id="aStatut"><i></i>Proposée</span></div>
+        <div class="adr4" id="aLignes"></div>
+        <div class="meta" id="aMeta" style="margin-top:12px"></div>
+        <div class="sedix-mini" id="aSedix"></div>
+        <div class="google"><span>Plus Code</span><b id="aCode"></b></div>
       </div>
       <a class="btn btn-primary" id="aShare" href="#" target="_blank" rel="noopener">Partager sur WhatsApp</a>
       <div class="grid2">
@@ -796,13 +881,13 @@ details.more[open] summary{margin-bottom:8px}
         <button class="btn btn-secondary" id="aCopy">Copier</button>
       </div>
       <div class="list" style="margin-top:8px">
-        <a class="item" href="#/relais"><span class="ico ico-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></span>
+        <a class="item" href="#/relais" id="aRelaisItem"><span class="ico ico-b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></span>
           <span class="tx"><strong>Mon point relais</strong><small id="aRelais">Pas encore choisi</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
-        <a class="item" id="aRegister" href="#" target="_blank" rel="noopener"><span class="ico ico-g"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>
-          <span class="tx"><strong>Enregistrer auprès de Sédix+</strong><small id="aRegisterTxt">Envoyer mon adresse par WhatsApp</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
-        <a class="item" href="#/attestation"><span class="ico ico-n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></span>
-          <span class="tx"><strong>Fiche d'adresse</strong><small>À imprimer ou enregistrer en PDF</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
-        <a class="item" href="#/adresse/position" id="aEdit"><span class="ico ico-n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></span>
+        <a class="item" id="aRegister" href="#" target="_blank" rel="noopener"><span class="ico m" aria-hidden="true"><span class="ms">how_to_reg</span></span>
+          <span class="tx"><strong id="aRegisterT">Inscrire au registre des adresses</strong><small id="aRegisterTxt">Pour obtenir un numéro d'attestation</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a class="item" href="#/attestation"><span class="ico m" aria-hidden="true"><span class="ms">description</span></span>
+          <span class="tx"><strong>Attestation d'adresse</strong><small>À imprimer ou enregistrer en PDF</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a class="item" href="#/adresse/position" id="aEdit"><span class="ico m" aria-hidden="true"><span class="ms">add_location_alt</span></span>
           <span class="tx"><strong>Modifier mon adresse</strong><small>Position et indications</small></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -821,7 +906,8 @@ details.more[open] summary{margin-bottom:8px}
         Je suis devant chez moi</button>
       <p class="status" id="status" hidden><b></b><span id="statusTxt"></span></p>
       <div class="map" id="posMap" aria-label="Carte. Touchez la carte ou faites glisser le repère sur votre maison."></div>
-      <p class="hint">Le repère n'est pas au bon endroit ? Faites-le glisser, ou touchez la carte.</p>
+      <p class="hint">Le repère doit être sur votre portail ou votre porte d'entrée. Pas au bon endroit ? Faites-le glisser, ou touchez la carte.</p>
+      <div class="pos-apercu" id="posApercu" hidden></div>
       <p class="err" id="locErr" hidden></p>
       <button class="btn btn-primary" id="toInfos" disabled>C'est bien ma maison</button>
     </div>
@@ -839,7 +925,7 @@ details.more[open] summary{margin-bottom:8px}
         <input id="quartier" maxlength="40" list="quartiersList" placeholder="Ex. : Louis, Nzeng-Ayong, Akébé" autocomplete="off">
         <datalist id="quartiersList"></datalist>
         <div class="chips" id="quartierChips" style="margin-top:8px"></div>
-        <p class="hint" style="margin-top:6px">Il aide à se repérer. Votre adresse reste N° · Secteur · Zone.</p></div>
+        <p class="hint" style="margin-top:6px">Il aide à se repérer. Il ne fait pas partie de l'adresse postale.</p></div>
       <div class="field"><label for="landmark">Repère proche <span class="opt">(facultatif)</span></label>
         <input id="landmark" maxlength="80" placeholder="Ex. : école, église, pharmacie"></div>
       <div class="field"><label for="desc">Comment reconnaître la maison <span class="opt">(facultatif)</span></label>
@@ -870,7 +956,7 @@ details.more[open] summary{margin-bottom:8px}
         <button class="clear" id="sClear" type="button" aria-label="Effacer" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="qchips" id="qChips"></div>
-      <p class="hint" id="sHint" style="margin:10px 4px 0">Un lieu, une adresse Sédix+ (ex. : 199 127 170) ou un message reçu.</p>
+      <p class="hint" id="sHint" style="margin:10px 4px 0">Un lieu, une adresse reçue ou un code postal (ex. : 11000).</p>
       <div id="sResults" role="listbox" aria-label="Suggestions"></div>
     </div>
     <div id="sFiche" hidden>
@@ -978,22 +1064,24 @@ details.more[open] summary{margin-bottom:8px}
       <span class="avatar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>
       <div><strong id="cPhone"></strong><p class="muted small">Numéro WhatsApp <span class="badge badge-ok" id="cVerif" style="margin-left:4px">Vérifié</span></p></div>
     </div>
-    <p class="section-label">Pour moi</p>
+    <p class="section-label" id="cMoiLbl">Pour moi</p>
     <div class="list" id="cMoi"></div>
+    <p class="section-label" id="cRegLbl" hidden>Mon compte</p>
+    <div class="list" id="cReglages" hidden></div>
     <p class="section-label" id="cEspLbl">Mes espaces</p>
     <div class="list" id="cEspaces"></div>
-    <p class="section-label">Travailler avec Sédix+</p>
+    <p class="section-label" id="cProLbl">Travailler avec Sédix+</p>
     <div class="list" id="cPro"></div>
     <div class="list" id="cProList" hidden style="margin-top:8px"></div>
     <p class="section-label">Informations</p>
     <div class="list">
-      <div class="item"><span class="ico ico-n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/></svg></span>
+      <div class="item"><span class="ico m" aria-hidden="true"><span class="ms">privacy_tip</span></span>
         <span class="tx"><strong>Vie privée</strong><small>Aucun nom demandé. Votre numéro n'est jamais affiché publiquement.</small></span></div>
-      <div class="item"><span class="ico ico-n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span>
-        <span class="tx"><strong>Adresse numérique non officielle</strong><small>Basée sur les Plus Codes de Google.</small></span></div>
-      <a class="item" href="#/cgu"><span class="ico ico-n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+      <div class="item"><span class="ico m" aria-hidden="true"><span class="ms">info</span></span>
+        <span class="tx"><strong>Adresse proposée par Sédix</strong><small>Codes postaux et numéros proposés, en attente de validation par les autorités. Cartes et rues : © OpenStreetMap.</small></span></div>
+      <a class="item" href="#/cgu"><span class="ico m" aria-hidden="true"><span class="ms">article</span></span>
         <span class="tx"><strong>Conditions d'utilisation</strong></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
-      <a class="item" href="#/confidentialite"><span class="ico ico-n"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
+      <a class="item" href="#/confidentialite"><span class="ico m" aria-hidden="true"><span class="ms">policy</span></span>
         <span class="tx"><strong>Politique de confidentialité</strong></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
     </div>
     <button class="btn btn-outline" id="logout" style="margin-top:22px">Se déconnecter</button>
@@ -1004,7 +1092,7 @@ details.more[open] summary{margin-bottom:8px}
      ESPACES V2-V4 : magasins, commandes, livreurs, relais, partenaires
      (rendus par le script dans #vx)
      ========================================================= -->
-<section class="screen app" data-route="/boutiques /boutique /panier /devis /commandes /commande /ma-boutique /ma-boutique/produit /ma-boutique/commande /livreur /livreur/course /mon-relais /scanner /etiquette /attestation /partenaires /admin /signaler /securite /cgu /confidentialite /article" hidden>
+<section class="screen app" data-route="/boutiques /boutique /panier /devis /commandes /commande /ma-boutique /ma-boutique/produit /ma-boutique/commande /livreur /livreur/course /mon-relais /scanner /etiquette /attestation /verifier /partenaires /admin /signaler /securite /cgu /confidentialite /article" hidden>
   <div class="container" id="vx"></div>
 </section>
 
@@ -1012,15 +1100,18 @@ details.more[open] summary{margin-bottom:8px}
 <div class="tabbar" id="tabbar" hidden>
   <nav aria-label="Navigation principale">
     <a href="#/app" data-tab="/app"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
-    <a href="#/boutiques" data-tab="/boutiques"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Boutiques</a>
-    <a href="#/relais" data-tab="/relais"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>Relais</a>
+    <a href="#/adresse" data-tab="/adresse"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Mon adresse</a>
+    <a href="#/boutiques" data-tab="/boutiques" data-feature="boutiques"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>Commander</a>
+    <a href="#/relais" data-tab="/relais" data-feature="relais"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>Relais</a>
     <a href="#/aller" data-tab="/aller"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Se déplacer</a>
+    <a href="#/compte" data-tab="/compte"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Compte</a>
   </nav>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="adressage.js"></script>
 <script>
 "use strict";
 /* =========================================================
@@ -1032,8 +1123,23 @@ const CONFIG = {
   CITY: "Libreville",
   DEFAULT_CENTER: [0.4162, 9.4673],  // centre de Libreville
   ADMINS: [],                        // numéros de l'équipe Sédix+ (ex. "24177123456") : accès à l'Espace Sédix+
-  PAY_API: ""                        // adresse du serveur de paiement Mobile Money (vide = paiement en mode test)
+  PAY_API: "",                       // adresse du serveur de paiement Mobile Money (vide = paiement en mode test)
+  // Registre des adresses (Supabase). Les deux valeurs sont publiques : bouton « Connect » du projet, ou Project Settings > API Keys.
+  // Vide = mode test (l'attestation porte « brouillon, non enregistrée »).
+  SUPABASE_URL: "https://eoyutegmstmodtmpoxnp.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_VwZ9X9awfgRpBPIc-pzB0w_1zKwTZCs",   // clé publishable « sb_publishable_… » ou ancienne clé « anon public » (jamais une clé secrète ni service_role)
+  DONNEES_ADRESSAGE: "donnees/estuaire.json",   // rues, quartiers et codes postaux (outils/donnees_estuaire.py)
+  // Fonctions visibles. Pour la première version : l'adresse seulement.
+  FEATURES: { boutiques: false, relais: false, partenaires: false }
 };
+const ON = k => !!(CONFIG.FEATURES || {})[k];
+// Écrans masqués quand une fonction est coupée (les liens anciens ramènent à l'accueil).
+const ROUTES_OFF = [
+  ...(ON("boutiques") ? [] : ["/boutiques", "/boutique", "/article", "/signaler", "/panier", "/devis", "/commandes", "/commande", "/ma-boutique", "/ma-boutique/produit",
+    "/ma-boutique/commande", "/livreur", "/livreur/course", "/scanner", "/etiquette", "/bientot"]),
+  ...(ON("relais") ? [] : ["/relais", "/devenir-relais", "/mon-relais"]),
+  ...(ON("partenaires") ? [] : ["/partenaires"])
+];
 
 /* =========================================================
    ADRESSE : Plus Code Google <-> adresse lisible
@@ -1063,8 +1169,18 @@ function codeCenter(code){
 }
 const PREFIX = plusCode(...CONFIG.DEFAULT_CENTER).slice(0, 4);
 function addrLines(a){
-  const x = toSedix(a.code), q = (a.quartier || "").trim();
-  return { ...x, quartier: q, l1: `N° ${x.num}`, l2: `Secteur ${x.secteur} · Zone ${x.zone}`,
+  const x = toSedix(a.code), q = (a.quartier || "").trim(), o = a.officielle;
+  const sedix = `${x.zone}·${x.secteur}·${x.num}`;
+  if (o && o.codePostal){
+    // Adresse postale en 4 lignes (norme UPU S42) : [destinataire] / numéro + rue / quartier / code postal + commune
+    const l2 = o.methode === "metrique" ? `${o.numero}${o.suffixe ? " " + o.suffixe : ""} ${o.rue}` : `Sédix ${sedix}`;
+    const l3 = o.quartier || q, l4 = `${o.codePostal} ${o.commune}`;
+    const lignes = [l2, l3, l4].filter(Boolean);
+    return { ...x, officiel: true, o, sedix, quartier: l3, lignes, l1: l2, l2: [l3, l4].filter(Boolean).join(" · "),
+      lieu: l3 || l4, full: lignes.join(", ") };
+  }
+  return { ...x, officiel: false, sedix, quartier: q, lignes: [`N° ${x.num}, Secteur ${x.secteur}, Zone ${x.zone}`, q, CONFIG.CITY].filter(Boolean),
+    l1: `N° ${x.num}`, l2: `Secteur ${x.secteur} · Zone ${x.zone}`,
     lieu: q || `Zone ${x.zone}`,                                     // pour les listes : « Glass » plutôt que « Zone 170 »
     full: `N° ${x.num}, Secteur ${x.secteur}, Zone ${x.zone}${q ? ` · ${q}` : ""}, ${CONFIG.CITY}` };
 }
@@ -1131,6 +1247,11 @@ const ICON = {
   bank: '<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/>',
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'
 };
+// Icônes Material (pleines) pour les listes ; les autres restent en traits.
+const MS = { pin: "location_on", file: "description", flag: "signpost", alert: "report", shield: "verified", edit: "edit", lock: "lock",
+  check: "check_circle", phone: "smartphone", dl: "download", trash: "delete_forever", bell: "notifications", admin: "admin_panel_settings",
+  info: "info", privee: "privacy_tip", cgu: "article", conf: "policy", posit: "add_location_alt" };
+const icoHtml = (k, c) => MS[k] ? `<span class="ico m" aria-hidden="true"><span class="ms">${MS[k]}</span></span>` : `<span class="ico ico-${c}">${svg(k)}</span>`;
 const svg = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const CHEV = '<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
@@ -1178,10 +1299,11 @@ const SOON = {
    ROUTEUR (#/chemin)
    ========================================================= */
 const PUBLIC = ["/", "/inscription", "/connexion", "/verification"];
-const NO_TABS = ["/adresse/position", "/adresse/infos", "/etiquette", "/attestation", "/cgu", "/confidentialite"];
-const OPEN = ["/cgu", "/confidentialite"];   // lisibles avec ou sans compte
+let ROUTE_PREC = null, ROUTE_COUR = null;   // pour les boutons « Retour »
+const NO_TABS = ["/adresse/position", "/adresse/infos", "/etiquette", "/attestation", "/verifier", "/cgu", "/confidentialite"];
+const OPEN = ["/cgu", "/confidentialite", "/verifier"];   // lisibles avec ou sans compte
 // Onglet allumé pour les écrans qui n'ont pas le leur
-const TAB_OF = { "/boutique": "/boutiques", "/article": "/boutiques", "/panier": "/boutiques", "/devis": "/boutiques", "/commandes": "/boutiques", "/commande": "/boutiques" };
+const TAB_OF = { "/attestation": "/adresse", "/favoris": "/aller", "/boutique": "/boutiques", "/article": "/boutiques", "/panier": "/boutiques", "/devis": "/boutiques", "/commandes": "/boutiques", "/commande": "/boutiques" };
 const screens = [...document.querySelectorAll("[data-route]")];
 let route = "/", query = {};
 function nav(path){ if (location.hash !== "#" + path) location.hash = path; else render(); }
@@ -1196,6 +1318,7 @@ function render(){
   // gardes
   if (!s && !PUBLIC.includes(route) && !OPEN.includes(route)) return nav("/");
   if (s && u?.verified && PUBLIC.includes(route)) return nav("/app");
+  if (s && ROUTES_OFF.includes(route)) return nav("/app");
   if (s && u && !u.verified && route !== "/verification" && !PUBLIC.includes(route) && !OPEN.includes(route)) return nav("/verification");
   if (s && u?.verified && !OPEN.includes(route) && typeof needLock === "function" && needLock()) showLock();
   $("aideSheet")?.remove(); $("fSheet")?.remove();
@@ -1203,7 +1326,11 @@ function render(){
   if (!screen) return nav(s ? "/app" : "/");   // page inconnue (ex. ancien lien #/besoins)
   screens.forEach(el => el.hidden = el !== screen);
   const inApp = screen.classList.contains("app");
-  $("tabbar").hidden = !inApp || NO_TABS.includes(route);
+  // Mode « adresse seule » : pas de barre d'onglets (tout part de l'accueil ; le compte est en haut à droite).
+  const onglets = ON("boutiques");
+  if (route !== ROUTE_COUR){ ROUTE_PREC = ROUTE_COUR; ROUTE_COUR = route; }
+  $("tabbar").hidden = !onglets || !inApp || NO_TABS.includes(route);
+  document.body.classList.toggle("sans-onglets", !onglets);
   const tab = TAB_OF[route] || route;
   document.querySelectorAll("[data-tab]").forEach(a => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   document.querySelector('meta[name="theme-color"]').content = (route === "/" || route === "/app") ? "#0F3D2B" : "#F7F6F2";
@@ -1295,6 +1422,10 @@ function optionsHtml(){
     </div>`).join("");
 }
 
+// Lignes de l'adresse dans le cadre (accueil et « Mon adresse ») : 1re ligne en gras.
+const cadreHtml = x => (x.officiel ? x.lignes : [`N° ${x.num}`, `Secteur ${x.secteur} · Zone ${x.zone}`, x.quartier].filter(Boolean))
+  .map((l, i) => i === 0 ? `<b>${esc(l)}</b>` : esc(l)).join("<br>");
+
 /* ---- Accueil connecté : plaque signature ---- */
 let plateMap, plateMarkerLL;
 function initPlateMap(lat, lng){
@@ -1315,10 +1446,19 @@ VIEWS["/app"] = async () => {
   // Carte d'adresse
   $("plate").classList.toggle("empty", !a);
   if (a){
-    const x = addrLines(a);
-    $("pdNum").textContent = `N° ${x.num}`;
-    $("plateSub").innerHTML = `Secteur <b>${x.secteur}</b> · Zone <b>${x.zone}</b> · ${esc(CONFIG.CITY)}`;
-    $("plateQ").textContent = x.quartier; $("plateQ").hidden = !x.quartier;
+    await assurerOfficielle();
+    const x = addrLines(db.user().adresse);
+    $("plate").classList.add("cadre"); $("plateCadre").hidden = false;
+    $("plateCadre").innerHTML = `<div class="pl-cadre">${cadreHtml(x)}</div>`;
+    if (x.officiel){
+      $("pdNum").textContent = x.l1;
+      $("plateSub").innerHTML = `${esc(x.o.quartier || x.quartier)}${x.o.quartier || x.quartier ? " · " : ""}<b>${esc(x.o.codePostal)}</b> ${esc(x.o.commune)}`;
+      $("plateQ").hidden = true;
+    } else {
+      $("pdNum").textContent = `N° ${x.num}`;
+      $("plateSub").innerHTML = `Secteur <b>${x.secteur}</b> · Zone <b>${x.zone}</b> · ${esc(CONFIG.CITY)}`;
+      $("plateQ").textContent = x.quartier; $("plateQ").hidden = !x.quartier;
+    }
     $("plateLink").setAttribute("href", "#/adresse");
     $("plateActs").innerHTML = `
       <a class="pb main" href="${waShare(shareText(a))}" target="_blank" rel="noopener">${svg("share", 18)}Partager</a>
@@ -1327,16 +1467,19 @@ VIEWS["/app"] = async () => {
       <a class="pb icon" href="#/adresse/position" aria-label="Modifier mon adresse" title="Modifier">${svg("edit", 18)}</a>`;
     $("hCopy").onclick = () => copyAddr();
   } else {
+    $("plate").classList.remove("cadre"); $("plateCadre").hidden = true;
     $("pdNum").textContent = "N° –";
     $("plateSub").textContent = "Placez-vous devant votre portail : c'est fait en une minute.";
     $("plateQ").hidden = true;
     $("plateLink").setAttribute("href", "#/adresse/position");
     $("plateActs").innerHTML = `<a class="pb main" href="#/adresse/position">${svg("pin", 18)}Créer mon adresse</a>`;
   }
+  if (!ON("boutiques")) return homeAdresse(db.user().adresse);
   // Blocs
   await loadRelais();
   const r = a?.relais && relais.find(x => x.id === a.relais.id);
   const sh = db.all(), enCours = sh.commandes.filter(c => c.client === me() && !FINI.includes(c.statut));
+  $("homeBento").hidden = $("homeBentoLbl").hidden = false;
   $("homeBento").innerHTML = `
     <a class="sc sc-g" href="#/relais"><span class="c">${svg("box", 24)}</span>Relais</a>
     <a class="sc sc-y" href="#/favoris"><span class="c">${svg("star", 24)}</span>Favoris</a>
@@ -1383,28 +1526,44 @@ VIEWS["/bientot"] = () => {
 
 /* ---- Mon adresse ---- */
 function shareText(a){
-  let t = `Mon adresse : ${addrLines(a).full}\nPour venir : ${mapsUrl(a.lat, a.lng)}`;
+  const x = addrLines(a);
+  let t = x.officiel ? `Mon adresse :\n${x.lignes.join("\n")}\nPour venir : ${mapsUrl(a.lat, a.lng)}` : `Mon adresse : ${x.full}\nPour venir : ${mapsUrl(a.lat, a.lng)}`;
   if (a.landmark) t += `\nRepère : ${a.landmark}`;
   if (a.desc) t += `\nMaison : ${a.desc}`;
   return t;
 }
-VIEWS["/adresse"] = () => {
-  const u = db.user(), a = u.adresse;
+VIEWS["/adresse"] = async () => {
+  let a = db.user().adresse;
   $("addrEmpty").hidden = !!a; $("addrFull").hidden = !a; if (!a) return;
-  const x = addrLines(a);
-  $("aNum").textContent = x.l1; $("aRue").textContent = x.l2;
-  $("pZone").textContent = x.zone; $("pSect").textContent = x.secteur; $("pNum").textContent = x.num;
-  $("aCode").textContent = a.code.slice(4) + " " + CONFIG.CITY;
-  $("aMeta").innerHTML = (a.quartier ? `<div><span>Quartier :</span> ${esc(a.quartier)}</div>` : "") + (a.landmark ? `<div><span>Repère :</span> ${esc(a.landmark)}</div>` : "") + (a.desc ? `<div><span>Maison :</span> ${esc(a.desc)}</div>` : "");
+  await assurerOfficielle(); a = db.user().adresse;
+  const x = addrLines(a), att = a.attestation;
+  $("aLignes").innerHTML = cadreHtml(x);
+  const st = statutAdresse(a);
+  $("aStatut").className = "adr-statut" + (st.ok ? " ok" : ""); $("aStatut").innerHTML = `<i></i>${st.court}`;
+  const o = x.o, meta = [];
+  if (o?.methode === "metrique"){
+    meta.push(`<div><span>Numéro :</span> ${o.numero}, côté ${o.numero % 2 ? "gauche (impair)" : "droit (pair)"}, à ${o.numero} m du début de la rue</div>`);
+    if (o.rueProvisoire) meta.push(`<div><span>Rue :</span> sans nom officiel connu, code provisoire</div>`);
+  } else if (o) meta.push(`<div><span>Rue :</span> aucune rue cartographiée devant la maison, le code Sédix sert de numéro</div>`);
+  if (a.quartier && a.quartier !== x.quartier) meta.push(`<div><span>On dit aussi :</span> ${esc(a.quartier)}</div>`);
+  if (a.landmark) meta.push(`<div><span>Repère :</span> ${esc(a.landmark)}</div>`);
+  if (a.desc) meta.push(`<div><span>Maison :</span> ${esc(a.desc)}</div>`);
+  if (!x.officiel) meta.push(`<div><span>Code postal :</span> ${adrDonnees() ? "hors des zones couvertes (Estuaire)" : "données d'adressage non chargées"}</div>`);
+  $("aMeta").innerHTML = meta.join("");
+  $("aSedix").innerHTML = x.officiel ? `<span>Code Sédix de secours :</span> <b>${x.zone}·${x.secteur}·${x.num}</b>` : "";
+  $("aCode").textContent = a.code;
   $("aShare").href = waShare(shareText(a)); $("aGo").href = mapsUrl(a.lat, a.lng);
+  $("aRelaisItem").hidden = !ON("relais");
   $("aRelais").textContent = a.relais ? `${a.relais.nom}${a.relais.quartier ? " · " + a.relais.quartier : ""}` : "Pas encore choisi";
-  $("aRegister").hidden = false;
-  $("aRegisterTxt").textContent = a.registre ? `Inscrite au registre le ${fmtJour(a.registre)}` : "Inscrire mon adresse au registre Sédix+";
-  $("aRegister").onclick = e => { if (!CONFIG.SERVICE_WHATSAPP) e.preventDefault(); inscrireRegistre(db.user().adresse); toast("Adresse inscrite au registre"); setTimeout(VIEWS["/adresse"], 60); };
-  $("aRegister").href = "#";
-  if (CONFIG.SERVICE_WHATSAPP){
-    $("aRegister").href = waService(`NOUVELLE ADRESSE SÉDIX+\nAdresse : ${x.full}\nCode Google : ${a.code}\nGPS : ${a.lat},${a.lng}\nRepère : ${a.landmark || "-"}\nMaison : ${a.desc || "-"}\nPoint relais : ${a.relais ? a.relais.nom + " (" + a.relais.id + ")" : "-"}`);
-  }
+  $("aRegister").removeAttribute("target"); $("aRegister").href = "#/attestation";
+  $("aRegisterT").textContent = att ? "Inscrite au registre des adresses" : "Inscrire au registre des adresses";
+  $("aRegisterTxt").textContent = att ? `N° ${att.numero} · le ${fmtJour(att.le)}` : (sb.ok() ? "Pour obtenir un numéro d'attestation" : "Service pas encore connecté (mode test)");
+  $("aRegister").onclick = async e => {
+    e.preventDefault(); if (att) return nav("/attestation");
+    $("aRegisterTxt").textContent = "Inscription…";
+    try { await enregistrerAdresse(); toast(sb.ok() ? "Adresse inscrite au registre" : "Mode test : adresse gardée sur ce téléphone"); nav("/attestation"); }
+    catch(err){ toast(err.message || "Inscription impossible"); VIEWS["/adresse"](); }
+  };
 };
 async function copyAddr(){
   const t = addrLines(db.user().adresse).full;
@@ -1413,11 +1572,12 @@ async function copyAddr(){
 $("aCopy").onclick = copyAddr;
 
 /* ---- Création : position ---- */
-const draft = { lat: null, lng: null };
+const draft = { lat: null, lng: null, acc: null, source: null };
+const PRECISION_MAX = 15;   // mètres : au-delà, le numéro (distance en mètres) n'est pas fiable
 let posMap, marker, circle, watchId = null, watchT = null;
 VIEWS["/adresse/position"] = () => {
   const a = db.user().adresse;
-  if (draft.lat == null && a){ draft.lat = a.lat; draft.lng = a.lng; }
+  if (draft.lat == null && a){ draft.lat = a.lat; draft.lng = a.lng; draft.acc = a.precision ?? null; draft.source = a.source || null; }
   $("landmark").value = a?.landmark || ""; $("desc").value = a?.desc || ""; $("quartier").value = a?.quartier || "";
   $("toInfos").disabled = draft.lat == null; $("locErr").hidden = true;
   if (!hasLeaflet()){ $("posMap").innerHTML = '<p class="muted small" style="padding:16px">La carte ne s\'affiche pas. Le bouton de localisation fonctionne quand même.</p>'; $("posMap").style.height = "auto"; return; }
@@ -1429,6 +1589,8 @@ VIEWS["/adresse/position"] = () => {
 };
 function setPoint(lat, lng, acc, quiet){
   draft.lat = lat; draft.lng = lng;
+  if (acc != null){ draft.acc = Math.round(acc); draft.source = "gps"; }
+  else if (!quiet){ draft.acc = null; draft.source = "carte"; }
   if (posMap){
     if (!marker){ marker = L.marker([lat, lng], { draggable: true }).addTo(posMap); marker.on("dragend", () => { const p = marker.getLatLng(); setPoint(p.lat, p.lng, null); }); }
     else marker.setLatLng([lat, lng]);
@@ -1436,8 +1598,25 @@ function setPoint(lat, lng, acc, quiet){
     if (acc) circle = L.circle([lat, lng], { radius: acc, color: "#0B8A4F", weight: 1, fillOpacity: .1 }).addTo(posMap);
     posMap.setView([lat, lng], Math.max(posMap.getZoom(), 18));
   }
-  if (acc == null && !quiet) setStatus("status", true, "Position choisie sur la carte.");
-  $("toInfos").disabled = false;
+  if (acc == null && !quiet) setStatus("status", true, "Repère placé à la main. Vérifiez qu'il est bien sur votre entrée.");
+  const assezPrecis = draft.source !== "gps" || draft.acc <= PRECISION_MAX;
+  $("toInfos").disabled = !assezPrecis;
+  apercuPosition();
+}
+// Aperçu en direct : l'habitant voit la rue, le côté et le quartier avant de valider.
+async function apercuPosition(){
+  const box = $("posApercu"); if (draft.lat == null){ box.hidden = true; return; }
+  if (!(await adrCharger())){ box.hidden = true; return; }
+  const o = calculerOfficielle(draft.lat, draft.lng), imprecis = draft.source === "gps" && draft.acc > PRECISION_MAX;
+  box.hidden = false; box.classList.toggle("warn", imprecis);
+  if (imprecis){
+    box.innerHTML = `<div class="l">GPS à ${draft.acc} m près</div><div class="s">Trop imprécis pour un bon numéro. Restez immobile dehors quelques secondes, ou faites glisser le repère sur votre entrée.</div>`;
+    return;
+  }
+  if (!o){ box.innerHTML = `<div class="l">Hors des zones couvertes</div><div class="s">Votre adresse sera un code Sédix, sans code postal pour l'instant.</div>`; return; }
+  const l2 = o.methode === "metrique" ? `${o.numero} ${o.rue}` : "Code Sédix (pas de rue connue à moins de 100 m)";
+  box.innerHTML = `<div class="s">Votre adresse sera</div><div class="l">${esc(l2)}</div><div class="s">${esc([o.quartier, `${o.codePostal} ${o.commune}`].filter(Boolean).join(" · "))}</div>`
+    + (o.methode === "metrique" ? `<div class="s" style="margin-top:6px">Côté ${o.numero % 2 ? "gauche" : "droit"} de la rue, à ${o.numero} m de son début.</div>` : "");
 }
 function setStatus(id, ok, txt){ $(id).hidden = false; $(id).classList.toggle("ok", ok); $(id + "Txt").textContent = txt; }
 function stopWatch(){ if (watchId != null) navigator.geolocation.clearWatch(watchId); watchId = null; clearTimeout(watchT); }
@@ -1451,7 +1630,7 @@ function locate(onBest, onErr, statusId){
   watchId = navigator.geolocation.watchPosition(p => {
     const { latitude, longitude, accuracy } = p.coords;
     if (!best || accuracy < best){ best = accuracy; onBest(latitude, longitude, accuracy);
-      setStatus(statusId, accuracy <= 25, accuracy <= 25 ? `Position trouvée (à ${Math.round(accuracy)} m près).` : `À ${Math.round(accuracy)} m près… restez immobile, on affine.`); }
+      setStatus(statusId, accuracy <= PRECISION_MAX, accuracy <= PRECISION_MAX ? `Position trouvée (à ${Math.round(accuracy)} m près).` : `À ${Math.round(accuracy)} m près… restez immobile dehors, on affine.`); }
     if (accuracy <= 10) stopWatch();
   }, e => { stopWatch(); $(statusId).hidden = true; onErr(GEO_ERR[e.code] || "Position introuvable."); },
   { enableHighAccuracy: true, maximumAge: 0, timeout: 20000 });
@@ -1472,16 +1651,21 @@ VIEWS["/adresse/infos"] = async () => {
     near.map(n => `<button type="button" class="chip">${esc(n)}</button>`).join("") : "";
   $("quartierChips").querySelectorAll(".chip").forEach(c => c.onclick = () => { $("quartier").value = c.textContent; });
 };
-$("infosForm").addEventListener("submit", e => {
+$("infosForm").addEventListener("submit", async e => {
   e.preventDefault();
+  await adrCharger();
+  const off = calculerOfficielle(draft.lat, draft.lng);
   db.update(u => {
     const prev = u.adresse || {};
     u.adresse = { code: plusCode(draft.lat, draft.lng), lat: +draft.lat.toFixed(6), lng: +draft.lng.toFixed(6), phone: u.phone,
       quartier: $("quartier").value.trim().replace(/\s+/g, " ").slice(0, 40),
-      landmark: $("landmark").value.trim(), desc: $("desc").value.trim(), relais: prev.relais || null,
+      landmark: $("landmark").value.trim(), desc: $("desc").value.trim(), relais: prev.relais || null, officielle: off,
+      precision: draft.source === "gps" ? draft.acc : null, source: draft.source || "carte",
+      // Même entrée (moins de 3 m) : on garde l'attestation ; sinon il faut une nouvelle inscription.
+      attestation: prev.attestation && prev.lat != null && km([prev.lat, prev.lng], [draft.lat, draft.lng]) < 0.003 ? prev.attestation : null,
       created: prev.created || new Date().toISOString(), updated: new Date().toISOString() };
   });
-  draft.lat = draft.lng = null;
+  draft.lat = draft.lng = null; draft.acc = draft.source = null;
   toast("Votre adresse est enregistrée"); nav("/app");
 });
 
@@ -1557,12 +1741,14 @@ function buildIndex(){
   const u = db.user(), a = u.adresse, idx = [];
   if (a) idx.push({ kind: "fav", home: true, id: "home", nom: "Chez moi", ico: "home", c: "g", lat: a.lat, lng: a.lng });
   (u.favoris || []).forEach(f => idx.push({ kind: "fav", id: f.id, nom: f.nom, ico: "star", c: "y", lat: f.lat, lng: f.lng, lieuId: f.lieuId }));
-  relais.forEach(r => idx.push({ kind: "relais", id: "relais:" + r.id, lieuId: "relais:" + r.id, nom: r.nom, type: "Point relais",
+  if (ON("relais")) relais.forEach(r => idx.push({ kind: "relais", id: "relais:" + r.id, lieuId: "relais:" + r.id, nom: r.nom, type: "Point relais",
     sous: [r.type, r.quartier && r.quartier !== "À compléter" ? r.quartier : ""].filter(Boolean).join(" · "), ico: "box", c: "b", lat: r.lat, lng: r.lng }));
-  { const sh = db.all(), act = new Map(sh.boutiques.filter(b => b.actif).map(b => [b.id, b]));
+  if (ON("boutiques")) { const sh = db.all(), act = new Map(sh.boutiques.filter(b => b.actif).map(b => [b.id, b]));
     act.forEach(b => idx.push({ kind: "boutique", id: "shop:" + b.id, lieuId: "shop:" + b.id, shop: b.id, nom: b.nom, type: "Magasin", sous: [b.type, b.quartier].filter(Boolean).join(" · "), ico: "bag", c: "y", lat: b.lat, lng: b.lng }));
     sh.produits.forEach(p => { const b = act.get(p.boutique); if (!b || p.stock === "indisponible") return;
       idx.push({ kind: "produit", id: "prod:" + p.id, lieuId: "shop:" + b.id, shop: b.id, pid: p.id, shopNom: b.nom, nom: p.nom, type: "Produit", sous: `${fcfa(p.prix)} / ${p.unite} · ${b.nom}`, ico: "bag", c: "y", lat: b.lat, lng: b.lng }); }); }
+  if (window.Adressage?.pret()) Adressage.zones().forEach(z => idx.push({ kind: "zone", id: "zone:" + z.code, nom: z.nom, type: "Quartier",
+    sous: `Quartier · ${cpCommune(z.commune)} ${communeNom(z.commune)}`, ico: "pin", c: "g", lat: z.lat, lng: z.lng }));
   lieux.forEach(l => { const [ico, c] = TYPE_ICO[l.type] || ["pin", "n"];
     const q = quartierOf(l.lat, l.lng);
     idx.push({ kind: "lieu", id: "osm:" + l.id, lieuId: "osm:" + l.id, nom: l.nom, type: l.type, sous: q ? `${l.type} · ${q}` : l.type, ico, c, lat: l.lat, lng: l.lng }); });
@@ -1602,9 +1788,15 @@ function renderResults(){
   let html = "";
   if (!nq){
     html += group("Récents", (u.recents || []).map(r => ({ ...r, kind: "recent", ico: "clock", c: "n", d: km(origin(), [r.lat, r.lng]) })));
-    if (!html) html = `<p class="s-empty" style="padding-top:20px">Tapez le nom d'un lieu : pharmacie, école, point relais…</p>`;
+    if (!html) html = `<p class="s-empty" style="padding-top:20px">Tapez un lieu, un quartier ou un code postal : pharmacie, Plein Ciel, 11000…</p>`;
   } else {
-    const ad = parseQueryAddress(q);
+    const cp = q.trim().match(/^(\d{5})$/);
+    if (cp){
+      const c = window.Adressage?.pret() && Adressage.communeParCodePostal(cp[1]);
+      html += c ? group("Code postal", [{ kind: "zone", id: "commune:" + c.cp, nom: `${c.cp} ${c.nom}`, type: "Code postal", sous: `Commune ${/^[AEIOUÉ]/i.test(c.nom) ? "d'" : "de "}${c.nom}`, ico: "pin", c: "g", lat: c.lat, lng: c.lng, d: km(origin(), [c.lat, c.lng]) }])
+        : `<p class="hint" style="margin:14px 4px 0">Aucune commune couverte ne porte le code postal ${cp[1]}.</p>`;
+    }
+    const ad = cp ? null : parseQueryAddress(q);
     if (ad && !ad.bad) html += group("Adresse Sédix+", [ad]);
     else if (ad?.bad) html += `<p class="err" style="margin:14px 4px 0">Chaque numéro d'une adresse Sédix+ va de 1 à 400.</p>`;
     else if (/^\s*\d{1,3}([\s,.;\/-]+\d{1,3})?\s*$/.test(q)) html += `<p class="hint" style="margin:14px 4px 0">Continuez : N°, Secteur, puis Zone (ex. : 199 127 170).</p>`;
@@ -1621,8 +1813,9 @@ function renderResults(){
       }
       scored.sort((x, y) => y.s - x.s || x.it.d - y.it.d);
       const pick = k => scored.filter(x => x.it.kind === k).map(x => x.it);
+      const zon = pick("zone").slice(0, 4);
       const favs = pick("fav").slice(0, 4), prd = pick("produit").slice(0, 4), shp = pick("boutique").slice(0, 3), rel = pick("relais").slice(0, 4), pub = pick("lieu").slice(0, Math.max(3, 8 - rel.length - shp.length));
-      html += group("Favoris", favs, toks) + group("Produits", prd, toks) + group("Magasins", shp, toks) + group("Points relais", rel, toks) + group("Lieux publics", pub, toks, pub.length ? "Lieux publics : © OpenStreetMap" : "");
+      html += group("Favoris", favs, toks) + group("Quartiers", zon, toks) + group("Produits", prd, toks) + group("Magasins", shp, toks) + group("Points relais", rel, toks) + group("Lieux publics", pub, toks, pub.length ? "Lieux publics : © OpenStreetMap" : "");
     }
     if (!sItems.length && !html.includes("err") && !html.includes("hint"))
       html = `<p class="s-empty">Aucun résultat pour « ${esc(q)} ».<br>Essayez un autre nom, ou entrez une adresse Sédix+ (N°, Secteur, Zone).</p>`;
@@ -1876,22 +2069,45 @@ $("relaisForm").addEventListener("submit", e => {
 });
 
 /* ---- Compte ---- */
-VIEWS["/compte"] = () => {
+VIEWS["/compte"] = async () => {
+  if (!ON("boutiques")) { try { await assurerOfficielle(); } catch {} if (route !== "/compte") return; }
   const u = db.user();
   $("cPhone").textContent = fmtPhone(u.phone);
-  const nf = (u.favoris || []).length;
-  $("cMoi").innerHTML = item("#/favoris", "star", "y", "Mes favoris", nf ? `${nf} favori${nf > 1 ? "s" : ""}` : "Chez maman, bureau, école…")
-    + item("#/commandes", "truck", "g", "Mes commandes", "Suivi, devis et codes de remise")
-    + item("#/securite", "lock", "n", "Sécurité et données", u.pin ? "Code PIN activé" : "Code PIN, numéro, mes données")
-    + (alertesDispo() ? `<a class="item" href="#/compte" id="cAlert"><span class="ico ico-n">${svg("alert")}</span><span class="tx"><strong>Alertes sur ce téléphone</strong><small>${alertesTxt()}</small></span>${CHEV}</a>` : "");
+  const nf = (u.favoris || []).length, boutiques = ON("boutiques"), a = u.adresse, att = a?.attestation;
+  const securite = item("#/securite", "lock", "n", "Sécurité et données", u.pin ? "Code PIN activé" : "Code PIN, numéro, mes données")
+    + (alertesDispo() ? `<a class="item" href="#/compte" id="cAlert">${icoHtml("bell")}<span class="tx"><strong>Alertes sur ce téléphone</strong><small>${alertesTxt()}</small></span>${CHEV}</a>` : "");
+  if (boutiques){
+    $("cMoiLbl").textContent = "Pour moi";
+    $("cMoi").innerHTML = item("#/favoris", "star", "y", "Mes favoris", nf ? `${nf} favori${nf > 1 ? "s" : ""}` : "Chez maman, bureau, école…")
+      + item("#/commandes", "truck", "g", "Mes commandes", "Suivi, devis et codes de remise")
+      + item("#/attestation", "file", "g", "Mon attestation d'adresse", att?.numero && !att.local ? "N° " + esc(att.numero) : "À imprimer ou enregistrer en PDF")
+      + item("#/verifier", "shield", "n", "Vérifier une attestation", "Avec son numéro ou son QR code")
+      + securite;
+    $("cRegLbl").hidden = $("cReglages").hidden = true;
+  } else {
+    // Version « adresse seule » : l'adresse d'abord, puis les réglages du compte.
+    const x = a && addrLines(a);
+    $("cMoiLbl").textContent = "Mon adresse";
+    $("cMoi").innerHTML = (a
+        ? item("#/adresse", "pin", "g", "Mon adresse", esc(x.lignes.join(" · ")))
+          + item("#/attestation", "file", att?.numero && !att.local ? "g" : "y", "Mon attestation", att?.numero && !att.local ? "Inscrite au registre · N° " + esc(att.numero) : "Pas encore inscrite au registre")
+          + item("#/adresse/position", "posit", "n", "Modifier ma position", "Si l'épingle n'est pas sur votre portail")
+        : item("#/adresse/position", "pin", "g", "Créer mon adresse", "Une minute, devant votre portail"))
+      + item("#/verifier", "shield", "n", "Vérifier une attestation", "Avec son numéro ou son QR code");
+    $("cReglages").innerHTML = securite;
+    $("cRegLbl").hidden = $("cReglages").hidden = false;
+  }
   // « Mes espaces » ne montre que les espaces que la personne a vraiment.
   const sh = db.all(), shops = myShops(sh), Lv = sh.livreurs.find(l => l.phone === me()), rel = sh.relaisValides.find(r => r.gerant === me());
   const enCours = st => st === "active" ? "Compte validé" : "En vérification";
-  const esp = (shops.length ? item("#/ma-boutique", "bag", "y", shops.length > 1 ? "Mes magasins" : "Mon magasin", esc(shops.map(b => b.nom).join(", "))) : "")
+  const esp = !boutiques ? (isAdmin() ? item("#/admin", "admin", "n", "Registre des adresses", "Réservé à l'équipe Sédix") : "")
+    : (shops.length ? item("#/ma-boutique", "bag", "y", shops.length > 1 ? "Mes magasins" : "Mon magasin", esc(shops.map(b => b.nom).join(", "))) : "")
     + (Lv ? item("#/livreur", "bike", "b", "Espace livreur", enCours(Lv.statut)) : "")
     + (rel ? item("#/mon-relais", "shop", "n", "Mon point relais", esc(rel.nom)) : "")
     + (isAdmin() ? item("#/admin", "shield", "n", "Espace Sédix+", "Valider les magasins, livreurs et relais") : "");
+  $("cEspLbl").textContent = boutiques ? "Mes espaces" : "Équipe Sédix";
   $("cEspLbl").hidden = $("cEspaces").hidden = !esp;
+  $("cProLbl").hidden = $("cPro").hidden = !ON("boutiques");
   $("cEspaces").innerHTML = esp;
   // Les inscriptions restent repliées derrière une seule ligne.
   const pro = (shops.length ? "" : item("#/ma-boutique", "bag", "y", "Inscrire mon magasin", "Catalogue, commandes, livraisons"))
@@ -1963,7 +2179,7 @@ const on = (sel, fn, ev = "click") => vx().querySelectorAll(sel).forEach(el => e
 const val = id => ($(id)?.value || "").trim();
 const backBtn = to => `<a class="iconbtn" href="#${to}" aria-label="Retour">${svg("back")}</a>`;
 const topbar = (title, back, right = "") => `<div class="topbar">${back ? backBtn(back) : ""}<h2 style="flex:1;${back ? "margin-left:12px" : ""}">${esc(title)}</h2>${right}</div>`;
-const item = (href, ico, c, title, sub, right = CHEV, ext) => `<a class="item" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}><span class="ico ico-${c}">${svg(ico)}</span><span class="tx"><strong>${title}</strong>${sub ? `<small>${sub}</small>` : ""}</span>${right}</a>`;
+const item = (href, ico, c, title, sub, right = CHEV, ext) => `<a class="item" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}>${icoHtml(ico, c)}<span class="tx"><strong>${title}</strong>${sub ? `<small>${sub}</small>` : ""}</span>${right}</a>`;
 const empty = t => `<p class="s-empty">${t}</p>`;
 function errBox(id, m){ const e = $(id); if (!e) return toast(m); e.textContent = m; e.hidden = !m; if (m) e.scrollIntoView({ block: "nearest" }); }
 const countBadge = n => n ? `<span class="badge st-g">${n}</span>` : CHEV;
@@ -3151,7 +3367,7 @@ VIEWS["/scanner"] = async () => {
    ========================================================= */
 const OFFRES = [
   ["bank", "Mairies et services publics", "Un registre des adresses, quartier par quartier, pour planifier et préparer l'officialisation."],
-  ["health", "Secours et santé", "Trouver une maison exacte en urgence, à partir de N° · Secteur · Zone."],
+  ["health", "Secours et santé", "Trouver une maison exacte en urgence, à partir de son adresse."],
   ["truck", "Livraison et transport", "Convertir les adresses Sédix+ en GPS dans vos outils."],
   ["shield", "Banques, assurances, opérateurs", "Une fiche d'adresse numérique pour vos clients."],
   ["users", "ONG et recensement", "Des repères fiables pour les enquêtes de terrain."]
@@ -3185,22 +3401,190 @@ VIEWS["/partenaires"] = () => {
   };
 };
 VIEWS["/attestation"] = async () => {
-  const a = db.user().adresse; if (!a) return nav("/adresse/position");
-  const x = addrLines(a);
-  show(`<div class="noprint">${topbar("Fiche d'adresse", "/adresse")}</div>
-    <div class="label-sheet" style="border-style:solid;max-width:520px">
-      <div class="row" style="justify-content:space-between"><span class="brand"><span class="s">S</span><span class="e">é</span><span class="d">d</span>ix<sup>+</sup></span><span class="eyebrow muted">Fiche d'adresse numérique</span></div>
-      <div class="row" style="gap:16px;margin-top:16px;align-items:flex-start"><div style="flex:1">
-        <p style="font-size:1.6rem;font-weight:800;line-height:1.1">${esc(x.l1)}</p><p style="font-weight:600;font-size:1.05rem">${esc(x.l2)}</p>
-        <p>${x.quartier ? esc(x.quartier) + " · " : ""}${CONFIG.CITY}, Gabon</p>
-        <div class="meta" style="margin-top:12px"><div><span>Plus Code :</span> ${a.code}</div><div><span>GPS :</span> ${a.lat}, ${a.lng}</div>
-          ${a.landmark ? `<div><span>Repère :</span> ${esc(a.landmark)}</div>` : ""}<div><span>Créée le :</span> ${fmtJour(a.created || nowIso())}</div></div></div>
-        <div class="qr" id="qrBox" style="text-align:center"><span class="spin"></span><p class="xs muted">Itinéraire</p></div></div>
-      <p class="xs muted" style="margin-top:14px;border-top:1px solid var(--line);padding-top:8px">Adresse numérique Sédix+, non officielle. Elle indique l'emplacement de la maison et ne remplace pas un document administratif.</p>
-    </div>
-    <div class="noprint stack" style="margin-top:16px"><button class="btn btn-primary" type="button" id="printBtn">${svg("print", 18)}Imprimer ou enregistrer en PDF</button></div>`);
+  let a = db.user().adresse; if (!a) return nav("/adresse/position");
+  await assurerOfficielle(); a = db.user().adresse;
+  const x = addrLines(a), o = x.o, att = a.attestation, st = statutAdresse(a);
+  const brouillon = !att || att.local;
+  const prov = o?.codePostal ? ((Adressage.PROVINCES || [])[+o.codePostal[0] - 1] || {}).nom : null;
+  const lienVerif = att && !att.local ? `${location.origin}${location.pathname}#/verifier?n=${encodeURIComponent(att.numero)}` : "";
+  const ligne = (k, v) => v ? `<tr><td>${k}</td><td>${v}</td></tr>` : "";
+  // Version officielle : le statut vient du registre (serveur), jamais du téléphone seul.
+  let reg = null, au = null;
+  if (!brouillon && sb.ok()){ try { reg = (await sb.rpc("adr_verifier", { p_attestation: att.numero }))[0] || null; } catch {} }
+  if (reg?.statut === "officielle") au = await autoritePour(reg.code_postal || o?.codePostal);
+  show(`<div class="noprint">${topbar("Attestation d'adresse", ROUTE_PREC === "/app" ? "/app" : "/adresse")}</div>
+    ${brouillon ? `<div class="card noprint stack" style="margin-bottom:14px">
+        <p class="small"><strong>${sb.ok() ? "Pas encore inscrite au registre." : "Mode test : le registre n'est pas encore connecté."}</strong>
+        ${sb.ok() ? "Inscrivez l'adresse pour obtenir un numéro d'attestation vérifiable." : "L'attestation porte la mention « brouillon » tant que le serveur Sédix n'est pas en place."}</p>
+        ${sb.ok() ? `<button class="btn btn-primary" type="button" id="attReg">${svg("check", 18)}Inscrire et obtenir mon numéro</button>` : ""}</div>` : ""}
+    <article class="attest${au ? " officiel" : ""}" aria-label="Attestation d'adresse">
+      ${fondAttestation(att && !att.local ? att.numero : a.code)}
+      ${brouillon ? `<div class="filigrane" aria-hidden="true"><span>BROUILLON · NON INSCRITE</span></div>` : ""}
+      ${au ? enteteOfficiel(au) : ""}
+      <div class="at-tete">
+        <div class="at-marque"><span class="brand"><span class="s">S</span><span class="e">é</span><span class="d">d</span>ix</span>
+          <small>Registre des adresses<br>Service d'adressage numérique</small></div>
+        <div class="at-ref">Attestation n°<b>${att && !att.local ? esc(att.numero) : "—"}</b>Délivrée le ${fmtJour(att?.le || nowIso())}</div>
+      </div>
+      <div class="at-tri"><i></i><i></i><i></i></div>
+      <h1>${au ? "Attestation officielle d'adresse" : "Attestation d'adresse"}</h1>
+      <p class="sous">${au ? `${esc(au.nom)} atteste, sur la base du registre des adresses Sédix,` : "Le registre des adresses Sédix atteste"} que l'adresse ci-dessous est attribuée au lieu dont l'entrée se trouve aux coordonnées indiquées.</p>
+      <div class="at-adr"><p class="lbl">Adresse</p><div class="l"><b>${esc(x.lignes[0])}</b>${x.lignes.slice(1).map(esc).concat(o?.codePostal ? ["Gabon"] : []).join("<br>")}</div></div>
+      <div class="corps">
+        <table>
+          ${ligne("Code postal", o?.codePostal ? `<b>${o.codePostal}</b> · commune ${/^[AEIOUÉ]/i.test(o.commune || "") ? "d'" : "de "}${esc(o.commune)}${prov ? ", province de l'" + prov : ""}` : "")}
+          ${ligne("Quartier", o?.quartier ? esc(o.quartier) : "")}
+          ${ligne("Rue", o?.methode === "metrique" ? esc(o.rue) + (o.rueProvisoire ? " (code provisoire, en attente d'un nom officiel)" : "") : "")}
+          ${ligne("Numéro", o?.methode === "metrique" ? `${o.numero}${o.suffixe ? " " + o.suffixe : ""} · côté ${o.numero % 2 ? "gauche" : "droit"}, à ${o.numero} m du début de la rue` : "")}
+          ${ligne("Coordonnées GPS", `${a.lat.toFixed(6)}, ${a.lng.toFixed(6)}${a.source === "gps" && a.precision ? ` (à ${a.precision} m près)` : a.source === "carte" ? " (placées sur la carte)" : ""}`)}
+          ${ligne("Plus Code", a.code)}
+          ${ligne("Code Sédix", `${x.zone} · ${x.secteur} · ${x.num}`)}
+          ${ligne("Statut", esc(st.long))}
+        </table>
+        <div class="qrw" id="qrBox"><span class="spin"></span></div>
+      </div>
+      <div class="at-auth">
+        <div><p class="k">Code de contrôle</p><p class="code" id="attCode">${brouillon ? "—" : "…"}</p></div>
+        <p class="how">${brouillon ? "Le code de contrôle apparaît une fois l'adresse inscrite au registre." : "Scannez le QR code ou saisissez le numéro dans Sédix+ › Vérifier une attestation. Le code affiché doit être identique."}</p>
+      </div>
+      ${au ? visaOfficiel(au, reg) : ""}
+      <div class="at-pied">
+        <p class="mention">${au ? `Attestation officielle délivrée par ${esc(au.nom)}${au.convention ? " (" + esc(au.convention) + ")" : ""}, avec Sédix comme opérateur technique. Elle atteste l'adresse d'un lieu et ne mentionne aucune personne. Seule la vérification en ligne fait foi.` : `Document délivré par Sédix, service privé d'adressage numérique. Il atteste l'adresse d'un lieu, identifié par la position de son entrée ; il ne mentionne aucune personne et ne prouve pas l'identité de l'occupant. Les numéros et codes postaux sont une proposition de Sédix, en attente de validation par les autorités : ce document n'est pas un acte administratif. Seule la vérification en ligne fait foi.`}</p>
+        ${tamponSedix(!brouillon, att && !att.local ? new Date(att.le).toLocaleDateString("fr-FR") : "")}
+      </div>
+    </article>
+    <div class="noprint stack" style="margin-top:16px">
+      <button class="btn btn-primary" type="button" id="printBtn">${svg("print", 18)}Imprimer ou enregistrer en PDF</button>
+      ${lienVerif ? `<a class="btn btn-secondary" href="${esc(lienVerif)}">${svg("shield", 18)}Voir la page de vérification</a>` : ""}
+    </div>`);
   $("printBtn").onclick = () => window.print();
-  try { $("qrBox").innerHTML = (await qrSvg(mapsUrl(a.lat, a.lng))) + '<p class="xs muted">Itinéraire</p>'; } catch(e){ $("qrBox").innerHTML = ""; }
+  if ($("attReg")) $("attReg").onclick = async () => {
+    $("attReg").disabled = true;
+    try { await enregistrerAdresse(); toast("Adresse inscrite au registre"); VIEWS["/attestation"](); }
+    catch(err){ toast(err.message || "Inscription impossible"); $("attReg").disabled = false; }
+  };
+  if (!brouillon) codeControle(att.numero, o?.codePostal, att.le).then(c => { if ($("attCode")) $("attCode").textContent = c || "—"; });
+  try { $("qrBox").innerHTML = (await qrSvg(lienVerif || mapsUrl(a.lat, a.lng))) + `<p>${lienVerif ? "<b>Scannez pour vérifier</b>" : "Itinéraire vers le lieu"}</p>`; } catch(e){ $("qrBox").innerHTML = `<p>${lienVerif ? "Vérification : Sédix+ › Vérifier une attestation" : ""}</p>`; }
+};
+
+/* ---- Version officielle de l'attestation (après convention avec l'administration) ----
+   Les fichiers fournis par l'administration vont dans le dossier « officiel/ » du projet,
+   décrits par officiel/autorites.json. Rien ne s'affiche tant que :
+   1. autorites.json existe et porte "actif": true ;
+   2. une autorité couvre le code postal de l'adresse ;
+   3. le registre (serveur) donne le statut « officielle » à cette attestation. */
+let autoritesP = null;
+function chargerAutorites(){
+  return autoritesP || (autoritesP = fetch("officiel/autorites.json", { cache: "no-cache" })
+    .then(r => r.ok ? r.json() : null).catch(() => null)
+    .then(j => j && j.actif === true && Array.isArray(j.autorites) ? j.autorites : []));
+}
+async function autoritePour(codePostal){
+  if (!codePostal) return null;
+  return (await chargerAutorites()).find(a => (a.communes || []).includes(String(codePostal))) || null;
+}
+const imgOff = (src, cls, alt) => src ? `<img class="${cls}" src="${esc(src)}" alt="${esc(alt)}" onerror="this.remove()">` : "";
+function enteteOfficiel(au){
+  return `<div class="of-tete">
+    <div class="of-emb">${imgOff(au.embleme, "", "Emblème")}</div>
+    <div class="of-aut">${au.entete ? `<p class="a1">${esc(au.entete)}</p>` : ""}<p class="a2">${esc(au.nom || "")}</p>${au.service ? `<p class="a3">${esc(au.service)}</p>` : ""}
+      <p class="a3">En partenariat avec Sédix, opérateur technique du registre des adresses</p></div>
+    <div class="of-emb">${imgOff(au.logo, "", "Logo de l'autorité")}</div></div>`;
+}
+function visaOfficiel(au, r){
+  return `<div class="of-visa">
+    <div><p class="k">Visa de l'administration</p><p>${esc(au.signataire || "")}</p>${r?.valide_par ? `<p>Validée par ${esc(r.valide_par)}</p>` : ""}${r?.valide_le ? `<p>le ${fmtJour(r.valide_le)}</p>` : ""}${au.convention ? `<p class="c">${esc(au.convention)}</p>` : ""}</div>
+    <div class="sc">${imgOff(au.cachet, "cachet", "Cachet")}${imgOff(au.signature, "signat", "Signature")}</div></div>`;
+}
+
+/* ---- Attestation : fond de sécurité (guilloches) et code de contrôle ---- */
+// Code de contrôle : empreinte SHA-256 des données du registre (numéro, code postal, date d'inscription),
+// affichée sur l'attestation ET sur la page de vérification. Les deux doivent être identiques.
+async function codeControle(numero, codePostal, creeLe){
+  if (!numero || !crypto?.subtle) return "";
+  const d = new TextEncoder().encode(`SEDIX|${numero}|${codePostal || ""}|${String(creeLe || "").slice(0, 10)}`);
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", d)), A = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+  let bits = 0, val = 0, out = "";
+  for (const b of h){ val = (val << 8) | b; bits += 8; while (bits >= 5 && out.length < 12){ out += A[(val >> (bits - 5)) & 31]; bits -= 5; } if (out.length >= 12) break; }
+  return out.match(/.{4}/g).join("-");
+}
+// Fond de l'attestation : cadre en guilloches vert-jaune-bleu, rosace Sédix au centre, micro-texte.
+// Le dessin dépend du numéro d'attestation : chaque document a son propre motif.
+function fondAttestation(graine){
+  let s = 0; for (const c of String(graine || "SEDIX")) s = (s * 31 + c.charCodeAt(0)) >>> 0;
+  const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+  const W = 760, H = 1075, C = ["#009E60", "#E0B400", "#3A75C4"], f = n => n.toFixed(1);
+  // Bordure : trois ondes entrelacées sur le périmètre
+  const bord = (m, amp, per, ph) => { let d = "";
+    const L = 2 * (W - 2 * m) + 2 * (H - 2 * m), N = 900;
+    for (let i = 0; i <= N; i++){ const t = i / N * L; let x, y, nx, ny;
+      if (t < W - 2 * m){ x = m + t; y = m; nx = 0; ny = 1; }
+      else if (t < W - 2 * m + H - 2 * m){ x = W - m; y = m + t - (W - 2 * m); nx = -1; ny = 0; }
+      else if (t < 2 * (W - 2 * m) + H - 2 * m){ x = W - m - (t - (W - 2 * m) - (H - 2 * m)); y = H - m; nx = 0; ny = -1; }
+      else { x = m; y = H - m - (t - 2 * (W - 2 * m) - (H - 2 * m)); nx = 1; ny = 0; }
+      const o = amp * Math.sin(t / per * 2 * Math.PI + ph);
+      d += (i ? "L" : "M") + f(x + nx * o) + " " + f(y + ny * o); }
+    return d; };
+  const per = 9 + r() * 4;
+  let svg = `<svg class="fond" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
+  svg += `<rect x="12" y="12" width="${W - 24}" height="${H - 24}" fill="none" stroke="#0F3D2B" stroke-width="1.2" rx="6"/>`;
+  C.forEach((c, k) => svg += `<path d="${bord(21, 4.2, per, k * 2.1)}" fill="none" stroke="${c}" stroke-width=".7" opacity=".75"/>`);
+  svg += `<rect x="30" y="30" width="${W - 60}" height="${H - 60}" fill="none" stroke="#0F3D2B" stroke-width=".5" rx="4" opacity=".6"/>`;
+  // Rosace (hypotrochoïdes) au centre
+  const cx = W / 2, cy = H * .53, R0 = 210 + r() * 20;
+  for (let k = 0; k < 3; k++){
+    const a = R0 * (1 - k * .18), b = a / (7 + k + Math.floor(r() * 3)), dd = b * (1.6 + r() * .6); let d = "";
+    for (let i = 0; i <= 2400; i++){ const t = i / 2400 * 2 * Math.PI * 12;
+      const x = (a - b) * Math.cos(t) + dd * Math.cos((a - b) / b * t), y = (a - b) * Math.sin(t) - dd * Math.sin((a - b) / b * t);
+      d += (i ? "L" : "M") + f(cx + x * .62) + " " + f(cy + y * .62); }
+    svg += `<path d="${d}" fill="none" stroke="${C[k]}" stroke-width=".45" opacity=".16"/>`;
+  }
+  // Lignes de fond très fines
+  for (let y = 60; y < H - 60; y += 7){ let d = ""; for (let x = 40; x <= W - 40; x += 8) d += (x === 40 ? "M" : "L") + x + " " + f(y + 1.6 * Math.sin(x / 23 + y / 41)); svg += `<path d="${d}" fill="none" stroke="#0F3D2B" stroke-width=".25" opacity=".05"/>`; }
+  // Micro-texte sur le cadre intérieur
+  const mt = ("SÉDIX · REGISTRE DES ADRESSES · " + (graine || "") + " · ").repeat(14);
+  svg += `<svg x="36" y="0" width="${W - 72}" height="${H}" overflow="hidden"><text x="0" y="40.5" font-size="4" fill="#0F3D2B" opacity=".55" letter-spacing=".3">${esc(mt)}</text>
+    <text x="0" y="${H - 34}" font-size="4" fill="#0F3D2B" opacity=".55" letter-spacing=".3">${esc(mt)}</text></svg>`;
+  return svg + "</svg>";
+}
+// Tampon Sédix (cachet rond du service, pas un sceau de l'État)
+function tamponSedix(inscrite, date){
+  const c = inscrite ? "#0B7A45" : "#B4570C", t = inscrite ? "INSCRITE AU REGISTRE" : "BROUILLON · NON INSCRITE";
+  return `<svg class="tampon" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="tpc" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+    <circle cx="60" cy="60" r="56" fill="none" stroke="${c}" stroke-width="2.4"/><circle cx="60" cy="60" r="36" fill="none" stroke="${c}" stroke-width="1"/>
+    <text font-size="9.2" font-weight="800" fill="${c}" letter-spacing="1.4"><textPath href="#tpc" startOffset="2%">${t} · SÉDIX ·</textPath></text>
+    <text x="60" y="56" text-anchor="middle" font-size="15" font-weight="800" fill="${c}">Sédix</text>
+    <text x="60" y="72" text-anchor="middle" font-size="8" font-weight="700" fill="${c}">${esc(date || "")}</text></svg>`;
+}
+
+/* ---- Vérifier une attestation (page publique, sans compte) ---- */
+VIEWS["/verifier"] = async () => {
+  const n = (query.n || "").toUpperCase().trim(), s = db.session();
+  show(`${topbar("Vérifier une attestation", s ? "/app" : "/")}
+    <form class="stack" id="vForm" style="margin-bottom:14px"><div class="field"><label for="vNum">Numéro d'attestation</label>
+      <input id="vNum" autocomplete="off" spellcheck="false" placeholder="SDX-11307-26-000123" value="${esc(n)}" style="text-transform:uppercase"></div>
+      <button class="btn btn-primary" type="submit">${svg("search", 18)}Vérifier</button></form>
+    <div id="vRes"></div>`);
+  $("vForm").onsubmit = e => { e.preventDefault(); const v = $("vNum").value.trim().toUpperCase(); if (v) nav("/verifier?n=" + encodeURIComponent(v)); };
+  if (!n) return;
+  const box = $("vRes");
+  if (!/^SDX-\d{5}-\d{2}-\d{6}$/.test(n)){ box.innerHTML = `<div class="card verif-ko"><strong>Numéro mal écrit.</strong><p class="small muted">Format : SDX-11307-26-000123.</p></div>`; return; }
+  if (!sb.ok()){ box.innerHTML = `<div class="card verif-ko"><strong>Vérification indisponible.</strong><p class="small muted">Le registre Sédix n'est pas encore en ligne.</p></div>`; return; }
+  box.innerHTML = `<div class="card"><span class="spin"></span> Vérification…</div>`;
+  try {
+    const r = (await sb.rpc("adr_verifier", { p_attestation: n }))[0];
+    if (!r){ box.innerHTML = `<div class="card verif-ko"><strong>Aucune attestation ne porte ce numéro.</strong><p class="small muted">Vérifiez le numéro. Un document sans inscription au registre n'est pas une attestation Sédix.</p></div>`; return; }
+    const l2 = r.methode === "metrique" ? `${r.numero}${r.suffixe ? " " + r.suffixe : ""} ${r.rue}` : "Code Sédix (sans rue cartographiée)";
+    const STATUT = { proposee: "Adresse proposée, en attente de validation officielle", validee: "Adresse vérifiée sur le terrain par Sédix", officielle: "Adresse reconnue officiellement" };
+    const auV = r.statut === "officielle" ? await autoritePour(r.code_postal) : null;
+    box.innerHTML = `<div class="card verif-ok stack"><p class="row" style="gap:8px">${svg("check", 20)}<strong>${auV ? "Attestation officielle authentique" : "Attestation authentique"}</strong></p>
+      ${auV ? `<p class="small">Délivrée par <b>${esc(auV.nom)}</b>${auV.convention ? " · " + esc(auV.convention) : ""}</p>` : ""}
+      <div class="adr4"><b>${esc(l2)}</b><br>${esc(r.quartier || "")}${r.quartier ? "<br>" : ""}${esc(r.code_postal || "")} ${esc(r.commune || "")}</div>
+      <p class="small muted">N° ${esc(r.attestation)} · inscrite le ${fmtJour(r.cree_le)}<br>${STATUT[r.statut] || ""}</p>
+      <div class="card" style="background:var(--soft)"><p class="small muted">Code de contrôle</p><p style="font:800 1.2rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em" id="vCode">…</p>
+      <p class="small muted">Il doit être identique à celui imprimé sur l'attestation. Sinon, le document a été modifié.</p></div></div>`;
+    codeControle(r.attestation, r.code_postal, r.cree_le).then(c => { if ($("vCode")) $("vCode").textContent = c || "—"; });
+  } catch(err){ box.innerHTML = `<div class="card verif-ko"><strong>Vérification impossible pour le moment.</strong><p class="small muted">${esc(err.message || "")}</p></div>`; }
 };
 function inscrireRegistre(a){
   // Registre des adresses (pour les partenaires officiels) : sans numéro de téléphone.
@@ -3213,9 +3597,9 @@ function inscrireRegistre(a){
    ========================================================= */
 VIEWS["/admin"] = () => {
   if (!isAdmin()) return nav("/app");
-  const s = db.all(), t = query.t || "chiffres";
+  const s = db.all(), t = ON("boutiques") ? (query.t || "chiffres") : "registre";
   const nPb = s.commandes.reduce((t, c) => t + (c.problemes || []).filter(x => x.statut === "ouvert").length, 0);
-  const tabs = [["chiffres", "Chiffres"], ["boutiques", "Magasins"], ["signalements", `Signalements${nPb ? ` (${nPb})` : ""}`], ["livreurs", "Livreurs"], ["relais", "Relais"], ["partenaires", "Partenaires"], ["registre", "Registre"]];
+  const tabs = [["chiffres", "Chiffres"], ["boutiques", "Magasins"], ["signalements", `Signalements${nPb ? ` (${nPb})` : ""}`], ["livreurs", "Livreurs"], ["relais", "Relais"], ["partenaires", "Partenaires"], ["registre", "Registre"]].filter(([k]) => ON("boutiques") || k === "registre");
   const seg = `<nav class="seg">${tabs.map(([k, l]) => `<a href="#/admin?t=${k}" ${k === t ? 'aria-current="page"' : ""}>${l}</a>`).join("")}</nav>`;
   const act = (id, ok, no) => `<div class="grid2" style="margin-top:10px">${no ? `<button class="btn btn-outline btn-sm" data-no="${id}" type="button">${no}</button>` : "<span></span>"}<button class="btn btn-primary btn-sm" data-ok="${id}" type="button">${ok}</button></div>`;
   let body = "";
@@ -3266,7 +3650,7 @@ VIEWS["/admin"] = () => {
       <p class="hint" style="margin-top:8px">Sans numéro de téléphone. À remettre seulement à un partenaire officiel, dans le cadre d'une convention.</p>`;
   }
   show(`${topbar("Espace Sédix+", "/compte")}${TEST() ? `<p class="note" style="margin-bottom:12px">Mode test : tout le monde voit cet espace. En ligne, réservez-le aux numéros de CONFIG.ADMINS.</p>` : ""}${seg}${body}
-    ${TEST() ? `<p class="section-label">Données de test</p><div class="grid2"><button class="btn btn-secondary btn-sm" id="tsDemo" type="button">Magasins d'exemple</button><button class="btn btn-outline btn-sm" id="tsWipe" type="button">Tout effacer</button></div>` : ""}`);
+    ${TEST() && ON("boutiques") ? `<p class="section-label">Données de test</p><div class="grid2"><button class="btn btn-secondary btn-sm" id="tsDemo" type="button">Magasins d'exemple</button><button class="btn btn-outline btn-sm" id="tsWipe" type="button">Tout effacer</button></div>` : ""}`);
   const refresh = () => VIEWS["/admin"]();
   on("[data-ok]", el => { const id = el.dataset.ok;
     if (t === "boutiques") db.tx(s => validerBoutique(s, shopById(s, id)));
@@ -3616,8 +4000,8 @@ VIEWS["/securite"] = () => {
     <div id="secForm"></div>
     <p class="section-label">Mes données</p>
     <div class="list">
-      <a class="item" href="#/securite" data-act="dl"><span class="ico ico-n">${svg("dl")}</span><span class="tx"><strong>Télécharger mes données</strong><small>Adresse, favoris et commandes, dans un fichier</small></span>${CHEV}</a>
-      <a class="item" href="#/securite?f=del"><span class="ico ico-n">${svg("trash")}</span><span class="tx"><strong>Supprimer mon compte</strong><small>Efface votre adresse, vos favoris et vos espaces</small></span>${CHEV}</a>
+      <a class="item" href="#/securite" data-act="dl">${icoHtml("dl")}<span class="tx"><strong>Télécharger mes données</strong><small>${ON("boutiques") ? "Adresse, favoris et commandes, dans un fichier" : "Votre adresse et votre attestation, dans un fichier"}</small></span>${CHEV}</a>
+      <a class="item" href="#/securite?f=del">${icoHtml("trash")}<span class="tx"><strong>Supprimer mon compte</strong><small>${ON("boutiques") ? "Efface votre adresse, vos favoris et vos espaces" : "Efface votre adresse et votre compte"}</small></span>${CHEV}</a>
     </div>
     <p class="hint" style="margin:10px 4px 0">${TEST() ? "Version de démonstration : vos données sont seulement sur ce téléphone." : "Vos données sont gardées sur ce téléphone et envoyées à Sédix+ seulement quand vous le choisissez."} <a class="link" href="#/confidentialite">Politique de confidentialité</a></p>`);
   on("[data-act=dl]", (el, e) => { e.preventDefault(); exporterDonnees(); });
@@ -3644,7 +4028,7 @@ VIEWS["/securite"] = () => {
   if (f === "num") numForm(z, u);
   if (f === "del"){
     z.innerHTML = `<div class="card stack" style="margin-top:12px"><p><strong>Supprimer mon compte ?</strong></p>
-      <p class="small muted">Votre adresse, vos favoris, votre code PIN et vos espaces (livreur, point relais, membre d'un magasin) seront effacés. Les magasins gardent la trace de leurs ventes, sans votre numéro ni votre adresse détaillée.</p>
+      <p class="small muted">${ON("boutiques") ? `Votre adresse, vos favoris, votre code PIN et vos espaces (livreur, point relais, membre d'un magasin) seront effacés. Les magasins gardent la trace de leurs ventes, sans votre numéro ni votre adresse détaillée.` : "Votre adresse, votre code PIN et votre compte seront effacés. Le registre des adresses ne contient pas votre numéro."}</p>
       <div class="field"><label for="delOk">Écrivez SUPPRIMER pour confirmer</label><input class="input" id="delOk" autocomplete="off"></div>
       <p class="err" id="delErr" hidden></p><button class="btn btn-outline" id="delGo" type="button" style="color:#B4452F;border-color:#E3B5AC">Supprimer définitivement</button></div>`;
     $("delGo").onclick = () => {
@@ -3721,9 +4105,10 @@ function supprimerCompte(){
 
 /* ---- Aide au premier lancement ---- */
 const AIDE = [
-  ["pin", "g", "Votre adresse en 1 minute", "Placez-vous devant votre maison : Sédix+ crée une adresse précise, N° · Secteur · Zone."],
+  ["pin", "g", "Votre adresse en 1 minute", "Placez-vous devant votre portail : Sédix+ calcule votre numéro, votre rue, votre quartier et votre code postal."],
   ["share", "y", "Partagez-la sur WhatsApp", "Livreurs, taxis, visiteurs : ils arrivent jusqu'à votre porte, sans se perdre."],
-  ["bag", "b", "Commandez dans les magasins", "Livraison chez vous, retrait en magasin ou en point relais. Vous payez le magasin directement."]
+  ...(ON("boutiques") ? [["bag", "b", "Commandez dans les magasins", "Livraison chez vous, retrait en magasin ou en point relais. Vous payez le magasin directement."]]
+    : [["file", "b", "Obtenez votre attestation", "Inscrivez votre adresse au registre Sédix et imprimez une attestation vérifiable par QR code."]])
 ];
 function aideDemarrage(){
   const u = db.user(); if (!u || u.aideVue || $("aideSheet")) return;
@@ -3748,29 +4133,34 @@ function aideDemarrage(){
 
 /* ---- Pages légales (projets à faire relire par un juriste avant le lancement) ---- */
 const LEGAL = {
-  "/cgu": ["Conditions d'utilisation", `
+  "/cgu": () => { const B = ON("boutiques"); let n = 0; const h = t => `<h3>${++n}. ${t}</h3>`; return ["Conditions d'utilisation", `
     <p class="note">Projet de texte, à faire relire par un juriste avant le lancement officiel.</p>
-    <h3>1. Le service</h3><p>Sédix+, édité par Sédix (« Solutions numériques »), permet de créer une adresse numérique pour sa maison à Libreville, de la partager, de commander dans des magasins inscrits et de se faire livrer à domicile, en magasin ou en point relais.</p>
-    <h3>2. Une adresse non officielle</h3><p>L'adresse Sédix+ (N° · Secteur · Zone) est calculée à partir de la position GPS. Elle aide à trouver une maison, mais ne remplace pas une adresse administrative ni un document officiel.</p>
-    <h3>3. Votre compte</h3><p>Le compte est lié à votre numéro WhatsApp. Vous êtes responsable de ce qui est fait avec votre téléphone. Vous pouvez protéger l'app par un code PIN, changer de numéro ou supprimer votre compte à tout moment, dans Compte › Sécurité et données.</p>
-    <h3>4. Commandes et paiements</h3><ul><li>Le contrat de vente est conclu entre vous et le magasin. Le magasin fixe ses prix, ses frais de livraison et ses délais.</li><li>Vous payez le magasin directement (espèces, Mobile Money…). Aucun argent ne transite par Sédix+.</li><li>Une commande n'est remise que contre votre code à 4 chiffres. Ne le donnez qu'une fois la commande en main.</li><li>En cas de problème, utilisez « Signaler un problème » : le magasin et Sédix+ en sont informés. Sédix+ aide à trouver une solution, mais le magasin reste responsable de ses produits.</li></ul>
-    <h3>5. Magasins, livreurs et points relais</h3><p>Ils sont vérifiés par Sédix+ avant d'être visibles. Ils s'engagent à donner des informations exactes, à respecter les prix affichés et à ne remettre un colis que contre le code du client. Sédix+ peut suspendre un compte qui ne respecte pas ces règles.</p>
-    <h3>6. Abonnement des magasins</h3><p>Après une période d'essai, les magasins paient un abonnement mensuel, réglé hors de l'application. Sans paiement, le magasin peut être suspendu.</p>
-    <h3>7. Ce qui est interdit</h3><p>Fausses commandes, faux avis, usurpation du numéro d'un autre, produits illégaux, usage des adresses d'autrui sans leur accord.</p>
-    <h3>8. Responsabilité</h3><p>Sédix+ fait son possible pour que le service marche bien, mais ne peut garantir qu'il soit toujours disponible ni que chaque position soit parfaitement exacte.</p>
-    <h3>9. Contact et droit applicable</h3><p>Pour toute question, écrivez à Sédix+ sur WhatsApp. Ces conditions sont soumises au droit gabonais.</p>
-    <p class="muted small">Version du ${fmtJour("2026-12-08")}.</p>`],
-  "/confidentialite": ["Politique de confidentialité", `
+    ${h("Le service")}<p>${B
+      ? "Sédix+, édité par Sédix (« Solutions numériques »), permet de créer une adresse numérique pour sa maison à Libreville, de la partager, de commander dans des magasins inscrits et de se faire livrer à domicile, en magasin ou en point relais."
+      : "Sédix+, édité par Sédix (« Solutions numériques »), permet de créer l'adresse de sa maison dans la province de l'Estuaire (numéro, rue, quartier, code postal), de la partager, de l'inscrire au registre des adresses Sédix et d'obtenir une attestation vérifiable."}</p>
+    ${h("Une adresse proposée, pas encore officielle")}<p>L'adresse Sédix+ (numéro, rue, quartier, code postal) est calculée à partir de la position de l'entrée et des données OpenStreetMap. Les numéros et codes postaux sont une proposition de Sédix, en attente de validation par les autorités : l'adresse et l'attestation ne remplacent pas une adresse administrative ni un document officiel tant que le système n'est pas reconnu.</p>
+    ${B ? "" : `${h("Le registre et l'attestation")}<p>L'inscription au registre est gratuite et facultative. Le registre enregistre un lieu, pas une personne : il ne contient ni nom ni numéro de téléphone. L'attestation atteste qu'une adresse a été inscrite à un endroit précis, à une date donnée ; elle ne prouve pas qui habite à cette adresse. Toute personne peut vérifier une attestation avec son numéro ou son QR code.</p>`}
+    ${h("Votre compte")}<p>Le compte est lié à votre numéro WhatsApp. Vous êtes responsable de ce qui est fait avec votre téléphone. Vous pouvez protéger l'app par un code PIN, changer de numéro ou supprimer votre compte à tout moment, dans Compte › Sécurité et données.</p>
+    ${B ? `${h("Commandes et paiements")}<ul><li>Le contrat de vente est conclu entre vous et le magasin. Le magasin fixe ses prix, ses frais de livraison et ses délais.</li><li>Vous payez le magasin directement (espèces, Mobile Money…). Aucun argent ne transite par Sédix+.</li><li>Une commande n'est remise que contre votre code à 4 chiffres. Ne le donnez qu'une fois la commande en main.</li><li>En cas de problème, utilisez « Signaler un problème » : le magasin et Sédix+ en sont informés. Sédix+ aide à trouver une solution, mais le magasin reste responsable de ses produits.</li></ul>
+    ${h("Magasins, livreurs et points relais")}<p>Ils sont vérifiés par Sédix+ avant d'être visibles. Ils s'engagent à donner des informations exactes, à respecter les prix affichés et à ne remettre un colis que contre le code du client. Sédix+ peut suspendre un compte qui ne respecte pas ces règles.</p>
+    ${h("Abonnement des magasins")}<p>Après une période d'essai, les magasins paient un abonnement mensuel, réglé hors de l'application. Sans paiement, le magasin peut être suspendu.</p>` : ""}
+    ${h("Ce qui est interdit")}<p>${B ? "Fausses commandes, faux avis, usurpation du numéro d'un autre, produits illégaux, usage des adresses d'autrui sans leur accord." : "Inscrire une fausse adresse ou l'adresse d'autrui sans son accord, usurper le numéro d'un autre, modifier ou imiter une attestation."}</p>
+    ${h("Responsabilité")}<p>Sédix+ fait son possible pour que le service marche bien, mais ne peut garantir qu'il soit toujours disponible ni que chaque position soit parfaitement exacte.</p>
+    ${h("Contact et droit applicable")}<p>Pour toute question, écrivez à Sédix+ sur WhatsApp. Ces conditions sont soumises au droit gabonais.</p>
+    <p class="muted small">Version du ${fmtJour(B ? "2026-12-08" : "2026-12-12")}.</p>`]; },
+  "/confidentialite": () => { const B = ON("boutiques"); return ["Politique de confidentialité", `
     <p class="note">Projet de texte, à faire relire par un juriste avant le lancement officiel.</p>
-    <h3>Ce que nous ne demandons pas</h3><p>Ni nom, ni pièce d'identité, ni mot de passe pour les habitants. Votre numéro n'est jamais affiché publiquement, ni sur les étiquettes des colis.</p>
-    <h3>Ce que nous utilisons</h3><ul><li><b>Votre numéro WhatsApp</b> : pour votre compte et pour que le magasin ou le livreur puisse vous joindre au sujet d'une commande.</li><li><b>La position de votre maison</b> : pour calculer votre adresse. Les repères et la description sont facultatifs.</li><li><b>Vos commandes</b> : transmises seulement au magasin concerné, et au livreur ou au point relais qui s'en charge.</li><li><b>La position du livreur</b> : partagée avec le client seulement pendant la livraison.</li><li><b>Vos favoris</b> : leurs noms (« Chez maman »…) restent privés et ne sont jamais envoyés aux magasins.</li></ul>
-    <h3>Le registre des adresses</h3><p>Vous pouvez choisir d'y inscrire votre adresse, pour aider les mairies et les secours. Le registre ne contient aucun numéro de téléphone. Il n'est remis qu'à des partenaires officiels, avec une convention écrite.</p>
-    <h3>Vos droits</h3><p>Vous pouvez télécharger vos données, les corriger, changer de numéro ou supprimer votre compte depuis Compte › Sécurité et données. Les magasins gardent la trace de leurs ventes, sans votre numéro ni votre adresse détaillée. Ces droits s'exercent selon la loi gabonaise sur la protection des données personnelles.</p>
+    <h3>Ce que nous ne demandons pas</h3><p>Ni nom, ni pièce d'identité, ni mot de passe pour les habitants. Votre numéro n'est jamais affiché publiquement${B ? ", ni sur les étiquettes des colis" : ", ni sur l'attestation"}.</p>
+    <h3>Ce que nous utilisons</h3><ul>${B
+      ? `<li><b>Votre numéro WhatsApp</b> : pour votre compte et pour que le magasin ou le livreur puisse vous joindre au sujet d'une commande.</li><li><b>La position de votre maison</b> : pour calculer votre adresse. Les repères et la description sont facultatifs.</li><li><b>Vos commandes</b> : transmises seulement au magasin concerné, et au livreur ou au point relais qui s'en charge.</li><li><b>La position du livreur</b> : partagée avec le client seulement pendant la livraison.</li><li><b>Vos favoris</b> : leurs noms (« Chez maman »…) restent privés et ne sont jamais envoyés aux magasins.</li>`
+      : `<li><b>Votre numéro WhatsApp</b> : seulement pour votre compte.</li><li><b>La position de l'entrée de votre maison</b> : pour calculer votre adresse, avec la précision du GPS. Les repères et la description sont facultatifs.</li><li><b>Vos messages</b> : quand vous proposez un nom de rue ou signalez une erreur, le message part sur WhatsApp avec votre adresse, pour que l'équipe Sédix puisse corriger.</li>`}</ul>
+    <h3>Le registre des adresses</h3><p>Vous pouvez choisir d'y inscrire votre adresse, pour aider les mairies et les secours. Le registre ne contient aucun nom ni numéro de téléphone. Il n'est remis qu'à des partenaires officiels, avec une convention écrite.</p>
+    <h3>Vos droits</h3><p>Vous pouvez télécharger vos données, les corriger, changer de numéro ou supprimer votre compte depuis Compte › Sécurité et données.${B ? " Les magasins gardent la trace de leurs ventes, sans votre numéro ni votre adresse détaillée." : ""} Ces droits s'exercent selon la loi gabonaise sur la protection des données personnelles.</p>
     <h3>Conservation et sécurité</h3><p>${TEST() ? "Dans cette version de démonstration, vos données restent sur votre téléphone." : "Vos données sont stockées chez notre hébergeur, protégées par des règles d'accès : chacun ne voit que ce qui le concerne."} Le code PIN est enregistré sous une forme brouillée, jamais en clair.</p>
     <h3>Contact</h3><p>Pour toute demande sur vos données, écrivez à Sédix+ sur WhatsApp.</p>
-    <p class="muted small">Version du ${fmtJour("2026-12-08")}.</p>`]
+    <p class="muted small">Version du ${fmtJour(B ? "2026-12-08" : "2026-12-12")}.</p>`]; }
 };
-const legalView = () => { const [t, html] = LEGAL[route]; show(`${topbar(t, db.session() ? "/compte" : "/inscription")}<div class="legal-txt">${html}</div>`); };
+const legalView = () => { const [t, html] = LEGAL[route](); show(`${topbar(t, db.session() ? "/compte" : "/inscription")}<div class="legal-txt">${html}</div>`); };
 VIEWS["/cgu"] = VIEWS["/confidentialite"] = legalView;
 
 /* Écrans mis à jour en direct quand un autre onglet change les données */
@@ -3780,6 +4170,122 @@ window.addEventListener("storage", e => {
   if (document.activeElement?.matches("input, textarea, select")) return;
   VIEWS[route]();
 });
+
+
+/* =========================================================
+   ADRESSE POSTALE SÉDIX : moteur (adressage.js), registre (Supabase)
+   ========================================================= */
+let adrPromesse = null;
+function adrCharger(){
+  if (!window.Adressage) return Promise.resolve(false);
+  return adrPromesse || (adrPromesse = Adressage.charger(CONFIG.DONNEES_ADRESSAGE).then(() => adrDonnees(), () => false));
+}
+const adrDonnees = () => !!(window.Adressage?.pret() && Adressage.info().zones);
+function cpCommune(code){ const c = window.Adressage?.pret() && Adressage.communes().find(c => c.code === code); return c ? c.cp : ({ "11": "11000", "12": "16000", "13": "12000", "14": "15000", "15": "14000", "16": "13000" })[code] || ""; }
+function communeNom(code){ const z = window.Adressage?.pret() && Adressage.zones().find(z => z.commune === code); return { "11": "Libreville", "12": "Owendo", "13": "Akanda", "14": "Ntoum", "15": "Kango", "16": "Cocobeach" }[code] || (z && z.commune_nom) || ""; }
+function calculerOfficielle(lat, lng){
+  if (!adrDonnees() || lat == null) return null;
+  const x = toSedix(plusCode(lat, lng));
+  const o = Adressage.calculer(lat, lng, { zone: x.zone, secteur: x.secteur, num: x.num });
+  if (!o.codePostal) return null;   // hors des zones couvertes : on garde le code Sédix seul
+  return { ...o, version: Adressage.info().version || "" };
+}
+// Calcule (ou recalcule après une mise à jour des données) l'adresse postale d'une adresse déjà créée.
+async function assurerOfficielle(){
+  const a = db.user()?.adresse; if (!a) return;
+  if (!(await adrCharger())) return;
+  if (a.attestation && !a.attestation.local){                        // inscrite : le registre fait foi (numéro figé)
+    if (a.officielle?.codePostal && !/000$/.test(a.officielle.codePostal) && sb.ok()){   // ancien code de quartier : on relit le registre
+      try { const r = (await sb.rpc("adr_verifier", { p_attestation: a.attestation.numero }))[0];
+        if (r) db.update(u => { Object.assign(u.adresse.officielle, { codePostal: r.code_postal, quartier: r.quartier || u.adresse.officielle.quartier, suffixe: r.suffixe || "" }); });
+      } catch(e){}
+    }
+    return;
+  }
+  const v = Adressage.info().version || "";
+  if (a.officielle && a.officielle.version === v) return;
+  const off = calculerOfficielle(a.lat, a.lng);
+  db.update(u => { if (u.adresse) u.adresse.officielle = off; });
+}
+function statutAdresse(a){
+  const att = a.attestation;
+  if (att && !att.local && att.statut === "officielle") return { ok: true, court: "Officielle", long: "Adresse reconnue officiellement" };
+  if (att && !att.local && att.statut === "validee") return { ok: true, court: "Vérifiée", long: "Adresse vérifiée sur le terrain par Sédix · en attente de validation officielle" };
+  if (att && !att.local) return { ok: false, court: "Inscrite", long: "Adresse proposée et inscrite au registre · en attente de validation officielle" };
+  return { ok: false, court: "Proposée", long: "Adresse proposée · en attente de validation officielle" };
+}
+
+/* Registre : appels REST à Supabase. Connexion anonyme (aucun nom, aucun numéro envoyé). */
+const sb = {
+  ok: () => !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY),
+  url: () => CONFIG.SUPABASE_URL.replace(/\/+$/, ""),
+  async session(){
+    let s = store.get("sedix:sb");
+    if (s && s.expires_at * 1000 > Date.now() + 60000) return s;
+    const h = { apikey: CONFIG.SUPABASE_ANON_KEY, "Content-Type": "application/json" };
+    let r = s?.refresh_token ? await fetch(this.url() + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: h, body: JSON.stringify({ refresh_token: s.refresh_token }) }).catch(() => null) : null;
+    if (!r || !r.ok) r = await fetch(this.url() + "/auth/v1/signup", { method: "POST", headers: h, body: JSON.stringify({ data: {} }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.access_token) throw new Error(j.msg || j.error_description || "Connexion au registre impossible (connexion anonyme activée ?)");
+    s = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600) };
+    store.set("sedix:sb", s); return s;
+  },
+  async rpc(fn, args, connecte){
+    const jeton = connecte ? (await this.session()).access_token : CONFIG.SUPABASE_ANON_KEY;
+    const r = await fetch(`${this.url()}/rest/v1/rpc/${fn}`, { method: "POST",
+      // Nouvelle clé « sb_publishable_… » : pas d'en-tête Authorization sans session (seule l'ancienne clé anon est un jeton).
+      headers: { apikey: CONFIG.SUPABASE_ANON_KEY, ...(connecte || jeton.startsWith("eyJ") ? { Authorization: "Bearer " + jeton } : {}), "Content-Type": "application/json" }, body: JSON.stringify(args) });
+    const j = await r.json().catch(() => null);
+    if (!r.ok) throw new Error(j?.message || "Le registre ne répond pas");
+    return j;
+  }
+};
+async function enregistrerAdresse(){
+  const a = db.user().adresse; if (!a) throw new Error("Pas d'adresse");
+  const x = toSedix(a.code);
+  if (!sb.ok()){
+    inscrireRegistre(a);
+    db.update(u => { u.adresse.attestation = { local: true, le: nowIso() }; });
+    return;
+  }
+  const r = (await sb.rpc("adr_enregistrer", { p_lat: a.lat, p_lng: a.lng, p_sedix: `${x.zone}·${x.secteur}·${x.num}`,
+    p_precision: a.precision != null ? Math.round(a.precision) : null, p_source: a.source || null }, true))[0];
+  if (!r) throw new Error("Inscription refusée");
+  db.update(u => {
+    const o = u.adresse.officielle || {};
+    // Le registre fait foi : on reprend son calcul.
+    u.adresse.officielle = { ...o, methode: r.methode, numero: r.numero, suffixe: r.suffixe || "", rue: r.rue, quartier: r.quartier || "", codePostal: r.code_postal || o.codePostal || "", commune: r.commune || o.commune || "",
+      rueProvisoire: r.methode === "metrique" ? !!(o.rueProvisoire && o.rue === r.rue) : false };
+    u.adresse.attestation = { numero: r.attestation, statut: r.statut, le: r.cree_le };
+  });
+}
+// Accueil en mode « adresse seule » : pas de raccourcis, une liste d'actions sur l'adresse.
+function homeAdresse(a){
+  const att = a?.attestation, x = a && addrLines(a);
+  $("homeBento").innerHTML = ""; $("homeBento").hidden = $("homeBentoLbl").hidden = true;
+  const ligne = (href, c, ico, titre, sous, ext) => `<a class="item act" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ""}>
+      ${icoHtml(ico, c)}<span class="tx"><strong>${titre}</strong><small>${sous}</small></span>${CHEV}</a>`;
+  const items = [];
+  if (!a){
+    items.push(ligne("#/adresse/position", "g", "pin", "Créer mon adresse", "Une minute, devant votre portail"));
+  } else {
+    const adr = x.lignes.join(", ");
+    items.push(att && !att.local
+      ? ligne("#/attestation", "g", "check", "Mon attestation", `Inscrite au registre · N° ${esc(att.numero)}`)
+      : ligne("#/attestation", "y", "file", "Obtenir mon attestation", sb.ok() ? "Inscription au registre, gratuite" : "Brouillon à imprimer (registre bientôt en ligne)"));
+    if (x.officiel && x.o.rueProvisoire) items.push(ligne(waService(`PROPOSITION DE NOM DE RUE\nRue : ${x.o.rue} (${x.o.rueId || "-"})\nQuartier : ${x.o.quartier || "-"} · ${x.o.codePostal} ${x.o.commune}\nNom utilisé par les habitants : \nRepère connu dans la rue : `),
+      "b", "flag", "Proposer un nom pour ma rue", `${esc(x.o.rue)} n'a pas encore de nom officiel`, true));
+    items.push(ligne(waService(`ERREUR SUR MON ADRESSE\nAdresse : ${adr}\nPosition : ${a.lat.toFixed(6)}, ${a.lng.toFixed(6)}\nCe qui ne va pas (rue, quartier, numéro…) : `),
+      "n", "alert", "Signaler une erreur", "Rue, quartier ou numéro incorrect", true));
+  }
+  items.push(ligne("#/verifier", "n", "shield", "Vérifier une attestation", "Scanner le QR code ou saisir le numéro"));
+  $("homeRelais").innerHTML = `<p class="section-label">Pour mon adresse</p><div class="feed">${items.join("")}</div>`;
+  $("homeActions").innerHTML = "";
+}
+// Onglets : seulement les fonctions actives.
+document.querySelectorAll("#tabbar [data-feature]").forEach(t => { if (!ON(t.dataset.feature)) t.remove(); });
+document.querySelector("#tabbar nav").style.gridTemplateColumns = `repeat(${document.querySelectorAll("#tabbar nav a").length},1fr)`;
+adrCharger().then(ok => { if (ok && (route === "/app" || route === "/adresse")) VIEWS[route](); });
 
 /* =========================================================
    DÉMARRAGE
