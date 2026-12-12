@@ -701,6 +701,10 @@ details.more[open] summary{margin-bottom:8px}
 .attest.officiel td{padding:3px 0}.attest.officiel .at-adr{padding:10px 20px}.attest.officiel .at-adr .l b{font-size:1.28rem}
 .attest.officiel .at-auth{margin-top:10px;padding:8px 14px}.attest.officiel .at-tri{margin-top:10px}.attest.officiel .qrw{padding:8px}
 .attest.officiel .tampon{width:84px;height:84px}.attest.officiel .at-pied{margin-top:8px}
+.a4-wrap{position:fixed;left:-10000px;top:0;width:794px;z-index:-1}
+.attest.a4{width:794px;height:1123px;max-width:none;box-shadow:none;border-radius:0;padding:64px 60px 45px;font-size:13.3px;box-sizing:border-box;display:flex;flex-direction:column;margin:0;overflow:hidden}
+.attest.a4 .at-pied{margin-top:auto}.attest.a4 .corps{grid-template-columns:1fr 150px}
+.att-vide{text-align:center;align-items:center}.att-vide .adr4{text-align:left;width:100%}.att-vide .ico.m .ms{font-size:40px;width:40px}.att-vide .ico.m{width:44px;height:44px}
 .attest .of-tete{display:grid;grid-template-columns:84px 1fr 84px;align-items:center;gap:14px;margin:-8px 0 12px;padding-bottom:10px;border-bottom:1px solid rgba(15,61,43,.18)}
 .attest .of-emb{height:84px;display:flex;align-items:center;justify-content:center}.attest .of-emb img{max-width:84px;max-height:84px;object-fit:contain}
 .attest .of-aut{text-align:center}.attest .of-aut .a1{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:#4d5650;font-weight:700}
@@ -712,9 +716,29 @@ details.more[open] summary{margin-bottom:8px}
 .attest .of-visa .cachet{max-height:76px;max-width:120px;opacity:.92}.attest .of-visa .signat{max-height:52px;max-width:130px;margin-left:-30px}
 .attest .filigrane{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}
 .attest .filigrane span{transform:rotate(-24deg);font-size:2.6rem;font-weight:800;letter-spacing:.1em;color:rgba(180,87,12,.16);border:4px solid rgba(180,87,12,.16);padding:6px 18px;white-space:nowrap}
-@media (max-width:560px){.attest{padding:30px 20px 22px}.attest .corps{grid-template-columns:1fr}.attest .qrw{max-width:170px;margin:0 auto}
-  .attest .at-auth{flex-direction:column;align-items:flex-start}.attest .at-auth .how{text-align:left}.attest h1{font-size:1.2rem}.attest .filigrane span{font-size:1.5rem}
-  .attest .at-ref b{font-size:.86rem}.attest .tampon{width:84px;height:84px}}
+@media screen and (max-width:560px){
+  .attest:not(.a4){padding:22px 18px 18px;border:1px solid #e3e0d6;font-size:.9rem}
+  .attest:not(.a4) .fond{display:none}
+  .attest:not(.a4) .at-tete{flex-direction:column;align-items:flex-start;gap:10px}
+  .attest:not(.a4) .at-marque small{font-size:.6rem}
+  .attest:not(.a4) .at-ref{text-align:left;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+  .attest:not(.a4) .at-ref b{font-size:.98rem;margin:0}
+  .attest:not(.a4) .at-tri{margin-top:12px}
+  .attest:not(.a4) h1{font-size:1.12rem;letter-spacing:.1em;margin:18px 0 4px}
+  .attest:not(.a4) .sous{font-size:.8rem;margin-bottom:14px}
+  .attest:not(.a4) .at-adr{padding:14px 16px}.attest:not(.a4) .at-adr .l b{font-size:1.3rem}
+  .attest:not(.a4) .corps{grid-template-columns:1fr;gap:14px}
+  .attest:not(.a4) table,.attest:not(.a4) tbody,.attest:not(.a4) tr,.attest:not(.a4) td{display:block;width:100%}
+  .attest:not(.a4) tr{padding:7px 0;border-bottom:1px solid rgba(15,61,43,.1)}
+  .attest:not(.a4) td{border:0;padding:0}
+  .attest:not(.a4) td:first-child{width:auto;font-size:.66rem;margin-bottom:2px}
+  .attest:not(.a4) .qrw{max-width:190px;margin:0 auto}
+  .attest:not(.a4) .at-auth{flex-direction:column;align-items:flex-start;gap:6px}.attest:not(.a4) .at-auth .how{text-align:left;max-width:none}
+  .attest:not(.a4) .at-pied{flex-direction:column;align-items:center;gap:10px}
+  .attest:not(.a4) .tampon{width:92px;height:92px}
+  .attest:not(.a4) .filigrane span{font-size:1.4rem}
+  .attest:not(.a4) .of-tete{grid-template-columns:56px 1fr 56px}.attest:not(.a4) .of-emb,.attest:not(.a4) .of-emb img{max-height:56px;height:auto}
+  .attest:not(.a4) .of-visa{grid-template-columns:1fr}}
 .verif-ok{border-left:4px solid var(--g)}
 .verif-ko{border-left:4px solid var(--warn)}
 
@@ -722,7 +746,9 @@ details.more[open] summary{margin-bottom:8px}
   @page{size:A4;margin:14mm}
   @page attest{size:A4;margin:0}
   .attest{page:attest}
-  .attest{max-width:none;box-shadow:none;border-radius:0;padding:17mm 16mm 12mm;font-size:10pt;height:297mm;box-sizing:border-box;display:flex;flex-direction:column;margin:0}
+  .attest{max-width:none;box-shadow:none;border-radius:0;padding:17mm 16mm 12mm;font-size:10pt;width:210mm;height:296mm;box-sizing:border-box;display:flex;flex-direction:column;margin:0;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+  .attest~*{display:none!important}
+  .screen:not([hidden]) > .container{width:210mm!important;max-width:none!important}
   html,body{margin:0!important;padding:0!important}
   .container{padding:0!important;margin:0!important}
   .attest .at-pied{margin-top:auto}
@@ -3412,8 +3438,25 @@ VIEWS["/attestation"] = async () => {
   let reg = null, au = null;
   if (!brouillon && sb.ok()){ try { reg = (await sb.rpc("adr_verifier", { p_attestation: att.numero }))[0] || null; } catch {} }
   if (reg?.statut === "officielle") au = await autoritePour(reg.code_postal || o?.codePostal);
-  show(`<div class="noprint">${topbar("Attestation d'adresse", ROUTE_PREC === "/app" ? "/app" : "/adresse")}</div>
-    ${brouillon ? `<div class="card noprint stack" style="margin-bottom:14px">
+  const retour = ROUTE_PREC === "/app" ? "/app" : "/adresse";
+  if (brouillon){
+    show(`${topbar("Attestation d'adresse", retour)}
+      <div class="card stack att-vide">
+        <span class="ico m" aria-hidden="true"><span class="ms">description</span></span>
+        <h2>Obtenez votre attestation</h2>
+        <div class="adr4">${cadreHtml(x)}</div>
+        <p class="muted small">${sb.ok() ? "Inscrivez cette adresse au registre Sédix : c'est gratuit. Vous recevez un numéro d'attestation, un QR code et un code de contrôle, vérifiables par tous." : "Le registre Sédix n'est pas encore connecté : l'attestation sera disponible dès sa mise en ligne."}</p>
+        ${sb.ok() ? `<button class="btn btn-primary" type="button" id="attReg">${svg("check", 18)}Inscrire mon adresse</button>` : ""}
+      </div>`);
+    if ($("attReg")) $("attReg").onclick = async () => {
+      $("attReg").disabled = true;
+      try { await enregistrerAdresse(); toast("Adresse inscrite au registre"); VIEWS["/attestation"](); }
+      catch(err){ toast(err.message || "Inscription impossible"); $("attReg").disabled = false; }
+    };
+    return;
+  }
+  show(`<div class="noprint">${topbar("Attestation d'adresse", retour)}</div>
+    ${false ? `<div class="card noprint stack" style="margin-bottom:14px">
         <p class="small"><strong>${sb.ok() ? "Pas encore inscrite au registre." : "Mode test : le registre n'est pas encore connecté."}</strong>
         ${sb.ok() ? "Inscrivez l'adresse pour obtenir un numéro d'attestation vérifiable." : "L'attestation porte la mention « brouillon » tant que le serveur Sédix n'est pas en place."}</p>
         ${sb.ok() ? `<button class="btn btn-primary" type="button" id="attReg">${svg("check", 18)}Inscrire et obtenir mon numéro</button>` : ""}</div>` : ""}
@@ -3454,10 +3497,29 @@ VIEWS["/attestation"] = async () => {
       </div>
     </article>
     <div class="noprint stack" style="margin-top:16px">
-      <button class="btn btn-primary" type="button" id="printBtn">${svg("print", 18)}Imprimer ou enregistrer en PDF</button>
-      ${lienVerif ? `<a class="btn btn-secondary" href="${esc(lienVerif)}">${svg("shield", 18)}Voir la page de vérification</a>` : ""}
+      <button class="btn btn-primary" type="button" id="pdfBtn">${svg("dl", 18)}Télécharger en PDF</button>
+      <button class="btn btn-secondary" type="button" id="shareBtn">${svg("share", 18)}Partager</button>
     </div>`);
-  $("printBtn").onclick = () => window.print();
+  const nomPdf = `Attestation ${att.numero}.pdf`;
+  $("pdfBtn").onclick = async () => {
+    const b = $("pdfBtn"); b.disabled = true; const t = b.innerHTML; b.innerHTML = `<span class="spin"></span> Préparation du PDF…`;
+    try { const f = await attestationPdf(nomPdf); const u = URL.createObjectURL(f);
+      const l = document.createElement("a"); l.href = u; l.download = nomPdf; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+      toast("PDF téléchargé"); }
+    catch(e){ toast("Le PDF n'a pas pu être créé. Réessayez."); }
+    b.disabled = false; b.innerHTML = t;
+  };
+  $("shareBtn").onclick = async () => {
+    const texte = `Mon attestation d'adresse Sédix n° ${att.numero}\n${x.lignes.join("\n")}\nVérifier : ${lienVerif}`;
+    const b = $("shareBtn"); b.disabled = true;
+    try {
+      const f = await attestationPdf(nomPdf);
+      if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: "Attestation d'adresse", text: texte });
+      else if (navigator.share) await navigator.share({ title: "Attestation d'adresse", text: texte });
+      else window.open(waShare(texte), "_blank", "noopener");
+    } catch(e){ if (e?.name !== "AbortError") window.open(waShare(texte), "_blank", "noopener"); }
+    b.disabled = false;
+  };
   if ($("attReg")) $("attReg").onclick = async () => {
     $("attReg").disabled = true;
     try { await enregistrerAdresse(); toast("Adresse inscrite au registre"); VIEWS["/attestation"](); }
@@ -3495,6 +3557,25 @@ function visaOfficiel(au, r){
   return `<div class="of-visa">
     <div><p class="k">Visa de l'administration</p><p>${esc(au.signataire || "")}</p>${r?.valide_par ? `<p>Validée par ${esc(r.valide_par)}</p>` : ""}${r?.valide_le ? `<p>le ${fmtJour(r.valide_le)}</p>` : ""}${au.convention ? `<p class="c">${esc(au.convention)}</p>` : ""}</div>
     <div class="sc">${imgOff(au.cachet, "cachet", "Cachet")}${imgOff(au.signature, "signat", "Signature")}</div></div>`;
+}
+
+/* ---- Attestation en PDF (A4, une page), sans passer par l'impression ----
+   Bibliothèques locales (dossier vendor/), chargées seulement au premier clic. */
+const chargerScript = src => new Promise((ok, ko) => { if (document.querySelector(`script[data-src="${src}"]`)) return ok();
+  const s = document.createElement("script"); s.src = src; s.dataset.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+async function attestationPdf(nom){
+  await Promise.all([chargerScript("vendor/html-to-image.js"), chargerScript("vendor/pdf-lib.min.js")]);
+  const src = document.querySelector(".attest"), wrap = document.createElement("div");
+  wrap.className = "a4-wrap"; const clone = src.cloneNode(true); clone.classList.add("a4"); wrap.appendChild(clone); document.body.appendChild(wrap);
+  try {
+    await new Promise(r => setTimeout(r, 60));
+    const opt = { width: 794, height: 1123, pixelRatio: 2.4, quality: .93, backgroundColor: "#FFFEFA" };
+    let jpg; try { jpg = await htmlToImage.toJpeg(clone, opt); } catch { jpg = await htmlToImage.toJpeg(clone, { ...opt, skipFonts: true }); }
+    const pdf = await PDFLib.PDFDocument.create(); pdf.setTitle(nom.replace(/\.pdf$/, "")); pdf.setAuthor("Sédix · registre des adresses"); pdf.setCreator("Sédix+");
+    const img = await pdf.embedJpg(jpg), page = pdf.addPage([595.28, 841.89]);
+    page.drawImage(img, { x: 0, y: 0, width: 595.28, height: 841.89 });
+    return new File([await pdf.save()], nom, { type: "application/pdf" });
+  } finally { wrap.remove(); }
 }
 
 /* ---- Attestation : fond de sécurité (guilloches) et code de contrôle ---- */
