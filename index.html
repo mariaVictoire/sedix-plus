@@ -3453,7 +3453,7 @@ VIEWS["/attestation"] = async () => {
   // Version officielle : le statut vient du registre (serveur), jamais du téléphone seul.
   let reg = null, au = null;
   if (!brouillon && sb.ok()){ try { reg = (await sb.rpc("adr_verifier", { p_attestation: att.numero }))[0] || null; } catch {} }
-  if (reg?.statut === "officielle") au = await autoritePour(reg.code_postal || o?.codePostal);
+  if (reg) au = await autoritePour(reg.code_postal || o?.codePostal);   // inscrite au registre + commune couverte par autorites.json
   const retour = ROUTE_PREC === "/app" ? "/app" : "/adresse";
   if (brouillon){
     show(`${topbar("Attestation d'adresse", retour)}
@@ -3556,11 +3556,16 @@ VIEWS["/attestation"] = async () => {
    2. une autorité couvre le code postal de l'adresse ;
    3. le registre (serveur) donne le statut « officielle » à cette attestation. */
 let autoritesP = null;
+// Version officielle : un seul interrupteur, officiel/autorites.json (« actif »). Toute adresse inscrite
+// au registre dans une commune listée est officielle, sans validation adresse par adresse.
+let AUTORITES = null;
 function chargerAutorites(){
   return autoritesP || (autoritesP = fetch("officiel/autorites.json", { cache: "no-cache" })
     .then(r => r.ok ? r.json() : null).catch(() => null)
-    .then(j => j && j.actif === true && Array.isArray(j.autorites) ? j.autorites : []));
+    .then(j => j && j.actif === true && Array.isArray(j.autorites) ? j.autorites : [])
+    .then(l => { const neuf = AUTORITES === null && l.length; AUTORITES = l; if (neuf && typeof render === "function") render(); return l; }));
 }
+const autoriteSync = cp => cp && AUTORITES ? AUTORITES.find(a => (a.communes || []).includes(String(cp))) || null : null;
 async function autoritePour(codePostal){
   if (!codePostal) return null;
   return (await chargerAutorites()).find(a => (a.communes || []).includes(String(codePostal))) || null;
@@ -3684,7 +3689,8 @@ VIEWS["/verifier"] = async () => {
     if (!r){ box.innerHTML = `<div class="card verif-ko"><strong>Aucune attestation ne porte ce numéro.</strong><p class="small muted">Vérifiez le numéro. Un document sans inscription au registre n'est pas une attestation Sédix.</p></div>`; return; }
     const l2 = r.methode === "metrique" ? `${r.numero}${r.suffixe ? " " + r.suffixe : ""} ${window.Adressage ? Adressage.joliNom(r.rue) : r.rue}` : "Code Sédix (sans rue cartographiée)";
     const STATUT = { proposee: "Adresse proposée, en attente de validation officielle", validee: "Adresse vérifiée sur le terrain par Sédix", officielle: "Adresse reconnue officiellement" };
-    const auV = r.statut === "officielle" ? await autoritePour(r.code_postal) : null;
+    const auV = await autoritePour(r.code_postal);
+    if (auV) r.statut = "officielle";
     box.innerHTML = `<div class="card verif-ok stack"><p class="row" style="gap:8px">${svg("check", 20)}<strong>${auV ? "Attestation officielle authentique" : "Attestation authentique"}</strong></p>
       ${auV ? `<p class="small">Délivrée par <b>${esc(auV.nom)}</b>${auV.convention ? " · " + esc(auV.convention) : ""}</p>` : ""}
       <div class="adr4"><b>${esc(l2)}</b><br>${esc(r.quartier || "")}${r.quartier ? "<br>" : ""}${esc(r.code_postal || "")} ${esc(r.commune || "")}</div>
@@ -4322,7 +4328,8 @@ async function assurerOfficielle(){
 }
 function statutAdresse(a){
   const att = a.attestation;
-  if (att && !att.local && att.statut === "officielle") return { ok: true, court: "Officielle", long: "Adresse reconnue officiellement" };
+  if (AUTORITES === null) chargerAutorites();
+  if (att && !att.local && (att.statut === "officielle" || autoriteSync(a.officielle?.codePostal))) return { ok: true, court: "Officielle", long: "Adresse reconnue officiellement" };
   if (att && !att.local && att.statut === "validee") return { ok: true, court: "Vérifiée", long: "Adresse vérifiée sur le terrain par Sédix · en attente de validation officielle" };
   if (att && !att.local) return { ok: false, court: "Inscrite", long: "Adresse proposée et inscrite au registre · en attente de validation officielle" };
   return { ok: false, court: "Proposée", long: "Adresse proposée · en attente de validation officielle" };
