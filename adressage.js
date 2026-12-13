@@ -6,7 +6,9 @@
    - numérotation métrique : numéro = distance en mètres depuis le début de la rue,
      pairs à droite, impairs à gauche (dans le sens de la rue) ;
    - repli sur l'adresse numérique Sédix (Zone · Secteur · N°) quand aucune rue n'est connue.
-   Données : donnees/estuaire.json, produit par outils/donnees_estuaire.py.
+   Données : donnees/estuaire.json (rues et quartiers de l'Estuaire, outils/donnees_estuaire.py)
+   et donnees/communes_gabon.json (les communes et codes postaux des 9 provinces, outils/communes_gabon.py).
+   Hors des zones de l'Estuaire, l'adresse prend le code postal de la commune la plus proche (sans rue ni quartier).
    Fonctionne dans le navigateur (window.Adressage) et sous Node (module.exports) pour les tests.
    ========================================================= */
 (function (root) {
@@ -14,6 +16,8 @@
 
   const RAYON_RUE_M = 100;     // rue connue la plus proche à moins de 100 m (accès par une ruelle non cartographiée) ; au-delà -> adresse Sédix
   const RAYON_ZONE_KM = 6;     // au-delà, pas de zone postale connue
+  const RAYON_COMMUNE_KM = 80; // hors Estuaire : commune la plus proche à moins de 80 km, sinon pas de code postal
+  const GABON = [-4.0, 8.6, 2.35, 14.55];   // rectangle autour du Gabon (sud, ouest, nord, est)
 
   // Les 9 provinces, dans l'ordre des codes ISO 3166-2:GA (GA-1 à GA-9) = 1er chiffre du code postal.
   const PROVINCES = [
@@ -28,7 +32,8 @@
     { chiffre: 9, nom: "Woleu-Ntem", chefLieu: "Oyem" }
   ];
 
-  let D = null;                // données chargées
+  let D = null;                // données chargées (Estuaire)
+  let N = [];                  // communes des 9 provinces (code postal par commune)
   let enChargement = null;
 
   /* ---------- Géométrie (projection locale en mètres, précise à l'échelle d'une ville) ---------- */
@@ -79,10 +84,13 @@
   }
 
   /* ---------- Chargement ---------- */
-  async function charger(url = "donnees/estuaire.json") {
+  const lireJson = url => fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  async function charger(url = "donnees/estuaire.json", urlCommunes = url.replace(/[^/]*$/, "communes_gabon.json")) {
     if (D) return D;
-    if (!enChargement) enChargement = fetch(url, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(j => (D = indexer(j))).catch(() => (D = indexer({ communes: [], zones: [], rues: [] })));
+    if (!enChargement) enChargement = Promise.all([
+      lireJson(url).catch(() => ({ communes: [], zones: [], rues: [] })),
+      lireJson(urlCommunes).then(j => j.communes || []).catch(() => [])
+    ]).then(([j, nat]) => { N = nat; return (D = indexer(j)); });
     return enChargement;
   }
   const CASE = 0.005, MARGE = 0.0011;   // case de grille ~550 m ; marge ~120 m (rayon de rue 100 m)
@@ -102,7 +110,13 @@
     });
     return j;
   }
-  function utiliser(json) { D = indexer(json); return D; }   // pour les tests
+  function utiliser(json, communesGabon) { D = indexer(json); if (communesGabon) N = communesGabon.communes || communesGabon; return D; }   // pour les tests
+  function communeNationale(lat, lng) {
+    if (!N.length || lat < GABON[0] || lat > GABON[2] || lng < GABON[1] || lng > GABON[3]) return null;
+    let best = null, bd = Infinity;
+    N.forEach(c => { const d = kmEntre([lat, lng], [c.lat, c.lng]); if (d < bd) { bd = d; best = c; } });
+    return bd <= RAYON_COMMUNE_KM ? best : null;
+  }
 
   /* ---------- Recherche de la commune et de la zone ---------- */
   function communeDe(lat, lng) {
@@ -145,8 +159,12 @@
       quartier: zone ? zone.nom : "", quartierId: zone ? zone.code : "", codePostal: cpDe(commune),
       commune: commune ? commune.nom : "", communeCode: commune ? commune.code : "",
       sedix: sedix ? `${sedix.zone}·${sedix.secteur}·${sedix.num}` : "",
-      lat: +lat.toFixed(6), lng: +lng.toFixed(6)
+      lat: +lat.toFixed(6), lng: +lng.toFixed(6), couverture: commune || zone ? "rues" : ""
     };
+    if (!commune && !zone && !trouve) {          // hors Estuaire : code postal de la commune la plus proche
+      const c = communeNationale(lat, lng);
+      if (c) { a.codePostal = c.cp; a.commune = c.nom; a.province = c.province; a.couverture = "commune"; }
+    }
     if (trouve) {
       a.numero = numeroMetrique(trouve.s.abscisse, trouve.s.gauche);
       a.rue = trouve.r.nom; a.rueId = trouve.r.id; a.rueProvisoire = !!trouve.r.provisoire;
@@ -173,10 +191,11 @@
   /* ---------- Zones : recherche par nom ou par code ---------- */
   function zones() { return D ? D.zones : []; }
   function zoneParCode(id) { return D ? D.zones.find(z => z.code === id) || null : null; }   // identifiant interne de quartier
+  function communesGabon() { return N.map(c => ({ cp: c.cp, nom: c.nom, province: c.province, provinceNom: c.provinceNom, lat: c.lat, lng: c.lng })); }
   function communes() { return D ? D.communes.map(c => ({ code: c.code, cp: cpDe(c), nom: c.nom, lat: c.centre[0], lng: c.centre[1] })) : []; }
-  function communeParCodePostal(cp) { return communes().find(c => c.cp === cp) || null; }
+  function communeParCodePostal(cp) { return communes().find(c => c.cp === cp) || communesGabon().find(c => c.cp === cp) || null; }
 
-  const api = { PROVINCES, charger, utiliser, calculer, lignes, uneLigne, zones, zoneParCode, communes, communeParCodePostal, numeroMetrique, surRue, kmEntre,
+  const api = { PROVINCES, charger, utiliser, calculer, lignes, uneLigne, zones, zoneParCode, communes, communesGabon, communeParCodePostal, numeroMetrique, surRue, kmEntre,
     pret: () => !!D, info: () => D ? { version: D.version, genere: D.genere, zones: D.zones.length, rues: D.rues.length, communes: D.communes.length, sources: D.sources || [] } : null };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Adressage = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -778,9 +778,8 @@ details.more[open] summary{margin-bottom:8px}
   </header>
   <main>
     <div>
-      <p class="eyebrow">Adresse postale numérique · Estuaire</p>
+      <p class="eyebrow">Adresse postale numérique</p>
       <h1>Une vraie adresse pour votre maison.</h1>
-      <p class="lead">Numéro, rue, quartier et code postal, calculés à partir de votre portail. Partagez-la, recevez votre attestation d'adresse et trouvez n'importe quelle maison.</p>
       <div class="ctas">
         <a class="btn btn-light" href="#/inscription">Créer un compte</a>
         <a class="btn btn-ghost-light" href="#/connexion">Se connecter</a>
@@ -1574,7 +1573,7 @@ VIEWS["/adresse"] = async () => {
   if (a.quartier && a.quartier !== x.quartier) meta.push(`<div><span>On dit aussi :</span> ${esc(a.quartier)}</div>`);
   if (a.landmark) meta.push(`<div><span>Repère :</span> ${esc(a.landmark)}</div>`);
   if (a.desc) meta.push(`<div><span>Maison :</span> ${esc(a.desc)}</div>`);
-  if (!x.officiel) meta.push(`<div><span>Code postal :</span> ${adrDonnees() ? "hors des zones couvertes (Estuaire)" : "données d'adressage non chargées"}</div>`);
+  if (!x.officiel) meta.push(`<div><span>Code postal :</span> ${adrDonnees() ? "position hors du Gabon" : "données d'adressage non chargées"}</div>`);
   $("aMeta").innerHTML = meta.join("");
   $("aSedix").innerHTML = x.officiel ? `<span>Code Sédix de secours :</span> <b>${x.zone}·${x.secteur}·${x.num}</b>` : "";
   $("aCode").textContent = a.code;
@@ -3476,7 +3475,7 @@ VIEWS["/attestation"] = async () => {
       <div class="corps">
         <table>
           ${ligne("Code postal", o?.codePostal ? `<b>${o.codePostal}</b> · commune ${/^[AEIOUÉ]/i.test(o.commune || "") ? "d'" : "de "}${esc(o.commune)}${prov ? ", province de l'" + prov : ""}` : "")}
-          ${ligne("Quartier", o?.quartier ? esc(o.quartier) : "")}
+          ${ligne("Quartier", o?.quartier || a.quartier ? esc(o?.quartier || a.quartier) : "")}
           ${ligne("Rue", o?.methode === "metrique" ? esc(o.rue) + (o.rueProvisoire ? " (code provisoire, en attente d'un nom officiel)" : "") : "")}
           ${ligne("Numéro", o?.methode === "metrique" ? `${o.numero}${o.suffixe ? " " + o.suffixe : ""} · côté ${o.numero % 2 ? "gauche" : "droit"}, à ${o.numero} m du début de la rue` : "")}
           ${ligne("Coordonnées GPS", `${a.lat.toFixed(6)}, ${a.lng.toFixed(6)}${a.source === "gps" && a.precision ? ` (à ${a.precision} m près)` : a.source === "carte" ? " (placées sur la carte)" : ""}`)}
@@ -4218,7 +4217,7 @@ const LEGAL = {
     <p class="note">Projet de texte, à faire relire par un juriste avant le lancement officiel.</p>
     ${h("Le service")}<p>${B
       ? "Sédix+, édité par Sédix (« Solutions numériques »), permet de créer une adresse numérique pour sa maison à Libreville, de la partager, de commander dans des magasins inscrits et de se faire livrer à domicile, en magasin ou en point relais."
-      : "Sédix+, édité par Sédix (« Solutions numériques »), permet de créer l'adresse de sa maison dans la province de l'Estuaire (numéro, rue, quartier, code postal), de la partager, de l'inscrire au registre des adresses Sédix et d'obtenir une attestation vérifiable."}</p>
+      : "Sédix+, édité par Sédix (« Solutions numériques »), permet de créer l'adresse de sa maison au Gabon (code postal de la commune partout ; numéro, rue et quartier dans l'Estuaire pour commencer), de la partager, de l'inscrire au registre des adresses Sédix et d'obtenir une attestation vérifiable."}</p>
     ${h("Une adresse proposée, pas encore officielle")}<p>L'adresse Sédix+ (numéro, rue, quartier, code postal) est calculée à partir de la position de l'entrée et des données OpenStreetMap. Les numéros et codes postaux sont une proposition de Sédix, en attente de validation par les autorités : l'adresse et l'attestation ne remplacent pas une adresse administrative ni un document officiel tant que le système n'est pas reconnu.</p>
     ${B ? "" : `${h("Le registre et l'attestation")}<p>L'inscription au registre est gratuite et facultative. Le registre enregistre un lieu, pas une personne : il ne contient ni nom ni numéro de téléphone. L'attestation atteste qu'une adresse a été inscrite à un endroit précis, à une date donnée ; elle ne prouve pas qui habite à cette adresse. Toute personne peut vérifier une attestation avec son numéro ou son QR code.</p>`}
     ${h("Votre compte")}<p>Le compte est lié à votre numéro WhatsApp. Vous êtes responsable de ce qui est fait avec votre téléphone. Vous pouvez protéger l'app par un code PIN, changer de numéro ou supprimer votre compte à tout moment, dans Compte › Sécurité et données.</p>
@@ -4268,7 +4267,7 @@ function calculerOfficielle(lat, lng){
   if (!adrDonnees() || lat == null) return null;
   const x = toSedix(plusCode(lat, lng));
   const o = Adressage.calculer(lat, lng, { zone: x.zone, secteur: x.secteur, num: x.num });
-  if (!o.codePostal) return null;   // hors des zones couvertes : on garde le code Sédix seul
+  if (!o.codePostal) return null;   // hors du Gabon : on garde le code Sédix seul
   return { ...o, version: Adressage.info().version || "" };
 }
 // Calcule (ou recalcule après une mise à jour des données) l'adresse postale d'une adresse déjà créée.
