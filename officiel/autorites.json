@@ -1,6 +1,6 @@
 {
   "_aide": "Voir LISEZMOI.md. Mettre \"actif\": true seulement quand la convention est signée et les fichiers fournis par l'administration.",
-  "actif": true,
+  "actif": false,
   "autorites": [
     {
       "communes": ["11000"],
