@@ -94,8 +94,16 @@
     return enChargement;
   }
   const CASE = 0.005, MARGE = 0.0011;   // case de grille ~550 m ; marge ~120 m (rayon de rue 100 m)
+  // Noms écrits en capitales dans OSM (« Rue John Fitzgerald KENNEDY ») : majuscule initiale seulement.
+  // Les chiffres romains (II, XVI…) restent en capitales.
+  const PETITS_MOTS = new Set(["de", "du", "des", "la", "le", "les", "et", "en", "sur", "aux", "au"]);
+  function joliNom(s) {
+    const t = String(s || "").replace(/[A-ZÀ-ÖØ-Þ][A-ZÀ-ÖØ-Þ'’]+/g, w => /^[IVXLC]+$/.test(w) ? w : w[0] + w.slice(1).toLowerCase());
+    return t.split(" ").map((m, i) => i && PETITS_MOTS.has(m.toLowerCase()) && /^[A-ZÀ-Þ][a-zà-ÿ]*$/.test(m) ? m.toLowerCase() : m).join(" ");
+  }
   function indexer(j) {
     j.communes = j.communes || []; j.zones = j.zones || []; j.rues = j.rues || [];
+    j.rues.forEach(r => { if (r.nom) r.nom = joliNom(r.nom); });
     j.communeParCode = Object.fromEntries(j.communes.map(c => [c.code, c]));
     // Contours imbriqués (ex. Akanda dans le contour OSM de Libreville) : le contour prioritaire gagne.
     j.communesParTaille = [...j.communes].sort((x, y) => (y.priorite || 0) - (x.priorite || 0));
@@ -169,6 +177,12 @@
       a.numero = numeroMetrique(trouve.s.abscisse, trouve.s.gauche);
       a.rue = trouve.r.nom; a.rueId = trouve.r.id; a.rueProvisoire = !!trouve.r.provisoire;
       a.distanceRue = Math.round(trouve.s.dist);
+      if (trouve.r.pp) a.nomPropose = trouve.r.pp;            // nom proposé par Sédix (jamais officiel)
+      // « Voie 12 » est numérotée dans son quartier : si l'adresse tombe dans un autre quartier, on le précise.
+      if (/^Voie \d+$/.test(a.rue) && trouve.r.q && trouve.r.q !== a.quartierId) {
+        const zq = D.zones.find(z => z.code === trouve.r.q);
+        if (zq) a.rue = `${a.rue} (${zq.nom})`;
+      }
     }
     return a;
   }
@@ -195,7 +209,7 @@
   function communes() { return D ? D.communes.map(c => ({ code: c.code, cp: cpDe(c), nom: c.nom, lat: c.centre[0], lng: c.centre[1] })) : []; }
   function communeParCodePostal(cp) { return communes().find(c => c.cp === cp) || communesGabon().find(c => c.cp === cp) || null; }
 
-  const api = { PROVINCES, charger, utiliser, calculer, lignes, uneLigne, zones, zoneParCode, communes, communesGabon, communeParCodePostal, numeroMetrique, surRue, kmEntre,
+  const api = { PROVINCES, charger, utiliser, calculer, lignes, uneLigne, zones, zoneParCode, communes, communesGabon, communeParCodePostal, joliNom, numeroMetrique, surRue, kmEntre,
     pret: () => !!D, info: () => D ? { version: D.version, genere: D.genere, zones: D.zones.length, rues: D.rues.length, communes: D.communes.length, sources: D.sources || [] } : null };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Adressage = api;
 })(typeof window !== "undefined" ? window : globalThis);

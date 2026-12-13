@@ -12,8 +12,8 @@
    "departement": "Libreville",
    "rang": 1,
    "chefLieu": true,
-   "lat": 0.3925,
-   "lng": 9.4536,
+   "lat": 0.40865,
+   "lng": 9.44188,
    "positionApprox": false,
    "rues": true
   },
@@ -25,8 +25,8 @@
    "departement": "Komo-Mondah",
    "rang": 2,
    "chefLieu": false,
-   "lat": 0.505,
-   "lng": 9.43,
+   "lat": 0.51642,
+   "lng": 9.38822,
    "positionApprox": false,
    "rues": true
   },
@@ -38,8 +38,8 @@
    "departement": "Noya",
    "rang": 3,
    "chefLieu": false,
-   "lat": 1.0,
-   "lng": 9.583,
+   "lat": 1.00557,
+   "lng": 9.58421,
    "positionApprox": false,
    "rues": true
   },
@@ -51,8 +51,8 @@
    "departement": "Komo",
    "rang": 4,
    "chefLieu": false,
-   "lat": 0.165,
-   "lng": 10.12,
+   "lat": 0.19098,
+   "lng": 10.08696,
    "positionApprox": false,
    "rues": true
   },
@@ -64,8 +64,8 @@
    "departement": "Komo-Mondah",
    "rang": 5,
    "chefLieu": false,
-   "lat": 0.387,
-   "lng": 9.761,
+   "lat": 0.39132,
+   "lng": 9.75887,
    "positionApprox": false,
    "rues": true
   },
@@ -77,8 +77,8 @@
    "departement": "Komo-Mondah",
    "rang": 6,
    "chefLieu": false,
-   "lat": 0.29,
-   "lng": 9.5,
+   "lat": 0.32082,
+   "lng": 9.49527,
    "positionApprox": false,
    "rues": true
   },
@@ -90,8 +90,8 @@
    "departement": "Mpassa",
    "rang": 1,
    "chefLieu": true,
-   "lat": -1.6333,
-   "lng": 13.5833,
+   "lat": -1.6344,
+   "lng": 13.58948,
    "positionApprox": false,
    "rues": false
   },
@@ -103,9 +103,9 @@
    "departement": "Bayi-Brikolo",
    "rang": 2,
    "chefLieu": false,
-   "lat": -0.79,
-   "lng": 13.98,
-   "positionApprox": true,
+   "lat": -0.65817,
+   "lng": 14.13728,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -116,8 +116,8 @@
    "departement": "Lékoni-Lékori",
    "rang": 3,
    "chefLieu": false,
-   "lat": -1.1833,
-   "lng": 13.8833,
+   "lat": -1.1726,
+   "lng": 13.87529,
    "positionApprox": false,
    "rues": false
   },
@@ -129,9 +129,9 @@
    "departement": "Lékoko",
    "rang": 4,
    "chefLieu": false,
-   "lat": -1.7333,
-   "lng": 12.9833,
-   "positionApprox": true,
+   "lat": -1.82573,
+   "lng": 13.01024,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -142,9 +142,9 @@
    "departement": "Djouori-Agnili",
    "rang": 5,
    "chefLieu": false,
-   "lat": -1.42,
-   "lng": 13.53,
-   "positionApprox": true,
+   "lat": -1.64575,
+   "lng": 13.86001,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -155,9 +155,9 @@
    "departement": "Ogooué-Létili",
    "rang": 6,
    "chefLieu": false,
-   "lat": -2.17,
-   "lng": 13.63,
-   "positionApprox": true,
+   "lat": -2.22669,
+   "lng": 13.61352,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -168,8 +168,8 @@
    "departement": "Plateaux",
    "rang": 7,
    "chefLieu": false,
-   "lat": -1.5833,
-   "lng": 14.2667,
+   "lat": -1.58465,
+   "lng": 14.26508,
    "positionApprox": false,
    "rues": false
   },
@@ -181,8 +181,8 @@
    "departement": "Lébombi-Léyou",
    "rang": 8,
    "chefLieu": false,
-   "lat": -1.5667,
-   "lng": 13.2,
+   "lat": -1.55476,
+   "lng": 13.2219,
    "positionApprox": false,
    "rues": false
   },
@@ -194,8 +194,8 @@
    "departement": "Lébombi-Léyou",
    "rang": 9,
    "chefLieu": false,
-   "lat": -1.4,
-   "lng": 13.15,
+   "lat": -1.38331,
+   "lng": 13.15651,
    "positionApprox": false,
    "rues": false
   },
@@ -207,9 +207,9 @@
    "departement": "Lékabi-Léwolo",
    "rang": 10,
    "chefLieu": false,
-   "lat": -1.05,
-   "lng": 13.9,
-   "positionApprox": true,
+   "lat": -1.49633,
+   "lng": 13.79224,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -220,8 +220,8 @@
    "departement": "Sébé-Brikolo",
    "rang": 11,
    "chefLieu": false,
-   "lat": -0.6556,
-   "lng": 13.6753,
+   "lat": -0.6532,
+   "lng": 13.67928,
    "positionApprox": false,
    "rues": false
   },
@@ -233,9 +233,9 @@
    "departement": "Djoué",
    "rang": 12,
    "chefLieu": false,
-   "lat": -0.93,
-   "lng": 14.33,
-   "positionApprox": true,
+   "lat": -0.75967,
+   "lng": 14.30572,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -246,8 +246,8 @@
    "departement": "Ogooué et des Lacs",
    "rang": 1,
    "chefLieu": true,
-   "lat": -0.7,
-   "lng": 10.2333,
+   "lat": -0.69426,
+   "lng": 10.22365,
    "positionApprox": false,
    "rues": false
   },
@@ -259,8 +259,8 @@
    "departement": "Abanga-Bigné",
    "rang": 2,
    "chefLieu": false,
-   "lat": -0.1833,
-   "lng": 10.7667,
+   "lat": -0.18381,
+   "lng": 10.76583,
    "positionApprox": false,
    "rues": false
   },
@@ -272,8 +272,8 @@
    "departement": "Douya-Onoye",
    "rang": 1,
    "chefLieu": true,
-   "lat": -1.8667,
-   "lng": 11.05,
+   "lat": -1.8627,
+   "lng": 11.05871,
    "positionApprox": false,
    "rues": false
   },
@@ -285,8 +285,8 @@
    "departement": "Tsamba-Magotsi",
    "rang": 2,
    "chefLieu": false,
-   "lat": -1.2167,
-   "lng": 10.5833,
+   "lat": -1.21647,
+   "lng": 10.59137,
    "positionApprox": false,
    "rues": false
   },
@@ -298,9 +298,9 @@
    "departement": "Mougalaba",
    "rang": 3,
    "chefLieu": false,
-   "lat": -2.0167,
-   "lng": 10.9,
-   "positionApprox": true,
+   "lat": -2.18851,
+   "lng": 10.66839,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -311,8 +311,8 @@
    "departement": "Louétsi-Wano",
    "rang": 4,
    "chefLieu": false,
-   "lat": -2.2,
-   "lng": 11.4833,
+   "lat": -2.21248,
+   "lng": 11.47056,
    "positionApprox": false,
    "rues": false
   },
@@ -324,9 +324,9 @@
    "departement": "Louétsi-Bibaka",
    "rang": 5,
    "chefLieu": false,
-   "lat": -2.1167,
-   "lng": 11.8,
-   "positionApprox": true,
+   "lat": -2.45523,
+   "lng": 12.16701,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -337,9 +337,9 @@
    "departement": "Ndolou",
    "rang": 6,
    "chefLieu": false,
-   "lat": -1.7,
-   "lng": 10.4,
-   "positionApprox": true,
+   "lat": -1.7058,
+   "lng": 10.38865,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -350,8 +350,8 @@
    "departement": "Boumi-Louétsi",
    "rang": 7,
    "chefLieu": false,
-   "lat": -1.9,
-   "lng": 11.9333,
+   "lat": -1.89612,
+   "lng": 11.90955,
    "positionApprox": false,
    "rues": false
   },
@@ -363,8 +363,8 @@
    "departement": "Ogoulou",
    "rang": 8,
    "chefLieu": false,
-   "lat": -1.6333,
-   "lng": 11.6,
+   "lat": -1.62516,
+   "lng": 11.60037,
    "positionApprox": false,
    "rues": false
   },
@@ -376,8 +376,8 @@
    "departement": "Dola",
    "rang": 9,
    "chefLieu": false,
-   "lat": -2.4,
-   "lng": 11.35,
+   "lat": -2.39628,
+   "lng": 11.35808,
    "positionApprox": false,
    "rues": false
   },
@@ -389,8 +389,8 @@
    "departement": "Mougoutsi",
    "rang": 1,
    "chefLieu": true,
-   "lat": -2.85,
-   "lng": 11.0333,
+   "lat": -2.9171,
+   "lng": 10.9956,
    "positionApprox": false,
    "rues": false
   },
@@ -402,9 +402,9 @@
    "departement": "Doutsila",
    "rang": 2,
    "chefLieu": false,
-   "lat": -2.95,
-   "lng": 11.28,
-   "positionApprox": true,
+   "lat": -2.82701,
+   "lng": 11.53,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -415,8 +415,8 @@
    "departement": "Basse-Banio",
    "rang": 3,
    "chefLieu": false,
-   "lat": -3.4333,
-   "lng": 10.65,
+   "lat": -3.43157,
+   "lng": 10.65457,
    "positionApprox": false,
    "rues": false
   },
@@ -428,9 +428,9 @@
    "departement": "Douigny",
    "rang": 4,
    "chefLieu": false,
-   "lat": -2.4333,
-   "lng": 10.9333,
-   "positionApprox": true,
+   "lat": -2.44517,
+   "lng": 10.92395,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -454,9 +454,9 @@
    "departement": "Haute-Banio",
    "rang": 6,
    "chefLieu": false,
-   "lat": -3.7833,
-   "lng": 11.1333,
-   "positionApprox": true,
+   "lat": -3.78401,
+   "lng": 11.17709,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -467,8 +467,8 @@
    "departement": "Ivindo",
    "rang": 1,
    "chefLieu": true,
-   "lat": 0.5667,
-   "lng": 12.8667,
+   "lat": 0.56191,
+   "lng": 12.8525,
    "positionApprox": false,
    "rues": false
   },
@@ -480,8 +480,8 @@
    "departement": "Lopé",
    "rang": 2,
    "chefLieu": false,
-   "lat": -0.1,
-   "lng": 11.9333,
+   "lat": -0.10157,
+   "lng": 11.94815,
    "positionApprox": false,
    "rues": false
   },
@@ -493,8 +493,8 @@
    "departement": "Zadié",
    "rang": 3,
    "chefLieu": false,
-   "lat": 1.0167,
-   "lng": 13.9333,
+   "lat": 1.01498,
+   "lng": 13.95646,
    "positionApprox": false,
    "rues": false
   },
@@ -506,9 +506,9 @@
    "departement": "Mvoung",
    "rang": 4,
    "chefLieu": false,
-   "lat": 0.3167,
-   "lng": 12.1667,
-   "positionApprox": true,
+   "lat": 0.30921,
+   "lng": 12.18358,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -519,8 +519,8 @@
    "departement": "Lolo-Bouenguidi",
    "rang": 1,
    "chefLieu": true,
-   "lat": -1.1333,
-   "lng": 12.4833,
+   "lat": -1.13411,
+   "lng": 12.4673,
    "positionApprox": false,
    "rues": false
   },
@@ -532,9 +532,9 @@
    "departement": "Offoué-Onoye",
    "rang": 2,
    "chefLieu": false,
-   "lat": -1.08,
-   "lng": 11.8,
-   "positionApprox": true,
+   "lat": -1.21999,
+   "lng": 11.82152,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -545,8 +545,8 @@
    "departement": "Mulundu",
    "rang": 3,
    "chefLieu": false,
-   "lat": -0.8167,
-   "lng": 12.7167,
+   "lat": -0.81044,
+   "lng": 12.73038,
    "positionApprox": false,
    "rues": false
   },
@@ -558,9 +558,9 @@
    "departement": "Lombo-Bouenguidi",
    "rang": 4,
    "chefLieu": false,
-   "lat": -1.38,
-   "lng": 12.62,
-   "positionApprox": true,
+   "lat": -1.67144,
+   "lng": 12.62965,
+   "positionApprox": false,
    "rues": false
   },
   {
@@ -571,8 +571,8 @@
    "departement": "Bendjé",
    "rang": 1,
    "chefLieu": true,
-   "lat": -0.7167,
-   "lng": 8.7833,
+   "lat": -0.7152,
+   "lng": 8.77879,
    "positionApprox": false,
    "rues": false
   },
@@ -584,8 +584,8 @@
    "departement": "Ndougou",
    "rang": 2,
    "chefLieu": false,
-   "lat": -2.65,
-   "lng": 10.0,
+   "lat": -2.72013,
+   "lng": 10.01894,
    "positionApprox": false,
    "rues": false
   },
@@ -597,8 +597,8 @@
    "departement": "Etimboué",
    "rang": 3,
    "chefLieu": false,
-   "lat": -1.5667,
-   "lng": 9.25,
+   "lat": -1.57443,
+   "lng": 9.2606,
    "positionApprox": false,
    "rues": false
   },
@@ -610,8 +610,8 @@
    "departement": "Woleu",
    "rang": 1,
    "chefLieu": true,
-   "lat": 1.6,
-   "lng": 11.5833,
+   "lat": 1.59979,
+   "lng": 11.5751,
    "positionApprox": false,
    "rues": false
   },
@@ -623,8 +623,8 @@
    "departement": "Ntem",
    "rang": 2,
    "chefLieu": false,
-   "lat": 2.0833,
-   "lng": 11.5,
+   "lat": 2.07864,
+   "lng": 11.49444,
    "positionApprox": false,
    "rues": false
   },
@@ -636,8 +636,8 @@
    "departement": "Haut-Komo",
    "rang": 3,
    "chefLieu": false,
-   "lat": 0.95,
-   "lng": 10.7833,
+   "lat": 1.01805,
+   "lng": 10.79617,
    "positionApprox": false,
    "rues": false
   },
@@ -649,8 +649,8 @@
    "departement": "Haut-Ntem",
    "rang": 4,
    "chefLieu": false,
-   "lat": 2.15,
-   "lng": 12.1333,
+   "lat": 2.15226,
+   "lng": 12.13322,
    "positionApprox": false,
    "rues": false
   },
@@ -662,8 +662,8 @@
    "departement": "Okano",
    "rang": 5,
    "chefLieu": false,
-   "lat": 0.7833,
-   "lng": 11.55,
+   "lat": 0.7826,
+   "lng": 11.54859,
    "positionApprox": false,
    "rues": false
   }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sédix+</title>
-<meta name="description" content="Votre adresse, vos commandes dans les boutiques et vos livraisons, à Libreville.">
+<meta name="description" content="Sédix+ : l'adresse postale de votre maison au Gabon, et une attestation d'adresse vérifiable.">
 <meta name="theme-color" content="#0F3D2B">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icone-192.png">
@@ -702,6 +702,11 @@ details.more[open] summary{margin-bottom:8px}
 .attest.officiel .at-auth{margin-top:10px;padding:8px 14px}.attest.officiel .at-tri{margin-top:10px}.attest.officiel .qrw{padding:8px}
 .attest.officiel .tampon{width:84px;height:84px}.attest.officiel .at-pied{margin-top:8px}
 .a4-wrap{position:fixed;left:-10000px;top:0;width:794px;z-index:-1}
+.att-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 14px}
+.att-actions .btn{min-height:48px}
+.apercu-a4{position:relative;width:100%;overflow:hidden;border-radius:6px;background:#e9e6de;box-shadow:0 1px 0 #ddd8cc,0 8px 24px rgba(15,61,43,.10)}
+.apercu-page{width:794px;transform-origin:0 0;position:absolute;left:0;top:0}
+.apercu-page .attest{box-shadow:none;border-radius:0}
 .attest.a4{width:794px;height:1123px;max-width:none;box-shadow:none;border-radius:0;padding:64px 60px 45px;font-size:13.3px;box-sizing:border-box;display:flex;flex-direction:column;margin:0;overflow:hidden}
 .attest.a4 .at-pied{margin-top:auto}.attest.a4 .corps{grid-template-columns:1fr 150px}
 .att-vide{text-align:center;align-items:center}.att-vide .adr4{text-align:left;width:100%}.att-vide .ico.m .ms{font-size:40px;width:40px}.att-vide .ico.m{width:44px;height:44px}
@@ -748,6 +753,7 @@ details.more[open] summary{margin-bottom:8px}
   .attest{page:attest}
   .attest{max-width:none;box-shadow:none;border-radius:0;padding:17mm 16mm 12mm;font-size:10pt;width:210mm;height:296mm;box-sizing:border-box;display:flex;flex-direction:column;margin:0;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
   .attest~*{display:none!important}
+  .apercu-a4{height:auto!important;box-shadow:none;background:none;overflow:visible}.apercu-page{transform:none!important;position:static}
   .screen:not([hidden]) > .container{width:210mm!important;max-width:none!important}
   html,body{margin:0!important;padding:0!important}
   .container{padding:0!important;margin:0!important}
@@ -822,7 +828,6 @@ details.more[open] summary{margin-bottom:8px}
       </div>
       <p class="err" id="phoneErr" hidden></p>
       <button class="btn btn-primary" type="submit" id="phoneBtn">Continuer</button>
-      <p class="hint" style="text-align:center">Votre numéro n'est jamais affiché publiquement.</p>
       <p class="legal-link">En continuant, vous acceptez les <a href="#/cgu">conditions d'utilisation</a> et la <a href="#/confidentialite">politique de confidentialité</a>.</p>
     </form>
     <p class="switch" id="authSwitch"></p>
@@ -926,15 +931,15 @@ details.more[open] summary{margin-bottom:8px}
     <div class="steps"><i class="on"></i><i></i></div>
     <div class="stack">
       <div><h1>Où est votre maison ?</h1><p class="muted">Placez-vous dehors, devant votre portail ou votre porte.</p></div>
-      <button class="btn btn-primary" id="locate">
+      <button class="btn btn-secondary" id="locate">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
-        Je suis devant chez moi</button>
+        Me localiser</button>
       <p class="status" id="status" hidden><b></b><span id="statusTxt"></span></p>
       <div class="map" id="posMap" aria-label="Carte. Touchez la carte ou faites glisser le repère sur votre maison."></div>
-      <p class="hint">Le repère doit être sur votre portail ou votre porte d'entrée. Pas au bon endroit ? Faites-le glisser, ou touchez la carte.</p>
+      <p class="hint">Faites glisser le repère sur votre portail si besoin.</p>
       <div class="pos-apercu" id="posApercu" hidden></div>
       <p class="err" id="locErr" hidden></p>
-      <button class="btn btn-primary" id="toInfos" disabled>C'est bien ma maison</button>
+      <button class="btn btn-primary" id="toInfos" disabled>Valider cette position</button>
     </div>
   </div>
 </section>
@@ -945,12 +950,12 @@ details.more[open] summary{margin-bottom:8px}
     <div class="topbar"><a class="iconbtn" href="#/adresse/position" aria-label="Retour"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><span class="muted small">Étape 2 sur 2</span></div>
     <div class="steps"><i class="on"></i><i class="on"></i></div>
     <form class="stack" id="infosForm">
-      <div><h1>Un petit mot pour vous trouver</h1><p class="muted">Facultatif, mais très utile pour un livreur.</p></div>
-      <div class="field"><label for="quartier">Quartier <span class="opt">(conseillé)</span></label>
+      <div><h1>Informations complémentaires</h1><p class="muted">Facultatives.</p></div>
+      <div class="field"><label for="quartier">Quartier</label>
         <input id="quartier" maxlength="40" list="quartiersList" placeholder="Ex. : Louis, Nzeng-Ayong, Akébé" autocomplete="off">
         <datalist id="quartiersList"></datalist>
         <div class="chips" id="quartierChips" style="margin-top:8px"></div>
-        <p class="hint" style="margin-top:6px">Il aide à se repérer. Il ne fait pas partie de l'adresse postale.</p></div>
+</div>
       <div class="field"><label for="landmark">Repère proche <span class="opt">(facultatif)</span></label>
         <input id="landmark" maxlength="80" placeholder="Ex. : école, église, pharmacie"></div>
       <div class="field"><label for="desc">Comment reconnaître la maison <span class="opt">(facultatif)</span></label>
@@ -981,7 +986,7 @@ details.more[open] summary{margin-bottom:8px}
         <button class="clear" id="sClear" type="button" aria-label="Effacer" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="qchips" id="qChips"></div>
-      <p class="hint" id="sHint" style="margin:10px 4px 0">Un lieu, une adresse reçue ou un code postal (ex. : 11000).</p>
+      <p class="hint" id="sHint" hidden></p>
       <div id="sResults" role="listbox" aria-label="Suggestions"></div>
     </div>
     <div id="sFiche" hidden>
@@ -1101,9 +1106,9 @@ details.more[open] summary{margin-bottom:8px}
     <p class="section-label">Informations</p>
     <div class="list">
       <div class="item"><span class="ico m" aria-hidden="true"><span class="ms">privacy_tip</span></span>
-        <span class="tx"><strong>Vie privée</strong><small>Aucun nom demandé. Votre numéro n'est jamais affiché publiquement.</small></span></div>
+        <span class="tx"><strong>Vie privée</strong><small>Aucun nom demandé.</small></span></div>
       <div class="item"><span class="ico m" aria-hidden="true"><span class="ms">info</span></span>
-        <span class="tx"><strong>Adresse proposée par Sédix</strong><small>Codes postaux et numéros proposés, en attente de validation par les autorités. Cartes et rues : © OpenStreetMap.</small></span></div>
+        <span class="tx"><strong>Adresse proposée par Sédix</strong><small>En attente de validation par les autorités. Cartes © OpenStreetMap.</small></span></div>
       <a class="item" href="#/cgu"><span class="ico m" aria-hidden="true"><span class="ms">article</span></span>
         <span class="tx"><strong>Conditions d'utilisation</strong></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
       <a class="item" href="#/confidentialite"><span class="ico m" aria-hidden="true"><span class="ms">policy</span></span>
@@ -1144,6 +1149,7 @@ details.more[open] summary{margin-bottom:8px}
    ========================================================= */
 const CONFIG = {
   SERVICE_WHATSAPP: "",              // numéro WhatsApp de Sédix+, ex. "24177123456" (vide = mode test)
+  VERIF_NUMERO: false,   // false : pas de confirmation du numéro (en attendant le vrai code WhatsApp via Twilio + Supabase)
   COUNTRY_CODE: "241",
   CITY: "Libreville",
   DEFAULT_CENTER: [0.4162, 9.4673],  // centre de Libreville
@@ -1344,6 +1350,7 @@ function render(){
   if (!s && !PUBLIC.includes(route) && !OPEN.includes(route)) return nav("/");
   if (s && u?.verified && PUBLIC.includes(route)) return nav("/app");
   if (s && ROUTES_OFF.includes(route)) return nav("/app");
+  if (s && u && !u.verified && !CONFIG.VERIF_NUMERO){ u.verified = true; delete u.code; db.save(u); }
   if (s && u && !u.verified && route !== "/verification" && !PUBLIC.includes(route) && !OPEN.includes(route)) return nav("/verification");
   if (s && u?.verified && !OPEN.includes(route) && typeof needLock === "function" && needLock()) showLock();
   $("aideSheet")?.remove(); $("fSheet")?.remove();
@@ -1410,6 +1417,7 @@ $("phoneForm").addEventListener("submit", e => {
   const phone = CONFIG.COUNTRY_CODE + d;
   db.login(phone);
   const u = db.user(phone);
+  if (!u.verified && !CONFIG.VERIF_NUMERO){ u.verified = true; delete u.code; db.save(u); }   // étape de confirmation désactivée pour l'instant
   if (!u.verified){ u.code = String(Math.floor(1000 + Math.random() * 9000)); db.save(u); }
   nav(u.verified ? "/app" : "/verification");
 });
@@ -1417,6 +1425,7 @@ $("phoneForm").addEventListener("submit", e => {
 /* ---- Vérification (validation inversée : le code part du téléphone de l'utilisateur) ---- */
 VIEWS["/verification"] = () => {
   const u = db.user(); if (!u) return nav("/");
+  if (!CONFIG.VERIF_NUMERO) return nav("/app");
   if (!u.code){ u.code = String(Math.floor(1000 + Math.random() * 9000)); db.save(u); }
   $("verifPhone").textContent = fmtPhone(u.phone);
   $("codeBoxes").innerHTML = [...u.code].map(c => `<span>${c}</span>`).join("");
@@ -1568,7 +1577,8 @@ VIEWS["/adresse"] = async () => {
   const o = x.o, meta = [];
   if (o?.methode === "metrique"){
     meta.push(`<div><span>Numéro :</span> ${o.numero}, côté ${o.numero % 2 ? "gauche (impair)" : "droit (pair)"}, à ${o.numero} m du début de la rue</div>`);
-    if (o.rueProvisoire) meta.push(`<div><span>Rue :</span> sans nom officiel connu, code provisoire</div>`);
+    if (o.rueProvisoire) meta.push(`<div><span>Rue :</span> sans nom officiel, code provisoire</div>`);
+    if (o.nomPropose) meta.push(`<div><span>Nom proposé :</span> ${esc(o.nomPropose)} <em class="muted">(non officiel)</em></div>`);
   } else if (o) meta.push(`<div><span>Rue :</span> aucune rue cartographiée devant la maison, le code Sédix sert de numéro</div>`);
   if (a.quartier && a.quartier !== x.quartier) meta.push(`<div><span>On dit aussi :</span> ${esc(a.quartier)}</div>`);
   if (a.landmark) meta.push(`<div><span>Repère :</span> ${esc(a.landmark)}</div>`);
@@ -1582,11 +1592,12 @@ VIEWS["/adresse"] = async () => {
   $("aRelais").textContent = a.relais ? `${a.relais.nom}${a.relais.quartier ? " · " + a.relais.quartier : ""}` : "Pas encore choisi";
   $("aRegister").removeAttribute("target"); $("aRegister").href = "#/attestation";
   $("aRegisterT").textContent = att ? "Inscrite au registre des adresses" : "Inscrire au registre des adresses";
-  $("aRegisterTxt").textContent = att ? `N° ${att.numero} · le ${fmtJour(att.le)}` : (sb.ok() ? "Pour obtenir un numéro d'attestation" : "Service pas encore connecté (mode test)");
+  $("aRegister").hidden = true;   // inscription automatique : plus d'étape à part
+  $("aRegisterTxt").textContent = att ? `N° ${att.numero} · le ${fmtJour(att.le)}` : (sb.ok() ? "Pour obtenir un numéro d'attestation" : "Bientôt disponible");
   $("aRegister").onclick = async e => {
     e.preventDefault(); if (att) return nav("/attestation");
     $("aRegisterTxt").textContent = "Inscription…";
-    try { await enregistrerAdresse(); toast(sb.ok() ? "Adresse inscrite au registre" : "Mode test : adresse gardée sur ce téléphone"); nav("/attestation"); }
+    try { await enregistrerAdresse(); toast(sb.ok() ? "Adresse inscrite au registre" : "Adresse enregistrée"); nav("/attestation"); }
     catch(err){ toast(err.message || "Inscription impossible"); VIEWS["/adresse"](); }
   };
 };
@@ -1691,6 +1702,12 @@ $("infosForm").addEventListener("submit", async e => {
       created: prev.created || new Date().toISOString(), updated: new Date().toISOString() };
   });
   draft.lat = draft.lng = null; draft.acc = draft.source = null;
+  // Inscription automatique au registre (numéro d'attestation), sans étape en plus pour l'habitant.
+  if (sb.ok() && !db.user().adresse.attestation){
+    const b = e.submitter || $("infosForm").querySelector("button[type=submit]"); if (b){ b.disabled = true; b.innerHTML = `<span class="spin"></span> Enregistrement…`; }
+    try { await enregistrerAdresse(); } catch(err){ console.warn("Inscription au registre :", err?.message); }
+    if (b){ b.disabled = false; b.textContent = "Enregistrer mon adresse"; }
+  }
   toast("Votre adresse est enregistrée"); nav("/app");
 });
 
@@ -2115,7 +2132,7 @@ VIEWS["/compte"] = async () => {
     $("cMoiLbl").textContent = "Mon adresse";
     $("cMoi").innerHTML = (a
         ? item("#/adresse", "pin", "g", "Mon adresse", esc(x.lignes.join(" · ")))
-          + item("#/attestation", "file", att?.numero && !att.local ? "g" : "y", "Mon attestation", att?.numero && !att.local ? "Inscrite au registre · N° " + esc(att.numero) : "Pas encore inscrite au registre")
+          + item("#/attestation", "file", att?.numero && !att.local ? "g" : "y", "Mon attestation", att?.numero && !att.local ? "Inscrite au registre · N° " + esc(att.numero) : "En cours de préparation")
           + item("#/adresse/position", "posit", "n", "Modifier ma position", "Si l'épingle n'est pas sur votre portail")
         : item("#/adresse/position", "pin", "g", "Créer mon adresse", "Une minute, devant votre portail"))
       + item("#/verifier", "shield", "n", "Vérifier une attestation", "Avec son numéro ou son QR code");
@@ -3442,24 +3459,25 @@ VIEWS["/attestation"] = async () => {
     show(`${topbar("Attestation d'adresse", retour)}
       <div class="card stack att-vide">
         <span class="ico m" aria-hidden="true"><span class="ms">description</span></span>
-        <h2>Obtenez votre attestation</h2>
+        <h2>Votre attestation</h2>
         <div class="adr4">${cadreHtml(x)}</div>
-        <p class="muted small">${sb.ok() ? "Inscrivez cette adresse au registre Sédix : c'est gratuit. Vous recevez un numéro d'attestation, un QR code et un code de contrôle, vérifiables par tous." : "Le registre Sédix n'est pas encore connecté : l'attestation sera disponible dès sa mise en ligne."}</p>
-        ${sb.ok() ? `<button class="btn btn-primary" type="button" id="attReg">${svg("check", 18)}Inscrire mon adresse</button>` : ""}
+        <p class="muted small">${sb.ok() ? "Elle est en cours de préparation. Si elle n'apparaît pas, vérifiez votre connexion internet puis réessayez." : "Elle sera disponible prochainement."}</p>
+        ${sb.ok() ? `<button class="btn btn-primary" type="button" id="attReg">Réessayer</button>` : ""}
       </div>`);
     if ($("attReg")) $("attReg").onclick = async () => {
       $("attReg").disabled = true;
-      try { await enregistrerAdresse(); toast("Adresse inscrite au registre"); VIEWS["/attestation"](); }
+      try { await enregistrerAdresse(); VIEWS["/attestation"](); }
       catch(err){ toast(err.message || "Inscription impossible"); $("attReg").disabled = false; }
     };
     return;
   }
   show(`<div class="noprint">${topbar("Attestation d'adresse", retour)}</div>
-    ${false ? `<div class="card noprint stack" style="margin-bottom:14px">
-        <p class="small"><strong>${sb.ok() ? "Pas encore inscrite au registre." : "Mode test : le registre n'est pas encore connecté."}</strong>
-        ${sb.ok() ? "Inscrivez l'adresse pour obtenir un numéro d'attestation vérifiable." : "L'attestation porte la mention « brouillon » tant que le serveur Sédix n'est pas en place."}</p>
-        ${sb.ok() ? `<button class="btn btn-primary" type="button" id="attReg">${svg("check", 18)}Inscrire et obtenir mon numéro</button>` : ""}</div>` : ""}
-    <article class="attest${au ? " officiel" : ""}" aria-label="Attestation d'adresse">
+    <div class="noprint att-actions">
+      <button class="btn btn-primary" type="button" id="pdfBtn">${svg("dl", 18)}Télécharger</button>
+      <button class="btn btn-secondary" type="button" id="shareBtn">${svg("share", 18)}Partager</button>
+    </div>
+    <div class="apercu-a4" id="apercuA4"><div class="apercu-page" id="apercuPage">
+    <article class="attest a4${au ? " officiel" : ""}" aria-label="Attestation d'adresse">
       ${fondAttestation(att && !att.local ? att.numero : a.code)}
       ${brouillon ? `<div class="filigrane" aria-hidden="true"><span>BROUILLON · NON INSCRITE</span></div>` : ""}
       ${au ? enteteOfficiel(au) : ""}
@@ -3476,7 +3494,8 @@ VIEWS["/attestation"] = async () => {
         <table>
           ${ligne("Code postal", o?.codePostal ? `<b>${o.codePostal}</b> · commune ${/^[AEIOUÉ]/i.test(o.commune || "") ? "d'" : "de "}${esc(o.commune)}${prov ? ", province de l'" + prov : ""}` : "")}
           ${ligne("Quartier", o?.quartier || a.quartier ? esc(o?.quartier || a.quartier) : "")}
-          ${ligne("Rue", o?.methode === "metrique" ? esc(o.rue) + (o.rueProvisoire ? " (code provisoire, en attente d'un nom officiel)" : "") : "")}
+          ${ligne("Rue", o?.methode === "metrique" ? esc(o.rue) + (o.rueProvisoire ? " (code provisoire)" : "") : "")}
+          ${ligne("Nom proposé", o?.methode === "metrique" && o.nomPropose ? `${esc(o.nomPropose)} · proposé par Sédix, en attente de validation par la mairie` : "")}
           ${ligne("Numéro", o?.methode === "metrique" ? `${o.numero}${o.suffixe ? " " + o.suffixe : ""} · côté ${o.numero % 2 ? "gauche" : "droit"}, à ${o.numero} m du début de la rue` : "")}
           ${ligne("Coordonnées GPS", `${a.lat.toFixed(6)}, ${a.lng.toFixed(6)}${a.source === "gps" && a.precision ? ` (à ${a.precision} m près)` : a.source === "carte" ? " (placées sur la carte)" : ""}`)}
           ${ligne("Plus Code", a.code)}
@@ -3494,15 +3513,16 @@ VIEWS["/attestation"] = async () => {
         <p class="mention">${au ? `Attestation officielle délivrée par ${esc(au.nom)}${au.convention ? " (" + esc(au.convention) + ")" : ""}, avec Sédix comme opérateur technique. Elle atteste l'adresse d'un lieu et ne mentionne aucune personne. Seule la vérification en ligne fait foi.` : `Document délivré par Sédix, service privé d'adressage numérique. Il atteste l'adresse d'un lieu, identifié par la position de son entrée ; il ne mentionne aucune personne et ne prouve pas l'identité de l'occupant. Les numéros et codes postaux sont une proposition de Sédix, en attente de validation par les autorités : ce document n'est pas un acte administratif. Seule la vérification en ligne fait foi.`}</p>
         ${tamponSedix(!brouillon, att && !att.local ? new Date(att.le).toLocaleDateString("fr-FR") : "")}
       </div>
-    </article>
-    <div class="noprint stack" style="margin-top:16px">
-      <button class="btn btn-primary" type="button" id="pdfBtn">${svg("dl", 18)}Télécharger en PDF</button>
-      <button class="btn btn-secondary" type="button" id="shareBtn">${svg("share", 18)}Partager</button>
-    </div>`);
+    </article></div></div>
+    <p class="noprint muted small" style="text-align:center;margin-top:10px">N° ${esc(att.numero)} · vérifiable par QR code</p>`);
+  ajusterApercu(); window.onresize = () => { if ($("apercuPage")) ajusterApercu(); };
   const nomPdf = `Attestation ${att.numero}.pdf`;
+  // Le PDF est préparé en arrière-plan dès l'ouverture : le téléchargement est alors immédiat.
+  let pdfPret = null;
+  const pdfAttestation = () => (pdfPret || (pdfPret = attestationPdf(nomPdf))).catch(e => { pdfPret = null; throw e; });
   $("pdfBtn").onclick = async () => {
     const b = $("pdfBtn"); b.disabled = true; const t = b.innerHTML; b.innerHTML = `<span class="spin"></span> Préparation du PDF…`;
-    try { const f = await attestationPdf(nomPdf); const u = URL.createObjectURL(f);
+    try { const f = await pdfAttestation(); const u = URL.createObjectURL(f);
       const l = document.createElement("a"); l.href = u; l.download = nomPdf; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
       toast("PDF téléchargé"); }
     catch(e){ toast("Le PDF n'a pas pu être créé. Réessayez."); }
@@ -3512,7 +3532,7 @@ VIEWS["/attestation"] = async () => {
     const texte = `Mon attestation d'adresse Sédix n° ${att.numero}\n${x.lignes.join("\n")}\nVérifier : ${lienVerif}`;
     const b = $("shareBtn"); b.disabled = true;
     try {
-      const f = await attestationPdf(nomPdf);
+      const f = await pdfAttestation();
       if (navigator.canShare?.({ files: [f] })) await navigator.share({ files: [f], title: "Attestation d'adresse", text: texte });
       else if (navigator.share) await navigator.share({ title: "Attestation d'adresse", text: texte });
       else window.open(waShare(texte), "_blank", "noopener");
@@ -3521,11 +3541,12 @@ VIEWS["/attestation"] = async () => {
   };
   if ($("attReg")) $("attReg").onclick = async () => {
     $("attReg").disabled = true;
-    try { await enregistrerAdresse(); toast("Adresse inscrite au registre"); VIEWS["/attestation"](); }
+    try { await enregistrerAdresse(); VIEWS["/attestation"](); }
     catch(err){ toast(err.message || "Inscription impossible"); $("attReg").disabled = false; }
   };
-  if (!brouillon) codeControle(att.numero, o?.codePostal, att.le).then(c => { if ($("attCode")) $("attCode").textContent = c || "—"; });
+  const codeP = brouillon ? Promise.resolve() : codeControle(att.numero, o?.codePostal, att.le).then(c => { if ($("attCode")) $("attCode").textContent = c || "—"; });
   try { $("qrBox").innerHTML = (await qrSvg(lienVerif || mapsUrl(a.lat, a.lng))) + `<p>${lienVerif ? "<b>Scannez pour vérifier</b>" : "Itinéraire vers le lieu"}</p>`; } catch(e){ $("qrBox").innerHTML = `<p>${lienVerif ? "Vérification : Sédix+ › Vérifier une attestation" : ""}</p>`; }
+  if (!brouillon) codeP.then(() => new Promise(r => setTimeout(r, 400))).then(() => { if ($("apercuPage")) pdfAttestation().catch(() => {}); });
 };
 
 /* ---- Version officielle de l'attestation (après convention avec l'administration) ----
@@ -3558,6 +3579,13 @@ function visaOfficiel(au, r){
     <div class="sc">${imgOff(au.cachet, "cachet", "Cachet")}${imgOff(au.signature, "signat", "Signature")}</div></div>`;
 }
 
+// Aperçu : la page A4 (794 × 1123 px) réduite à la largeur de l'écran, comme une visionneuse de PDF.
+function ajusterApercu(){
+  const box = $("apercuA4"), pg = $("apercuPage"); if (!box || !pg) return;
+  const k = Math.min(1, box.clientWidth / 794);
+  pg.style.transform = `scale(${k})`; box.style.height = Math.ceil(1123 * k) + "px";
+}
+
 /* ---- Attestation en PDF (A4, une page), sans passer par l'impression ----
    Bibliothèques locales (dossier vendor/), chargées seulement au premier clic. */
 const chargerScript = src => new Promise((ok, ko) => { if (document.querySelector(`script[data-src="${src}"]`)) return ok();
@@ -3565,7 +3593,7 @@ const chargerScript = src => new Promise((ok, ko) => { if (document.querySelecto
 async function attestationPdf(nom){
   await Promise.all([chargerScript("vendor/html-to-image.js"), chargerScript("vendor/pdf-lib.min.js")]);
   const src = document.querySelector(".attest"), wrap = document.createElement("div");
-  wrap.className = "a4-wrap"; const clone = src.cloneNode(true); clone.classList.add("a4"); wrap.appendChild(clone); document.body.appendChild(wrap);
+  wrap.className = "a4-wrap"; const clone = src.cloneNode(true); clone.classList.add("a4"); clone.style.transform = "none"; wrap.appendChild(clone); document.body.appendChild(wrap);
   try {
     await new Promise(r => setTimeout(r, 60));
     const opt = { width: 794, height: 1123, pixelRatio: 2.4, quality: .93, backgroundColor: "#FFFEFA" };
@@ -3654,7 +3682,7 @@ VIEWS["/verifier"] = async () => {
   try {
     const r = (await sb.rpc("adr_verifier", { p_attestation: n }))[0];
     if (!r){ box.innerHTML = `<div class="card verif-ko"><strong>Aucune attestation ne porte ce numéro.</strong><p class="small muted">Vérifiez le numéro. Un document sans inscription au registre n'est pas une attestation Sédix.</p></div>`; return; }
-    const l2 = r.methode === "metrique" ? `${r.numero}${r.suffixe ? " " + r.suffixe : ""} ${r.rue}` : "Code Sédix (sans rue cartographiée)";
+    const l2 = r.methode === "metrique" ? `${r.numero}${r.suffixe ? " " + r.suffixe : ""} ${window.Adressage ? Adressage.joliNom(r.rue) : r.rue}` : "Code Sédix (sans rue cartographiée)";
     const STATUT = { proposee: "Adresse proposée, en attente de validation officielle", validee: "Adresse vérifiée sur le terrain par Sédix", officielle: "Adresse reconnue officiellement" };
     const auV = r.statut === "officielle" ? await autoritePour(r.code_postal) : null;
     box.innerHTML = `<div class="card verif-ok stack"><p class="row" style="gap:8px">${svg("check", 20)}<strong>${auV ? "Attestation officielle authentique" : "Attestation authentique"}</strong></p>
@@ -3729,7 +3757,7 @@ VIEWS["/admin"] = () => {
       <button class="btn btn-primary" id="regCsv" type="button" style="margin-top:14px" ${s.registre.length ? "" : "disabled"}>${svg("file", 18)}Exporter le registre (CSV)</button>
       <p class="hint" style="margin-top:8px">Sans numéro de téléphone. À remettre seulement à un partenaire officiel, dans le cadre d'une convention.</p>`;
   }
-  show(`${topbar("Espace Sédix+", "/compte")}${TEST() ? `<p class="note" style="margin-bottom:12px">Mode test : tout le monde voit cet espace. En ligne, réservez-le aux numéros de CONFIG.ADMINS.</p>` : ""}${seg}${body}
+  show(`${topbar("Espace Sédix+", "/compte")}${false ? `` : ""}${seg}${body}
     ${TEST() && ON("boutiques") ? `<p class="section-label">Données de test</p><div class="grid2"><button class="btn btn-secondary btn-sm" id="tsDemo" type="button">Magasins d'exemple</button><button class="btn btn-outline btn-sm" id="tsWipe" type="button">Tout effacer</button></div>` : ""}`);
   const refresh = () => VIEWS["/admin"]();
   on("[data-ok]", el => { const id = el.dataset.ok;
@@ -4083,7 +4111,7 @@ VIEWS["/securite"] = () => {
       <a class="item" href="#/securite" data-act="dl">${icoHtml("dl")}<span class="tx"><strong>Télécharger mes données</strong><small>${ON("boutiques") ? "Adresse, favoris et commandes, dans un fichier" : "Votre adresse et votre attestation, dans un fichier"}</small></span>${CHEV}</a>
       <a class="item" href="#/securite?f=del">${icoHtml("trash")}<span class="tx"><strong>Supprimer mon compte</strong><small>${ON("boutiques") ? "Efface votre adresse, vos favoris et vos espaces" : "Efface votre adresse et votre compte"}</small></span>${CHEV}</a>
     </div>
-    <p class="hint" style="margin:10px 4px 0">${TEST() ? "Version de démonstration : vos données sont seulement sur ce téléphone." : "Vos données sont gardées sur ce téléphone et envoyées à Sédix+ seulement quand vous le choisissez."} <a class="link" href="#/confidentialite">Politique de confidentialité</a></p>`);
+    <p class="hint" style="margin:10px 4px 0"><a class="link" href="#/confidentialite">Politique de confidentialité</a></p>`);
   on("[data-act=dl]", (el, e) => { e.preventDefault(); exporterDonnees(); });
   const z = $("secForm");
   if (f === "pin"){
@@ -4191,7 +4219,7 @@ const AIDE = [
     : [["file", "b", "Obtenez votre attestation", "Inscrivez votre adresse au registre Sédix et imprimez une attestation vérifiable par QR code."]])
 ];
 function aideDemarrage(){
-  const u = db.user(); if (!u || u.aideVue || $("aideSheet")) return;
+  const u = db.user(); if (!u || u.aideVue || $("aideSheet") || !ON("boutiques")) return;   // mode adresse seule : pas de fenêtre d'accueil
   db.update(x => x.aideVue = true);
   let k = 0;
   document.body.insertAdjacentHTML("beforeend", `<div class="about-sheet" id="aideSheet" role="dialog" aria-modal="true" aria-labelledby="aideT"><div class="sheet stack" style="text-align:center" id="aideBody"></div></div>`);
@@ -4236,7 +4264,7 @@ const LEGAL = {
       : `<li><b>Votre numéro WhatsApp</b> : seulement pour votre compte.</li><li><b>La position de l'entrée de votre maison</b> : pour calculer votre adresse, avec la précision du GPS. Les repères et la description sont facultatifs.</li><li><b>Vos messages</b> : quand vous proposez un nom de rue ou signalez une erreur, le message part sur WhatsApp avec votre adresse, pour que l'équipe Sédix puisse corriger.</li>`}</ul>
     <h3>Le registre des adresses</h3><p>Vous pouvez choisir d'y inscrire votre adresse, pour aider les mairies et les secours. Le registre ne contient aucun nom ni numéro de téléphone. Il n'est remis qu'à des partenaires officiels, avec une convention écrite.</p>
     <h3>Vos droits</h3><p>Vous pouvez télécharger vos données, les corriger, changer de numéro ou supprimer votre compte depuis Compte › Sécurité et données.${B ? " Les magasins gardent la trace de leurs ventes, sans votre numéro ni votre adresse détaillée." : ""} Ces droits s'exercent selon la loi gabonaise sur la protection des données personnelles.</p>
-    <h3>Conservation et sécurité</h3><p>${TEST() ? "Dans cette version de démonstration, vos données restent sur votre téléphone." : "Vos données sont stockées chez notre hébergeur, protégées par des règles d'accès : chacun ne voit que ce qui le concerne."} Le code PIN est enregistré sous une forme brouillée, jamais en clair.</p>
+    <h3>Conservation et sécurité</h3><p>${sb.ok() ? "Vos données sont stockées chez notre hébergeur, protégées par des règles d'accès : chacun ne voit que ce qui le concerne." : "Vos données restent sur votre téléphone."} Le code PIN est enregistré sous une forme brouillée, jamais en clair.</p>
     <h3>Contact</h3><p>Pour toute demande sur vos données, écrivez à Sédix+ sur WhatsApp.</p>
     <p class="muted small">Version du ${fmtJour(B ? "2026-12-08" : "2026-12-12")}.</p>`]; }
 };
@@ -4271,9 +4299,14 @@ function calculerOfficielle(lat, lng){
   return { ...o, version: Adressage.info().version || "" };
 }
 // Calcule (ou recalcule après une mise à jour des données) l'adresse postale d'une adresse déjà créée.
+let inscriptionTentee = false;
 async function assurerOfficielle(){
   const a = db.user()?.adresse; if (!a) return;
   if (!(await adrCharger())) return;
+  if (!a.attestation && sb.ok() && !inscriptionTentee){       // inscription automatique (une tentative par ouverture)
+    inscriptionTentee = true;
+    try { await enregistrerAdresse(); return; } catch(e){ console.warn("Inscription au registre :", e?.message); }
+  }
   if (a.attestation && !a.attestation.local){                        // inscrite : le registre fait foi (numéro figé)
     if (a.officielle?.codePostal && !/000$/.test(a.officielle.codePostal) && sb.ok()){   // ancien code de quartier : on relit le registre
       try { const r = (await sb.rpc("adr_verifier", { p_attestation: a.attestation.numero }))[0];
@@ -4334,8 +4367,10 @@ async function enregistrerAdresse(){
   db.update(u => {
     const o = u.adresse.officielle || {};
     // Le registre fait foi : on reprend son calcul.
-    u.adresse.officielle = { ...o, methode: r.methode, numero: r.numero, suffixe: r.suffixe || "", rue: r.rue, quartier: r.quartier || "", codePostal: r.code_postal || o.codePostal || "", commune: r.commune || o.commune || "",
-      rueProvisoire: r.methode === "metrique" ? !!(o.rueProvisoire && o.rue === r.rue) : false };
+    const rueReg = r.rue ? Adressage.joliNom(r.rue) : r.rue;
+    u.adresse.officielle = { ...o, methode: r.methode, numero: r.numero, suffixe: r.suffixe || "", rue: o.rue && rueReg && o.rue.startsWith(rueReg) ? o.rue : rueReg, quartier: r.quartier || "", codePostal: r.code_postal || o.codePostal || "", commune: r.commune || o.commune || "",
+      rueProvisoire: r.methode === "metrique" ? !!(o.rueProvisoire && o.rue === Adressage.joliNom(r.rue)) : false };
+    if (u.adresse.officielle.rue) u.adresse.officielle.rue = Adressage.joliNom(u.adresse.officielle.rue);
     u.adresse.attestation = { numero: r.attestation, statut: r.statut, le: r.cree_le };
   });
 }
@@ -4350,10 +4385,8 @@ function homeAdresse(a){
     items.push(ligne("#/adresse/position", "g", "pin", "Créer mon adresse", "Une minute, devant votre portail"));
   } else {
     const adr = x.lignes.join(", ");
-    items.push(att && !att.local
-      ? ligne("#/attestation", "g", "check", "Mon attestation", `Inscrite au registre · N° ${esc(att.numero)}`)
-      : ligne("#/attestation", "y", "file", "Obtenir mon attestation", sb.ok() ? "Inscription au registre, gratuite" : "Brouillon à imprimer (registre bientôt en ligne)"));
-    if (x.officiel && x.o.rueProvisoire) items.push(ligne(waService(`PROPOSITION DE NOM DE RUE\nRue : ${x.o.rue} (${x.o.rueId || "-"})\nQuartier : ${x.o.quartier || "-"} · ${x.o.codePostal} ${x.o.commune}\nNom utilisé par les habitants : \nRepère connu dans la rue : `),
+    items.push(ligne("#/attestation", "g", "file", "Mon attestation", att && !att.local ? `N° ${esc(att.numero)} · télécharger ou partager` : "En cours de préparation"));
+    if (x.officiel && x.o.rueProvisoire) items.push(ligne(waService(`PROPOSITION DE NOM DE RUE\nRue : ${x.o.rue} (${x.o.rueId || "-"})${x.o.nomPropose ? `\nNom proposé par Sédix : ${x.o.nomPropose}` : ""}\nQuartier : ${x.o.quartier || "-"} · ${x.o.codePostal} ${x.o.commune}\nNom utilisé par les habitants : \nRepère connu dans la rue : `),
       "b", "flag", "Proposer un nom pour ma rue", `${esc(x.o.rue)} n'a pas encore de nom officiel`, true));
     items.push(ligne(waService(`ERREUR SUR MON ADRESSE\nAdresse : ${adr}\nPosition : ${a.lat.toFixed(6)}, ${a.lng.toFixed(6)}\nCe qui ne va pas (rue, quartier, numéro…) : `),
       "n", "alert", "Signaler une erreur", "Rue, quartier ou numéro incorrect", true));
@@ -4371,9 +4404,7 @@ adrCharger().then(ok => { if (ok && (route === "/app" || route === "/adresse")) 
    DÉMARRAGE
    ========================================================= */
 // Version de démonstration (mode test) : on le dit clairement.
-if (TEST()){
-  document.querySelectorAll(".brand.light").forEach(b => b.insertAdjacentHTML("afterend", `<span class="demo-pill">Démo</span>`));
-}
+// (plus de pastille « Démo » : l'app se présente comme la version officielle)
 render();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
